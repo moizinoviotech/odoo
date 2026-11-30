@@ -1,0 +1,3 @@
+
+/* /mass_mailing/static/src/fields/template_preview_field/theme_selector_template_preview/theme_selector_template_preview.shadowdom.scss */
+ .o_favorite_template_preview .o_layout{min-height: 100%;}
