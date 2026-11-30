@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="footer_odoo_com" inherit_id="website.footer_custom" name="Odoo.com footer">
+        <xpath expr="//div[@id='footer']" position="replace">
+            <div id="footer" class="o_odoo_com_footer" t-if="not no_footer">
+                <div class="container py-5">
+                    <span class="o_logo o_logo_inverse d-block mx-auto o_footer_logo my-5"/>
+                    <div class="row">
+                        <div class="col-12 col-lg-7">
+                            <div class="row">
+                                <div class="col-6 col-md-4 mb-4">
+                                    <span class="o_footer_title">Community</span>
+                                    <ul class="o_footer_links list-unstyled">
+                                        <li><a href="https://www.odoo.com/slides/all/tag/odoo-tutorials-9">Tutorials</a></li>
+                                        <li><a href="https://www.odoo.com/page/docs">Documentation</a></li>
+                                        <li><a href="https://www.odoo.com/forum/help-1">Forum</a></li>
+                                    </ul>
+                                    <span class="o_footer_title mt-3">Open Source</span>
+                                    <ul class="o_footer_links list-unstyled">
+                                        <li><a href="https://www.odoo.com/page/download">Download</a></li>
+                                        <li><a href="https://github.com/odoo/odoo">Github</a></li>
+                                        <li><a href="https://runbot.odoo.com/">Runbot</a></li>
+                                        <li><a href="https://github.com/odoo/odoo/wiki/Translations">Translations</a></li>
+                                    </ul>
+                                </div>
+                                <div class="col-6 col-md-4 mb-4">
+                                    <span class="o_footer_title">Services</span>
+                                    <ul class="o_footer_links list-unstyled">
+                                        <li><a href="https://www.odoo.sh">Odoo.sh Hosting</a></li>
+                                        <li><a href="https://www.odoo.com/help">Support</a></li>
+                                        <li><a href="https://upgrade.odoo.com">Upgrade</a></li>
+                                        <li><a href="https://www.odoo.com/page/developers-on-demand">Custom Developments</a></li>
+                                        <li><a href="https://www.odoo.com/education/program">Education</a></li>
+                                        <li><a href="https://www.odoo.com/accounting-firms">Find an Accountant</a></li>
+                                        <li><a href="https://www.odoo.com/partners">Find a Partner</a></li>
+                                        <li><a href="https://www.odoo.com/become-a-partner">Become a Partner</a></li>
+                                    </ul>
+                                </div>
+                                <div class="col-12 col-md-4 mb-4">
+                                    <span class="o_footer_title">About us</span>
+                                    <ul class="o_footer_links list-unstyled">
+                                        <li><a href="https://www.odoo.com/page/about-us">Our company</a></li>
+                                        <li><a href="https://www.odoo.com/page/brand-assets">Brand Assets</a></li>
+                                        <li><a href="/contactus">Contact us</a></li>
+                                        <li><a href="https://www.odoo.com/jobs">Jobs</a></li>
+                                        <li><a href="https://www.odoo.com/events">Events</a></li>
+                                        <li><a href="https://podcast.odoo.com">Podcast</a></li>
+                                        <li><a href="https://www.odoo.com/blog">Blog</a></li>
+                                        <li><a href="https://www.odoo.com/blog/6">Customers</a></li>
+                                        <li>
+                                            <a href="https://www.odoo.com/legal">Legal</a>
+                                            <span class="small text-muted"> • </span>
+                                            <a href="https://www.odoo.com/privacy">Privacy</a>
+                                        </li>
+                                        <li>
+                                            <a href="https://www.odoo.com/security">Security</a>
+                                            <span class="small text-muted"> • </span>
+                                            <a href="https://www.odoo.com/trust-center">Trust Center</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-5">
+                            <p class="small text-muted">Odoo is a suite of open source business apps that cover all your company needs: CRM, eCommerce, accounting, inventory, point of sale, project management, etc.</p>
+                            <p class="small text-muted">Odoo's unique value proposition is to be at the same time very easy to use and fully integrated.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="copyright_odoo_com" inherit_id="website.layout" name="Odoo.com copyright">
+        <xpath expr="//div[hasclass('o_footer_copyright')]" position="replace">
+            <div class="o_footer_copyright text-center py-3">
+                <a class="small" href="https://www.odoo.com/app/website">Website made with Odoo</a>
+            </div>
+        </xpath>
+    </template>
+</odoo>

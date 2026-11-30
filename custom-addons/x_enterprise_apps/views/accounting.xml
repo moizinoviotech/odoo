@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_accounting" model="ir.actions.act_window">
+    <field name="name">Financial Reports</field>
+    <field name="res_model">x.accounting.report</field>
+    <field name="view_mode">kanban,list,form</field>
+  </record>
+  <record id="view_x_accounting_report_kanban" model="ir.ui.view">
+    <field name="name">x.accounting.report.kanban</field>
+    <field name="model">x.accounting.report</field>
+    <field name="arch" type="xml">
+      <kanban>
+        <field name="name"/>
+        <templates><t t-name="card">
+          <div class="oe_kanban_details">
+            <strong><field name="name"/></strong>
+            <div></div>
+          </div>
+        </t></templates>
+      </kanban>
+    </field>
+  </record>
+  <record id="view_x_accounting_report_list" model="ir.ui.view">
+    <field name="name">x.accounting.report.list</field>
+    <field name="model">x.accounting.report</field>
+    <field name="arch" type="xml">
+      <list><field name="name"/></list>
+    </field>
+  </record>
+  <record id="view_x_accounting_report_form" model="ir.ui.view">
+    <field name="name">x.accounting.report.form</field>
+    <field name="model">x.accounting.report</field>
+    <field name="arch" type="xml">
+      <form>
+        
+        <sheet><group><field name="name"/></group></sheet>
+      </form>
+    </field>
+  </record>
+</odoo>

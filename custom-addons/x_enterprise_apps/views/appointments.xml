@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_appointments" model="ir.actions.act_window">
+    <field name="name">Appointments</field>
+    <field name="res_model">x.appointment.type</field>
+    <field name="view_mode">kanban,list,form</field>
+  </record>
+  <record id="view_x_appointment_type_kanban" model="ir.ui.view">
+    <field name="name">x.appointment.type.kanban</field>
+    <field name="model">x.appointment.type</field>
+    <field name="arch" type="xml">
+      <kanban>
+        <field name="name"/>
+        <templates><t t-name="card">
+          <div class="oe_kanban_details">
+            <strong><field name="name"/></strong>
+            <div></div>
+          </div>
+        </t></templates>
+      </kanban>
+    </field>
+  </record>
+  <record id="view_x_appointment_type_list" model="ir.ui.view">
+    <field name="name">x.appointment.type.list</field>
+    <field name="model">x.appointment.type</field>
+    <field name="arch" type="xml">
+      <list><field name="name"/></list>
+    </field>
+  </record>
+  <record id="view_x_appointment_type_form" model="ir.ui.view">
+    <field name="name">x.appointment.type.form</field>
+    <field name="model">x.appointment.type</field>
+    <field name="arch" type="xml">
+      <form>
+        
+        <sheet><group><field name="name"/></group></sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="view_x_appointment_booking_list" model="ir.ui.view">
+    <field name="name">x.appointment.booking.list</field>
+    <field name="model">x.appointment.booking</field>
+    <field name="arch" type="xml"><list><field name="name"/></list></field>
+  </record>
+</odoo>

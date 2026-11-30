@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- /my/addresses: singular headings and the "Add Address" button used on odoo.com. -->
+    <template id="my_addresses_odoo_com" inherit_id="portal.my_addresses">
+        <xpath expr="//section[hasclass('o_portal_addresses')]/div[1]/h5" position="replace">
+            <h5 class="mb-0">Delivery address</h5>
+        </xpath>
+        <xpath expr="//section[hasclass('o_portal_addresses')]/div[1]/a" position="replace">
+            <a
+                role="button"
+                t-att-href="new_address_url"
+                t-att-data-address-type="address_type"
+                class="o_address_card_add_new btn btn-outline-primary btn-sm"
+                title="Add an address"
+                aria-label="Add an address"
+            >
+                <i class="oi oi-plus me-2"></i>Add Address
+            </a>
+        </xpath>
+        <xpath expr="//section[hasclass('o_portal_addresses')]/div[2]/h5" position="replace">
+            <h5 class="mb-0">Billing address</h5>
+        </xpath>
+        <xpath expr="//section[hasclass('o_portal_addresses')]/div[2]/a" position="replace">
+            <a
+                role="button"
+                t-att-href="new_address_url"
+                t-att-data-address-type="address_type"
+                t-attf-class="o_address_card_add_new o_add_billing_address_btn btn btn-outline-primary btn-sm {{'d-none' if use_delivery_as_billing else ''}}"
+                title="Add an address"
+                aria-label="Add an address"
+            >
+                <i class="oi oi-plus me-2"></i>Add Address
+            </a>
+        </xpath>
+    </template>
+
+    <template id="address_card_odoo_com" inherit_id="portal.address_card">
+        <xpath expr="//a[hasclass('js_edit_address')]/i" position="replace">
+            <i class="fa fa-fw fa-pencil"></i>
+        </xpath>
+        <xpath expr="//a[hasclass('o_remove_address')]/i" position="replace">
+            <i class="fa fa-trash"></i>
+        </xpath>
+    </template>
+
+    <!-- Contact details and the add-address form share these fields. -->
+    <template id="address_form_fields_odoo_com" inherit_id="portal.address_form_fields">
+        <xpath expr="//label[@for='o_name']" position="replace">
+            <label class="col-form-label" for="o_name">Your name</label>
+        </xpath>
+        <xpath expr="//label[@for='o_company_name']" position="replace">
+            <label class="col-form-label fw-normal label-optional" for="o_company_name">Company Name</label>
+        </xpath>
+        <xpath expr="//label[@for='o_vat']" position="replace">
+            <label class="col-form-label fw-normal label-optional" for="o_vat">VAT</label>
+        </xpath>
+        <xpath expr="//label[@for='o_zip_before_city']" position="attributes">
+            <attribute name="class">col-form-label</attribute>
+        </xpath>
+        <xpath expr="//label[@for='o_zip_after_city']" position="attributes">
+            <attribute name="class">col-form-label</attribute>
+        </xpath>
+        <xpath expr="//select[@id='o_country_id']/option[@t-foreach]" position="attributes">
+            <attribute name="t-att-code">c.code</attribute>
+        </xpath>
+        <xpath expr="//div[@class='w-100 mt-4']" position="replace"/>
+        <xpath expr="//div[@class='w-100 mt-4']" position="replace"/>
+        <xpath expr="//div[@id='div_phone']" position="after">
+            <div class="w-100"/>
+            <div id="company_name_div" position="move"/>
+            <div id="div_vat" position="move"/>
+            <div class="w-100"/>
+            <div id="div_street" position="move"/>
+            <div id="div_street2" position="move"/>
+        </xpath>
+        <xpath expr="//t[@t-if='not zip_before_city']" position="after">
+            <div class="w-100"/>
+            <div id="div_country" position="move"/>
+            <div id="div_state" position="move"/>
+        </xpath>
+    </template>
+
+    <template id="portal_my_details_odoo_com" inherit_id="portal.portal_my_details">
+        <xpath expr=".//h3" position="replace"/>
+    </template>
+
+    <!-- odoo.com contact details has no invoice electronic-format field. -->
+    <template id="portal_my_details_no_edi" inherit_id="account.portal_my_details">
+        <xpath expr="//label[@for='invoice_edi_format']/parent::div" position="replace"/>
+        <xpath expr="//label[@for='invoice_sending_method']/parent::div" position="replace"/>
+        <xpath expr="//small[hasclass('form-text')]/parent::div" position="replace"/>
+    </template>
+
+    <template id="profile_picture_card_odoo_com" inherit_id="portal.profile_picture_card">
+        <xpath expr="//div[hasclass('o_portal_profile_card')]" position="replace">
+            <div class="o_portal_profile_card">
+                <div class="card mt-3">
+                    <div class="card-body">
+                        <div class="d-flex flex-column align-items-center">
+                            <input type="file" class="o_file_upload d-none" accept="image/*"/>
+                            <span
+                                class="o_profile_picture d-flex justify-content-center w-75 mb-3"
+                                t-att-data-user-id="request.env.user.id"
+                            >
+                                <img
+                                    t-attf-src="/web/image/res.users/{{ request.env.user.id }}/avatar_512"
+                                    class="img img-fluid"
+                                    t-att-alt="request.env.user.name"
+                                    loading="lazy"
+                                />
+                            </span>
+                        </div>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button type="button" class="btn btn-primary o_portal_profile_pic_edit oe_unremovable" aria-label="Edit">
+                                <i class="fa fa-pencil" title="Edit"></i>
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary o_portal_profile_pic_clear oe_unremovable" aria-label="Clear">
+                                <i class="fa fa-trash-o" title="Clear"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="portal_security_odoo_com" inherit_id="portal.portal_my_security">
+        <xpath expr="//label[@for='new']" position="after">
+            <owl-component name="password_meter" props='{"selector": "input[name=new1]"}'/>
+        </xpath>
+        <xpath expr="//input[@id='new']" position="attributes">
+            <attribute name="minlength">8</attribute>
+        </xpath>
+    </template>
+</odoo>

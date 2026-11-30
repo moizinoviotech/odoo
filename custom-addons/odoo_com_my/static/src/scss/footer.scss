@@ -1,0 +1,24 @@
+.o_odoo_com_wordmark {
+    font-weight: 700;
+    font-size: 1.75rem;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+.o_odoo_com_footer {
+    .o_odoo_com_wordmark {
+        margin: 1.5rem auto 2rem;
+        text-align: center;
+    }
+
+    .o_footer_title {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .o_footer_links a {
+        color: inherit;
+        text-decoration: none;
+    }
+}

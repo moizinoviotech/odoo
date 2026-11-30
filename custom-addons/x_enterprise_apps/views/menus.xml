@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <menuitem id="menu_helpdesk_root" name="Helpdesk" sequence="40" web_icon="x_enterprise_apps,static/description/icon.png"/>
+  <menuitem id="menu_helpdesk_tickets" name="Tickets" parent="menu_helpdesk_root" action="action_helpdesk"/>
+
+  <menuitem id="menu_knowledge_root" name="Knowledge" sequence="41" web_icon="x_enterprise_apps,static/description/icon.png"/>
+  <menuitem id="menu_knowledge_articles" name="Articles" parent="menu_knowledge_root" action="action_knowledge"/>
+
+  <menuitem id="menu_documents_root" name="Documents" sequence="42" web_icon="x_enterprise_apps,static/description/icon.png"/>
+  <menuitem id="menu_documents_files" name="Documents" parent="menu_documents_root" action="action_documents"/>
+
+  <menuitem id="menu_planning_root" name="Planning" sequence="43" web_icon="x_enterprise_apps,static/description/icon.png"/>
+  <menuitem id="menu_planning_shifts" name="Shifts" parent="menu_planning_root" action="action_planning"/>
+
+  <menuitem id="menu_approvals_root" name="Approvals" sequence="44" web_icon="x_enterprise_apps,static/description/icon.png"/>
+  <menuitem id="menu_approvals_requests" name="Requests" parent="menu_approvals_root" action="action_approvals"/>
+
+  <menuitem id="menu_sign_root" name="Sign" sequence="45" web_icon="x_enterprise_apps,static/description/icon.png"/>
+  <menuitem id="menu_sign_requests" name="Sign Requests" parent="menu_sign_root" action="action_sign"/>
+
+  <menuitem id="menu_subscriptions_root" name="Subscriptions" sequence="46" web_icon="x_enterprise_apps,static/description/icon.png"/>
+  <menuitem id="menu_subscriptions_list" name="Subscriptions" parent="menu_subscriptions_root" action="action_subscriptions"/>
+
+  <menuitem id="menu_rental_root" name="Rental" sequence="47" web_icon="x_enterprise_apps,static/description/icon.png"/>
+  <menuitem id="menu_rental_orders" name="Rental Orders" parent="menu_rental_root" action="action_rental"/>
+
+  <menuitem id="menu_field_service_root" name="Field Service" sequence="48" web_icon="x_enterprise_apps,static/description/icon.png"/>
+  <menuitem id="menu_field_service_tasks" name="Tasks" parent="menu_field_service_root" action="action_field_service"/>
+
+  <menuitem id="menu_appointments_root" name="Appointments" sequence="49" web_icon="x_enterprise_apps,static/description/icon.png"/>
+  <menuitem id="menu_appointments_types" name="Appointments" parent="menu_appointments_root" action="action_appointments"/>
+
+  <menuitem id="menu_quality_root" name="Quality" sequence="50" web_icon="x_enterprise_apps,static/description/icon.png"/>
+  <menuitem id="menu_quality_checks" name="Quality Checks" parent="menu_quality_root" action="action_quality"/>
+
+  <menuitem id="menu_social_root" name="Social Marketing" sequence="51" web_icon="x_enterprise_apps,static/description/icon.png"/>
+  <menuitem id="menu_social_posts" name="Posts" parent="menu_social_root" action="action_social"/>
+
+  <menuitem id="menu_appraisals_root" name="Appraisals" sequence="52" web_icon="x_enterprise_apps,static/description/icon.png"/>
+  <menuitem id="menu_appraisals_list" name="Appraisals" parent="menu_appraisals_root" action="action_appraisals"/>
+
+  <menuitem id="menu_payroll_root" name="Payroll" sequence="53" web_icon="x_enterprise_apps,static/description/icon.png"/>
+  <menuitem id="menu_payroll_payslips" name="Payslips" parent="menu_payroll_root" action="action_payroll"/>
+
+  <menuitem id="menu_accounting_root" name="Accounting" sequence="54" web_icon="x_enterprise_apps,static/description/icon.png"/>
+  <menuitem id="menu_accounting_reports" name="Financial Reports" parent="menu_accounting_root" action="action_accounting"/>
+
+  <menuitem id="menu_equity_esg_root" name="Equity &amp; ESG" sequence="55" web_icon="x_enterprise_apps,static/description/icon.png"/>
+  <menuitem id="menu_equity_esg_reports" name="Reports" parent="menu_equity_esg_root" action="action_equity_esg"/>
+
+  <menuitem id="menu_studio_root" name="Studio" sequence="56" web_icon="x_enterprise_apps,static/description/icon.png"/>
+  <menuitem id="menu_studio_models" name="Models" parent="menu_studio_root" action="action_studio"/>
+</odoo>

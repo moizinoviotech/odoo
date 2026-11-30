@@ -1,0 +1,45 @@
+.o_odoo_com_logo .o_logo,
+header .o_logo {
+    display: inline-block;
+    width: 87px;
+    height: 30px;
+    background: url("https://odoocdn.com/openerp_website/static/src/img/assets/svg/odoo_logo.svg") no-repeat center;
+    background-size: contain;
+}
+
+.o_odoo_enterprise_sign {
+    max-width: 28rem;
+    margin: 0 auto;
+}
+
+.o_portal_wrap .o_portal_index_card a {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #fff;
+}
+
+.o_portal_wrap .o_portal_index_card a:hover {
+    border-color: rgba(113, 75, 158, 0.35);
+}
+
+@media (min-width: 768px) {
+    #portal_cards .o_portal_index_card:not(.d-none) {
+        flex: 0 0 auto;
+        width: 50%;
+    }
+}
+
+.o_footer_logo.o_logo_inverse {
+    width: 6rem;
+}
+
+.o_portal_sidebar_content .text-muted a[href*="utm_source=db"] {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+    .o_primary_nav.show,
+    #top_menu.o_mobile_nav_open {
+        display: block !important;
+        width: 100%;
+    }
+}

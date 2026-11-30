@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_knowledge" model="ir.actions.act_window">
+    <field name="name">Articles</field>
+    <field name="res_model">x.knowledge.article</field>
+    <field name="view_mode">kanban,list,form</field>
+  </record>
+  <record id="view_x_knowledge_article_kanban" model="ir.ui.view">
+    <field name="name">x.knowledge.article.kanban</field>
+    <field name="model">x.knowledge.article</field>
+    <field name="arch" type="xml">
+      <kanban>
+        <field name="name"/>
+        <templates><t t-name="card">
+          <div class="oe_kanban_details">
+            <strong><field name="name"/></strong>
+            <div></div>
+          </div>
+        </t></templates>
+      </kanban>
+    </field>
+  </record>
+  <record id="view_x_knowledge_article_list" model="ir.ui.view">
+    <field name="name">x.knowledge.article.list</field>
+    <field name="model">x.knowledge.article</field>
+    <field name="arch" type="xml">
+      <list><field name="name"/></list>
+    </field>
+  </record>
+  <record id="view_x_knowledge_article_form" model="ir.ui.view">
+    <field name="name">x.knowledge.article.form</field>
+    <field name="model">x.knowledge.article</field>
+    <field name="arch" type="xml">
+      <form>
+        
+        <sheet><group><field name="name"/></group></sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="view_x_knowledge_category_list" model="ir.ui.view">
+    <field name="name">x.knowledge.category.list</field>
+    <field name="model">x.knowledge.category</field>
+    <field name="arch" type="xml"><list><field name="name"/></list></field>
+  </record>
+</odoo>

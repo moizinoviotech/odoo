@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_helpdesk" model="ir.actions.act_window">
+    <field name="name">Tickets</field>
+    <field name="res_model">x.helpdesk.ticket</field>
+    <field name="view_mode">kanban,list,form</field>
+  </record>
+  <record id="view_x_helpdesk_ticket_kanban" model="ir.ui.view">
+    <field name="name">x.helpdesk.ticket.kanban</field>
+    <field name="model">x.helpdesk.ticket</field>
+    <field name="arch" type="xml">
+      <kanban>
+        <field name="name"/>
+        <templates><t t-name="card">
+          <div class="oe_kanban_details">
+            <strong><field name="name"/></strong>
+            <div><field name="stage_id"/></div>
+          </div>
+        </t></templates>
+      </kanban>
+    </field>
+  </record>
+  <record id="view_x_helpdesk_ticket_list" model="ir.ui.view">
+    <field name="name">x.helpdesk.ticket.list</field>
+    <field name="model">x.helpdesk.ticket</field>
+    <field name="arch" type="xml">
+      <list><field name="name"/><field name="stage_id"/></list>
+    </field>
+  </record>
+  <record id="view_x_helpdesk_ticket_form" model="ir.ui.view">
+    <field name="name">x.helpdesk.ticket.form</field>
+    <field name="model">x.helpdesk.ticket</field>
+    <field name="arch" type="xml">
+      <form>
+        <header><field name="stage_id" widget="statusbar"/></header>
+        <sheet><group><field name="name"/></group></sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="view_x_helpdesk_team_list" model="ir.ui.view">
+    <field name="name">x.helpdesk.team.list</field>
+    <field name="model">x.helpdesk.team</field>
+    <field name="arch" type="xml"><list><field name="name"/></list></field>
+  </record>
+  <record id="view_x_helpdesk_stage_list" model="ir.ui.view">
+    <field name="name">x.helpdesk.stage.list</field>
+    <field name="model">x.helpdesk.stage</field>
+    <field name="arch" type="xml"><list><field name="name"/></list></field>
+  </record>
+</odoo>

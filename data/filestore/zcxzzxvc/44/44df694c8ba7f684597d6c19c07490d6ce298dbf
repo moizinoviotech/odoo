@@ -1,0 +1,183 @@
+
+/* /web/static/lib/bootstrap/scss/_functions.scss */
+ 
+
+/* /web/static/lib/bootstrap/scss/_mixins.scss */
+ 
+
+/* /web/static/src/scss/functions.scss */
+ 
+
+/* /web/static/src/scss/mixins_forwardport.scss */
+ 
+
+/* /web/static/src/scss/bs_mixins_overrides.scss */
+ 
+
+/* /web/static/src/scss/utils.scss */
+ 
+
+/* /web/static/src/scss/primary_variables.scss */
+ 
+
+/* /html_editor/static/src/scss/html_editor.variables.scss */
+ 
+
+/* /web/static/src/core/avatar/avatar.variables.scss */
+ 
+
+/* /web/static/src/core/bottom_sheet/bottom_sheet.variables.scss */
+ 
+
+/* /web/static/src/core/notifications/notification.variables.scss */
+ 
+
+/* /web/static/src/search/control_panel/control_panel.variables.scss */
+ 
+
+/* /web/static/src/search/search_bar/search_bar.variables.scss */
+ 
+
+/* /web/static/src/search/search_panel/search_panel.variables.scss */
+ 
+
+/* /web/static/src/views/fields/statusbar/statusbar_field.variables.scss */
+ 
+
+/* /web/static/src/views/fields/translation/translation_button.variables.scss */
+ 
+
+/* /web/static/src/views/form/form.variables.scss */
+ 
+
+/* /web/static/src/views/kanban/kanban.variables.scss */
+ 
+
+/* /web/static/src/webclient/burger_menu/burger_menu.variables.scss */
+ 
+
+/* /web/static/src/webclient/navbar/navbar.variables.scss */
+ 
+
+/* /mail/static/src/core/common/primary_variables.scss */
+ 
+
+/* /onboarding/static/src/scss/onboarding.variables.scss */
+ 
+
+/* /portal/static/src/scss/primary_variables.scss */
+ 
+
+/* /account/static/src/scss/variables.scss */
+ @keyframes animate-red{0%{color: red;}100%{color: inherit;}}.animate{animation: animate-red 1s ease;}
+
+/* /html_builder/static/src/core/building_blocks/builder_checkbox.variables.scss */
+ 
+
+/* /html_builder/static/src/core/building_blocks/builder_row.variables.scss */
+ 
+
+/* /html_builder/static/src/scss/builder.variables.scss */
+ .o_we_shape{--ShapeConnections--size-tiny: 2rem; --ShapeConnections--size-regular: 4rem; --ShapeConnections--size-big: 15rem; --ShapeAngular--size-regular: 15rem; --ShapeWavy--size-regular: 15rem; --ShapePattern--size-tiny: 12.5rem; --ShapePattern--size-regular: 50rem; --ShapeMiscellaneous--size-tiny: MAX(6rem, 5vw); --ShapeMiscellaneous--size-regular: 10rem; --ShapeMiscellaneous--size-big: 50rem; --ShapeNature--size-tiny: 10rem; --ShapeNature--size-regular: MAX(130px, 15vw); --ShapeNature--size-big: MAX(200px, 20vw); --ShapeTravel--size-regular: 10rem; --ShapeTravel--size-big: MAX(800px, 100vw);}.o_we_shape_btn_content .o_we_shape{--ShapeConnections--size-tiny: 25%; --ShapeConnections--size-regular: 50%; --ShapeConnections--size-big: 75%; --ShapeAngular--size-regular: 50%; --ShapePattern--size-regular: 100%; --ShapePattern--size-tiny: 50%; --ShapeWavy--size-regular: 100%; --ShapeMiscellaneous--size-tiny: 50%; --ShapeMiscellaneous--size-regular: 75%; --ShapeMiscellaneous--size-big: 200%; --ShapeNature--size-tiny: 50%; --ShapeNature--size-regular: 75%; --ShapeNature--size-big: 100%; --ShapeTravel--size-regular: 75%; --ShapeTravel--size-big: 200%;}
+
+/* /website/static/src/scss/primary_variables.scss */
+ 
+
+/* /_custom/web.assets_frontend/website/static/src/scss/options/user_values.scss */
+ 
+
+/* /website/static/src/scss/options/colors/user_color_palette.scss */
+ 
+
+/* /website/static/src/scss/options/colors/user_gray_color_palette.scss */
+ 
+
+/* /_custom/web.assets_frontend/website/static/src/scss/options/colors/user_theme_color_palette.scss */
+ 
+
+/* /hr/static/src/scss/variables.scss */
+ 
+
+/* /website/static/src/snippets/s_badge/000_variables.scss */
+ 
+
+/* /theme_enark/static/src/scss/primary_variables.scss */
+ 
+
+/* /website/static/src/scss/secondary_variables.scss */
+ 
+
+/* /web/static/src/scss/secondary_variables.scss */
+ 
+
+/* /html_editor/static/src/scss/secondary_variables.scss */
+ 
+
+/* /web/static/src/scss/bootstrap_overridden.scss */
+ 
+
+/* /html_builder/static/src/core/drop_zone_plugin.edit.scss */
+ .oe_drop_zone{background: rgba(1, 186, 210, 0.5); outline: 1px dashed #67d6e4; outline-offset: -1px; border: 1px solid #01bad2; border-radius: 3px;}.oe_drop_zone.oe_insert{position: relative; width: 100%; z-index: 1029;}.oe_drop_zone.o_dropzone_highlighted{filter: brightness(1.2);}:has(> .oe_drop_zone){overflow: visible !important;}.oe_drop_zone:not(.oe_grid_zone).oe_insert{min-width: 30px; height: 30px; min-height: 30px; margin: -15px 0; padding: 0;}.oe_drop_zone:not(.oe_grid_zone).oe_insert.oe_vertical{width: 30px; float: left; margin: 0 -15px;}.oe_drop_zone:not(.oe_grid_zone).oe_sanitized_drop_zone{background: rgba(1, 186, 210, 0.5); outline: 1px dashed #67d6e4; outline-offset: -1px; border: 1px solid #01bad2; border-radius: 3px; min-height: 30px; text-align: center; position: absolute; top: 0px; z-index: 1028 !important; display: flex; margin: 0px; border: 1px solid rgba(100, 100, 100, 0.5) !important; outline: 1px dashed rgba(216, 216, 216, 0.75) !important; height: auto; min-height: 100% !important; padding: 0; background: repeating-linear-gradient(135deg, rgba(100, 100, 100, 0.5), rgba(100, 100, 100, 0.5) 5px, rgba(100, 100, 100, 0.6) 5px, rgba(100, 100, 100, 0.6) 10px) !important; backdrop-filter: blur(7px);}.oe_drop_zone:not(.oe_grid_zone).oe_sanitized_drop_zone, .oe_drop_zone:not(.oe_grid_zone).oe_sanitized_drop_zone.text-muted{color: white !important;}.oe_drop_zone:not(.oe_grid_zone).oe_sanitized_drop_zone:before{content: attr(data-editor-message); display: block; font-size: 18px; font-family: "-apple-system", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, "Odoo Unicode Support Noto", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";}.oe_drop_zone:not(.oe_grid_zone).oe_sanitized_drop_zone:not(:empty)[data-editor-message-default]:before{content: none;}.oe_drop_zone:not(.oe_grid_zone).oe_sanitized_drop_zone:after{content: attr(data-editor-sub-message); display: block; font-size: 16px; font-family: "-apple-system", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, "Odoo Unicode Support Noto", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";}.oe_drop_zone:not(.oe_grid_zone).oe_sanitized_drop_zone::before, .oe_drop_zone:not(.oe_grid_zone).oe_sanitized_drop_zone::after{text-shadow: 0 0 5px #01bad2;}.oe_drop_zone:not(.oe_grid_zone).oe_sanitized_drop_zone::before{padding: 10px; width: 100%; align-content: center; text-shadow: 0 0 5px rgba(100, 100, 100, 0.5) !important;}:has(> .oe_sanitized_drop_zone){position: relative;}:not(.oe_structure):not([data-oe-type="html"]) > .oe_drop_zone.oe_insert:not(.oe_grid_zone):not(.oe_sanitized_drop_zone){height: 4px; min-height: 4px; margin: -2px 0; outline: unset; border: unset;}:not(.oe_structure):not([data-oe-type="html"]) > .oe_drop_zone.oe_insert:not(.oe_grid_zone):not(.oe_sanitized_drop_zone) + p > .oe_drop_zone.oe_insert:not(.oe_grid_zone):not(.oe_sanitized_drop_zone):first-child{margin-top: 4px;}:not(.oe_structure):not([data-oe-type="html"]) > .oe_drop_zone.oe_insert:not(.oe_grid_zone):not(.oe_sanitized_drop_zone):not(.oe_vertical){border-bottom: 2px solid #67d6e4;}:not(.oe_structure):not([data-oe-type="html"]) > .oe_drop_zone.oe_insert:not(.oe_grid_zone):not(.oe_sanitized_drop_zone).oe_vertical{width: 4px; min-width: 4px; margin: 1px -2px; border-right: 2px solid #67d6e4;}:not(.oe_structure):not([data-oe-type="html"]):has(> .btn):has(> .oe_drop_zone.oe_insert:not(.oe_grid_zone):not(.oe_sanitized_drop_zone)):not(:has(> :not(.oe_drop_zone, .btn))){line-height: 0;}body.oe_dropzone_active .note-editable{overflow: hidden;}
+
+/* /html_builder/static/src/core/editor.edit.scss */
+ .editor_enable .btn:hover{cursor: text;}.o_savable[placeholder]:not(:focus):empty:before, .o_savable[placeholder]:not(:focus):has(br:only-child):before, .o_savable[placeholder]:not(:focus)[data-oe-zws-empty-inline]:before{content: attr(placeholder); opacity: 0.3; pointer-events: none;}.o_savable.oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone), .o_savable[data-oe-type=html] > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone), .o_savable .oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone), .o_savable.o_drop_inner_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone){background: rgba(1, 186, 210, 0.5); outline: 1px dashed #67d6e4; outline-offset: -1px; border: 1px solid #01bad2; border-radius: 3px; min-height: 30px; text-align: center; height: auto;}.o_savable.oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone), .o_savable.oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone).text-muted, .o_savable[data-oe-type=html] > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone), .o_savable[data-oe-type=html] > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone).text-muted, .o_savable .oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone), .o_savable .oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone).text-muted, .o_savable.o_drop_inner_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone), .o_savable.o_drop_inner_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone).text-muted{color: white !important;}.o_savable.oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):before, .o_savable[data-oe-type=html] > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):before, .o_savable .oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):before, .o_savable.o_drop_inner_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):before{content: attr(data-editor-message); display: block; font-size: 18px; font-family: "-apple-system", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, "Odoo Unicode Support Noto", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";}.o_savable.oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):not(:empty)[data-editor-message-default]:before, .o_savable[data-oe-type=html] > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):not(:empty)[data-editor-message-default]:before, .o_savable .oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):not(:empty)[data-editor-message-default]:before, .o_savable.o_drop_inner_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):not(:empty)[data-editor-message-default]:before{content: none;}.o_savable.oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):after, .o_savable[data-oe-type=html] > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):after, .o_savable .oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):after, .o_savable.o_drop_inner_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):after{content: attr(data-editor-sub-message); display: block; font-size: 16px; font-family: "-apple-system", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, "Odoo Unicode Support Noto", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";}.o_savable.oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone)::before, .o_savable.oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone)::after, .o_savable[data-oe-type=html] > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone)::before, .o_savable[data-oe-type=html] > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone)::after, .o_savable .oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone)::before, .o_savable .oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone)::after, .o_savable.o_drop_inner_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone)::before, .o_savable.o_drop_inner_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone)::after{text-shadow: 0 0 5px #01bad2;}.o_savable.oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):only-child, .o_savable[data-oe-type=html] > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):only-child, .o_savable .oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):only-child, .o_savable.o_drop_inner_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):only-child{width: 96%; padding: 12px 0; margin: 20px 2%;}.o_savable.oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):not(:only-child)[data-editor-message-default]::before, .o_savable[data-oe-type=html] > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):not(:only-child)[data-editor-message-default]::before, .o_savable .oe_structure.oe_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):not(:only-child)[data-editor-message-default]::before, .o_savable.o_drop_inner_empty > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):not(:only-child)[data-editor-message-default]::before{content: none;}.o_savable.oe_structure.oe_empty#wrap:empty, .o_savable.oe_structure.oe_empty .oe_wrap:empty, .o_savable[data-oe-type=html]#wrap:empty, .o_savable[data-oe-type=html] .oe_wrap:empty, .o_savable .oe_structure.oe_empty#wrap:empty, .o_savable .oe_structure.oe_empty .oe_wrap:empty, .o_savable.o_drop_inner_empty#wrap:empty, .o_savable.o_drop_inner_empty .oe_wrap:empty{background: rgba(1, 186, 210, 0.5); outline: 1px dashed #67d6e4; outline-offset: -1px; border: 1px solid #01bad2; border-radius: 3px; min-height: 30px; text-align: center; padding: 112px 0px; margin: 20px 2%;}.o_savable.oe_structure.oe_empty#wrap:empty, .o_savable.oe_structure.oe_empty#wrap:empty.text-muted, .o_savable.oe_structure.oe_empty .oe_wrap:empty, .o_savable.oe_structure.oe_empty .oe_wrap:empty.text-muted, .o_savable[data-oe-type=html]#wrap:empty, .o_savable[data-oe-type=html]#wrap:empty.text-muted, .o_savable[data-oe-type=html] .oe_wrap:empty, .o_savable[data-oe-type=html] .oe_wrap:empty.text-muted, .o_savable .oe_structure.oe_empty#wrap:empty, .o_savable .oe_structure.oe_empty#wrap:empty.text-muted, .o_savable .oe_structure.oe_empty .oe_wrap:empty, .o_savable .oe_structure.oe_empty .oe_wrap:empty.text-muted, .o_savable.o_drop_inner_empty#wrap:empty, .o_savable.o_drop_inner_empty#wrap:empty.text-muted, .o_savable.o_drop_inner_empty .oe_wrap:empty, .o_savable.o_drop_inner_empty .oe_wrap:empty.text-muted{color: white !important;}.o_savable.oe_structure.oe_empty#wrap:empty:before, .o_savable.oe_structure.oe_empty .oe_wrap:empty:before, .o_savable[data-oe-type=html]#wrap:empty:before, .o_savable[data-oe-type=html] .oe_wrap:empty:before, .o_savable .oe_structure.oe_empty#wrap:empty:before, .o_savable .oe_structure.oe_empty .oe_wrap:empty:before, .o_savable.o_drop_inner_empty#wrap:empty:before, .o_savable.o_drop_inner_empty .oe_wrap:empty:before{content: attr(data-editor-message); display: block; font-size: 18px; font-family: "-apple-system", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, "Odoo Unicode Support Noto", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";}.o_savable.oe_structure.oe_empty#wrap:empty:not(:empty)[data-editor-message-default]:before, .o_savable.oe_structure.oe_empty .oe_wrap:empty:not(:empty)[data-editor-message-default]:before, .o_savable[data-oe-type=html]#wrap:empty:not(:empty)[data-editor-message-default]:before, .o_savable[data-oe-type=html] .oe_wrap:empty:not(:empty)[data-editor-message-default]:before, .o_savable .oe_structure.oe_empty#wrap:empty:not(:empty)[data-editor-message-default]:before, .o_savable .oe_structure.oe_empty .oe_wrap:empty:not(:empty)[data-editor-message-default]:before, .o_savable.o_drop_inner_empty#wrap:empty:not(:empty)[data-editor-message-default]:before, .o_savable.o_drop_inner_empty .oe_wrap:empty:not(:empty)[data-editor-message-default]:before{content: none;}.o_savable.oe_structure.oe_empty#wrap:empty:after, .o_savable.oe_structure.oe_empty .oe_wrap:empty:after, .o_savable[data-oe-type=html]#wrap:empty:after, .o_savable[data-oe-type=html] .oe_wrap:empty:after, .o_savable .oe_structure.oe_empty#wrap:empty:after, .o_savable .oe_structure.oe_empty .oe_wrap:empty:after, .o_savable.o_drop_inner_empty#wrap:empty:after, .o_savable.o_drop_inner_empty .oe_wrap:empty:after{content: attr(data-editor-sub-message); display: block; font-size: 16px; font-family: "-apple-system", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, "Odoo Unicode Support Noto", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";}.o_savable.oe_structure.oe_empty#wrap:empty::before, .o_savable.oe_structure.oe_empty#wrap:empty::after, .o_savable.oe_structure.oe_empty .oe_wrap:empty::before, .o_savable.oe_structure.oe_empty .oe_wrap:empty::after, .o_savable[data-oe-type=html]#wrap:empty::before, .o_savable[data-oe-type=html]#wrap:empty::after, .o_savable[data-oe-type=html] .oe_wrap:empty::before, .o_savable[data-oe-type=html] .oe_wrap:empty::after, .o_savable .oe_structure.oe_empty#wrap:empty::before, .o_savable .oe_structure.oe_empty#wrap:empty::after, .o_savable .oe_structure.oe_empty .oe_wrap:empty::before, .o_savable .oe_structure.oe_empty .oe_wrap:empty::after, .o_savable.o_drop_inner_empty#wrap:empty::before, .o_savable.o_drop_inner_empty#wrap:empty::after, .o_savable.o_drop_inner_empty .oe_wrap:empty::before, .o_savable.o_drop_inner_empty .oe_wrap:empty::after{text-shadow: 0 0 5px #01bad2;}.o_savable.oe_structure.oe_empty#wrap > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):only-child, .o_savable.oe_structure.oe_empty.oe_wrap > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):only-child, .o_savable[data-oe-type=html]#wrap > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):only-child, .o_savable[data-oe-type=html].oe_wrap > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):only-child, .o_savable .oe_structure.oe_empty#wrap > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):only-child, .o_savable .oe_structure.oe_empty.oe_wrap > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):only-child, .o_savable.o_drop_inner_empty#wrap > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):only-child, .o_savable.o_drop_inner_empty.oe_wrap > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):only-child{padding: 112px 0px;}.o_savable[data-oe-type=html].oe_empty:empty{background: rgba(1, 186, 210, 0.5); outline: 1px dashed #67d6e4; outline-offset: -1px; border: 1px solid #01bad2; border-radius: 3px; min-height: 30px; text-align: center; padding: 12px 0; margin: 20px 2%;}.o_savable[data-oe-type=html].oe_empty:empty, .o_savable[data-oe-type=html].oe_empty:empty.text-muted{color: white !important;}.o_savable[data-oe-type=html].oe_empty:empty:before{content: attr(data-editor-message); display: block; font-size: 18px; font-family: "-apple-system", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, "Odoo Unicode Support Noto", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";}.o_savable[data-oe-type=html].oe_empty:empty:not(:empty)[data-editor-message-default]:before{content: none;}.o_savable[data-oe-type=html].oe_empty:empty:after{content: attr(data-editor-sub-message); display: block; font-size: 16px; font-family: "-apple-system", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, "Odoo Unicode Support Noto", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";}.o_savable[data-oe-type=html].oe_empty:empty::before, .o_savable[data-oe-type=html].oe_empty:empty::after{text-shadow: 0 0 5px #01bad2;}.oe_structure_solo > .oe_drop_zone{transform: translateY(10px);}.o-we-hint{position: relative;}.o-we-hint:after{content: attr(o-we-hint-text); position: absolute; top: 0; left: 0; display: block; color: inherit; opacity: 0.4; pointer-events: none; text-align: inherit; width: 100%;}.css_non_editable_mode_hidden, .o_savable .media_iframe_video .css_editable_mode_display{display: block !important;}[data-snippet].o_snippet_previewing_on_drag > *:not(.o_snippet_drag_preview){display: none !important;}.o_we_force_no_transition{transition: none !important;}.oe_structure_empty_message:not(:has(> .oe_drop_zone)):after{background: rgba(1, 186, 210, 0.5); outline: 1px dashed #67d6e4; outline-offset: -1px; border: 1px solid #01bad2; border-radius: 3px; min-height: 30px; text-align: center; content: attr(data-editor-message); color: white; font-size: 18px; padding: 112px 0px; margin: 20px 2%; font-family: "-apple-system", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, "Odoo Unicode Support Noto", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; text-shadow: 0 0 5px rgba(100, 100, 100, 0.5);}.oe_structure_empty_message:not(:has(> .oe_drop_zone)):after, .oe_structure_empty_message:not(:has(> .oe_drop_zone)):after.text-muted{color: white !important;}.oe_structure_empty_message:not(:has(> .oe_drop_zone)):after:before{content: attr(data-editor-message); display: block; font-size: 18px; font-family: "-apple-system", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, "Odoo Unicode Support Noto", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";}.oe_structure_empty_message:not(:has(> .oe_drop_zone)):after:not(:empty)[data-editor-message-default]:before{content: none;}.oe_structure_empty_message:not(:has(> .oe_drop_zone)):after:after{content: attr(data-editor-sub-message); display: block; font-size: 16px; font-family: "-apple-system", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, "Odoo Unicode Support Noto", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";}.oe_structure_empty_message:not(:has(> .oe_drop_zone)):after::before, .oe_structure_empty_message:not(:has(> .oe_drop_zone)):after::after{text-shadow: 0 0 5px #01bad2;}.oe_structure_empty_message > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone){background: rgba(1, 186, 210, 0.5); outline: 1px dashed #67d6e4; outline-offset: -1px; border: 1px solid #01bad2; border-radius: 3px; min-height: 30px; text-align: center; height: auto; width: 96%; padding: 112px 0; margin: 20px 2%;}.oe_structure_empty_message > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone), .oe_structure_empty_message > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone).text-muted{color: white !important;}.oe_structure_empty_message > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):before{content: attr(data-editor-message); display: block; font-size: 18px; font-family: "-apple-system", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, "Odoo Unicode Support Noto", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";}.oe_structure_empty_message > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):not(:empty)[data-editor-message-default]:before{content: none;}.oe_structure_empty_message > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone):after{content: attr(data-editor-sub-message); display: block; font-size: 16px; font-family: "-apple-system", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, "Odoo Unicode Support Noto", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";}.oe_structure_empty_message > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone)::before, .oe_structure_empty_message > .oe_drop_zone.oe_insert:not(.oe_vertical):not(.oe_sanitized_drop_zone)::after{text-shadow: 0 0 5px #01bad2;}
+
+/* /html_builder/static/src/core/grid_layout/grid_layout.edit.scss */
+ .o_we_background_grid{padding: 0 !important;}.o_we_background_grid .o_we_cell{fill: #FFFFFF; fill-opacity: .1; stroke: #000000; stroke-opacity: .2; stroke-width: 1px; filter: drop-shadow(-1px -1px 0px rgba(255, 255, 255, 0.3));}.o_we_background_grid.o_we_grid_preview{pointer-events: none;}.o_we_background_grid.o_we_grid_preview .o_we_cell{animation: gridPreview 2s 0.5s;}@keyframes gridPreview{to{fill-opacity: 0; stroke-opacity: 0;}}.o_we_drag_helper{padding: 0; border: 4px solid #01bad2; border-radius: 4px; outline: 1px solid #67d6e4; outline-offset: -4px;}@keyframes highlightPadding{from{border: solid rgba(1, 186, 210, 0.2); border-width: var(--grid-item-padding-y) var(--grid-item-padding-x);}to{border: solid rgba(1, 186, 210, 0); border-width: var(--grid-item-padding-y) var(--grid-item-padding-x);}}.o_we_padding_highlight.o_grid_item{position: relative;}.o_we_padding_highlight.o_grid_item::after{content: ""; position: absolute; top: 0; left: 0; bottom: 0; right: 0; animation: highlightPadding 2s; pointer-events: none;}
+
+/* /html_builder/static/src/core/operation.edit.scss */
+ .o_loading_screen{position: fixed; top: 0; left: 0; bottom: 0; right: 0; z-index: 2000;}.o_loading_screen:not(.o_we_ui_loading) > img{display: none;}.o_loading_screen.o_we_ui_loading{background-color: rgba(0, 0, 0, 0.2); color: #FFFFFF;}
+
+/* /html_builder/static/src/plugins/image/image_position_overlay.edit.scss */
+ .o_we_image_positioning{z-index: 2000 !important;}.o_we_image_positioning > *:not(.s_parallax_bg_wrap, .s_parallax_bg, .o_we_bg_filter, .o_we_shape){visibility: hidden;}
+
+/* /html_builder/static/src/sidebar/invisible_elements.edit.scss */
+ .o_snippet_override_invisible{display: block !important; opacity: 70%; position: relative;}.o_snippet_override_invisible.d-lg-flex, .o_snippet_override_invisible.d-md-flex, .o_snippet_override_invisible.o_half_screen_height, .o_snippet_override_invisible.o_three_quarter_height, .o_snippet_override_invisible.o_full_screen_height{display: flex !important;}.o_snippet_override_invisible::before{position: absolute; width: -webkit-fill-available; width: -moz-available; right: 20px; z-index: 100; font-family: "Material Symbols Outlined"; text-align: right; color: #01bad2; pointer-events: none; content: ".";}.o_snippet_override_invisible.d-md-none::before, .o_snippet_override_invisible.d-lg-none::before{font-size: 50px; content: "desktop_access_disabled";}.o_snippet_override_invisible:not(.d-md-none):not(.d-lg-none)::before{font-size: 30px; content: "mobile_off";}.o_conditional_hidden{display: none !important;}
+
+/* /html_editor/static/src/main/translate/translate_plugin.scss */
+ @keyframes fade{0%, 100%{opacity: 0;}30%, 70%{opacity: 1;}}.o-translator-content{position: absolute; background: rgba(1, 186, 210, 0.5); opacity: 0; animation: fade 1.5s ease-in-out; z-index: 1; outline: 2px dashed #01bad2; outline-offset: -2px;}.o-translator-translated > *:last-child{margin-bottom: 0;}button.o-translator-translated{text-align: start;}.o-message-error{color: #d44c59; font-weight: bold; --bg-opacity: 0.25;}.o-translate-selected{background-color: darkgray;}.o-translate{background-color: lightgray;}.o-translate:hover{background-color: darkgray;}
+
+/* /html_editor/static/src/main/link/link.scss */
+ .odoo-editor-editable a.o_link_in_selection:not(.btn){background-color: #a6e3e2; color: black !important; border: 1px dashed #008f8c; margin: -1px; -webkit-text-fill-color: black;}.odoo-editor-editable[contenteditable=true].btn, .odoo-editor-editable[contenteditable=true] .btn, .odoo-editor-editable [contenteditable=true].btn, .odoo-editor-editable [contenteditable=true] .btn{user-select: auto; cursor: text;}.odoo-editor-editable [contenteditable=false] .btn{cursor: pointer;}.odoo-editor-editable span[class$="-fs"] .btn:not(.o_btn_with_font_size), .odoo-editor-editable span.small .btn:not(.o_btn_with_font_size), .odoo-editor-editable span[style*="font-size"] .btn:not(.o_btn_with_font_size){font-family: unset; font-size: unset;}.odoo-editor-editable span[class$="-fs"] a:not(.btn), .odoo-editor-editable span.small a:not(.btn), .odoo-editor-editable span[style*="font-size"] a:not(.btn){font-size: inherit !important;}.odoo-editor-editable font[class^="text-o-"] a, .odoo-editor-editable font[style*="color"] a{color: inherit !important;}
+
+/* /portal/static/src/scss/portal.edit.scss */
+ #discussion{pointer-events: none;}
+
+/* /website/static/src/builder/plugins/content_width_option.edit.scss */
+ .o_container_preview{outline: 2px dashed #01bad2;}
+
+/* /website/static/src/builder/plugins/form/form_option.edit.scss */
+ .s_website_form .s_website_form_field_hidden{display: block !important; opacity: 0.5;}.s_website_form .s_website_form_field_hidden_if{display: block !important; background-color: #D9D9D9;}.s_website_form .s_website_form_check_label{pointer-events: none;}.s_website_form .o_show_form_success_message.d-none{display: block !important;}.s_website_form .o_show_form_success_message:not(.d-none){display: none !important;}.s_website_form .s_website_form_label [contenteditable="true"]{cursor: text;}.s_website_form .s_website_form_label_content[contenteditable="true"][data-show-default-label]::after{content: attr(data-default-label-content); opacity: 0.3;}
+
+/* /website/static/src/builder/plugins/options/clickable_card.edit.scss */
+ body.editor_enable .s_card a.stretched-link{pointer-events: none !important;}
+
+/* /website/static/src/builder/plugins/options/countdown_option.edit.scss */
+ .s_countdown .s_countdown_metrics > span[data-oe-translation-state]{display: inherit; gap: inherit;}.o_savable .s_countdown.s_countdown_enable_preview.hide-countdown .s_countdown_wrapper, .o_savable .s_countdown.s_countdown_enable_preview.hide-countdown .s_countdown_canvas_wrapper, .o_savable .s_countdown.s_countdown_enable_preview.hide-countdown .s_countdown_inline_wrapper, .o_savable .s_countdown.s_countdown_enable_preview.hide-countdown .s_countdown_title{display: none !important;}.o_savable .s_countdown.s_countdown_enable_preview .s_countdown_end_message{display: initial !important;}
+
+/* /website/static/src/builder/plugins/options/emphasize_animated_text.edit.scss */
+ .o_animated_text_emphasized .o_animated_text{position: relative;}.o_animated_text_emphasized .o_animated_text:after{content: ""; pointer-events: none; position: absolute; top: 0; left: 0; bottom: 0; right: 0; z-index: 1; border: 1px dotted white; background-color: rgba(173, 255, 47, 0.2);}
+
+/* /website/static/src/builder/plugins/options/image_gallery_option.edit.scss */
+ .s_image_gallery .o_empty_gallery_alert .o_add_images{cursor: pointer;}
+
+/* /website/static/src/builder/plugins/options/map_option.edit.scss */
+ .s_map iframe{pointer-events: none;}
+
+/* /website/static/src/builder/plugins/options/mega_menu_option.edit.scss */
+ body.editor_enable .hidden_mega_menu_li{display: block !important;}
+
+/* /website/static/src/builder/translate.edit.scss */
+ html[lang] > body.editor_enable [data-oe-translation-state]:is(.o_savable, .o_savable_attribute):not(.o_not_editable *, .o_not_editable){--text-translate-highlight-color: rgba(255, 255, 90, 0.5);}html[lang] > body.editor_enable [data-oe-translation-state]:is(.o_savable, .o_savable_attribute):not(.o_not_editable *, .o_not_editable)[data-oe-translation-state="translated"], html[lang] > body.editor_enable [data-oe-translation-state]:is(.o_savable, .o_savable_attribute):not(.o_not_editable *, .o_not_editable).o_dirty, html[lang] > body.editor_enable [data-oe-translation-state]:is(.o_savable, .o_savable_attribute):not(.o_not_editable *, .o_not_editable).oe_translated, html[lang] > body.editor_enable [data-oe-translation-state]:is(.o_savable, .o_savable_attribute):not(.o_not_editable *, .o_not_editable) .oe_translated{--text-translate-highlight-color: rgba(120, 215, 110, 0.5);}html[lang] > body.editor_enable [data-oe-translation-state]:is(.o_savable, .o_savable_attribute):not(.o_not_editable *, .o_not_editable), html[lang] > body.editor_enable [data-oe-translation-state]:is(.o_savable, .o_savable_attribute):not(.o_not_editable *, .o_not_editable) .oe_translated, html[lang] > body.editor_enable [data-oe-translation-state]:is(.o_savable, .o_savable_attribute):not(.o_not_editable *, .o_not_editable) .o_translation_state_inner_span{background-color: var(--text-translate-highlight-color) !important;}html[lang] > body.editor_enable [data-oe-translation-state]:is(.o_savable, .o_savable_attribute):not(.o_not_editable *, .o_not_editable):where(img), html[lang] > body.editor_enable [data-oe-translation-state]:is(.o_savable, .o_savable_attribute):not(.o_not_editable *, .o_not_editable) .oe_translated:where(img), html[lang] > body.editor_enable [data-oe-translation-state]:is(.o_savable, .o_savable_attribute):not(.o_not_editable *, .o_not_editable) .o_translation_state_inner_span:where(img){outline: 8px solid var(--text-translate-highlight-color) !important;}.s_website_form input:not(.o_translatable_attribute), .s_searchbar_input input:not(.o_translatable_attribute), .js_subscribe input:not(.o_translatable_attribute), .s_group input:not(.o_translatable_attribute), .s_donation_form input:not(.o_translatable_attribute), .s_age_verification_popup input:not(.o_translatable_attribute){pointer-events: none;}.s_website_form textarea:not(.o_translatable_attribute):not(.o_translatable_text){pointer-events: none;}html[data-edit_translations="1"] .o_translate_mode_hidden{display: none !important;}
+
+/* /website/static/src/scss/website.edit.scss */
+ header#top:not(.o_header_is_scrolled) + main #wrap .oe_drop_zone:first-child{z-index: 1030;}.parallax > .oe_structure > .oe_drop_zone:first-child, .s_animated_cover > .oe_structure > .oe_drop_zone:first-child{top: 15px;}.parallax > .oe_structure > .oe_drop_zone:last-child, .s_animated_cover > .oe_structure > .oe_drop_zone:last-child{bottom: 15px;}
+
+/* /website/static/src/snippets/s_ecomm_categories_showcase/categories_showcase.edit.scss */
+ .s_ecomm_categories_showcase .s_ecomm_categories_showcase_block > .container{overflow: hidden;}
+
+/* /website/static/src/snippets/s_floating_blocks/floating_blocks.edit.scss */
+ .s_floating_blocks .s_floating_blocks_block > .container, .s_floating_blocks .s_floating_blocks_block > .container-fluid, .s_floating_blocks .s_floating_blocks_block > .o_container_small{overflow: hidden;}.s_floating_blocks.o_disable_cards_overlap .s_floating_blocks_block{top: auto !important; transform: none !important; transition: transform 0.2s linear;}
+
+/* /website/static/src/snippets/s_whatsapp/whatsapp.edit.scss */
+ .s_whatsapp .s_whatsapp_user_input{pointer-events: none;}

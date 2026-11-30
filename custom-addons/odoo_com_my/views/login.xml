@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="login_odoo_com" inherit_id="web.login" name="Odoo.com login">
+        <xpath expr="//owl-component[@name='web.user_switch']" position="replace"/>
+        <xpath expr="//form[contains(@t-attf-class, 'oe_login_form')]" position="attributes">
+            <attribute name="t-attf-class">oe_login_form</attribute>
+            <attribute name="data-captcha" remove="login"/>
+        </xpath>
+        <xpath expr="//div[hasclass('oe_login_buttons')]/button[@type='submit' and not(@name)]" position="replace">
+            <button type="submit" class="btn btn-primary">Sign in</button>
+        </xpath>
+        <xpath expr="//div[hasclass('oe_login_buttons')]" position="before">
+            <div t-if="not error" class="alert alert-info mb-3" role="status">
+                Access and manage your documents and databases from odoo.com.
+            </div>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="header_brand_odoo_logo" inherit_id="website.option_header_brand_name" name="Odoo.com logo">
+        <xpath expr="//a" position="replace">
+            <a t-att-href="href or '/'" t-attf-class="navbar-brand #{_link_class} o_odoo_com_logo">
+                <span class="o_logo"><span class="visually-hidden">Odoo</span></span>
+            </a>
+        </xpath>
+    </template>
+
+    <template id="try_it_free" inherit_id="portal.user_sign_in" name="Try it free">
+        <xpath expr="//li" position="after">
+            <li groups="base.group_public" t-attf-class="#{_item_class} o_no_autohide_item">
+                <a href="/trial" class="btn btn-primary btn-sm text-nowrap">Try it free</a>
+            </li>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,117 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * theme_brutalist
+#
+# Bone NI <bounkirdni@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server saas~19.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-28 17:44+0000\n"
+"PO-Revision-Date: 2026-11-10 16:37+0000\n"
+"Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
+"Language-Team: Lao <https://translate.odoo.com/projects/odoo-20/"
+"theme_brutalist/lo/>\n"
+"Language: lo\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.8.1\n"
+
+#. module: theme_brutalist
+#: model_terms:theme.ir.ui.view,arch:theme_brutalist.s_wavy_grid
+msgid ""
+"<em>Designed</em> for<br/><font class=\"bg-o-color-2\">Modern Living</font>"
+msgstr ""
+"<em>ອອກແບບ</em> ສຳລັບ<br/><font class=\"bg-o-color-2\">ການດຳລົງຊີວິດແບບທັນສະໄໝ</"
+"font>"
+
+#. module: theme_brutalist
+#: model_terms:theme.ir.ui.view,arch:theme_brutalist.s_framed_intro
+msgid ""
+"<span style=\"font-size: clamp(8px, 1em + 6vw, 400px);\">Emma<br/>Anderson</"
+"span>"
+msgstr ""
+"<span style=\"font-size: clamp(8px, 1em + 6vw, 400px);\">ເອມມາ<br/>ແອນເດີສັນ</"
+"span>"
+
+#. module: theme_brutalist
+#: model_terms:theme.ir.ui.view,arch:theme_brutalist.configurator_s_framed_intro
+msgid ""
+"<span style=\"font-size: clamp(8px, 1em + 7.6402vw, 400px);\">Craft<br/"
+">Portfolio</span>"
+msgstr ""
+"<span style=\"font-size: clamp(8px, 1em + 7.6402vw, 400px);\">ແຟ້ມຜົນງານ<br/>ສ້າ"
+"ງສັນ</span>"
+
+#. module: theme_brutalist
+#: model_terms:theme.ir.ui.view,arch:theme_brutalist.s_title
+msgid ""
+"A product is only a starting point. What shapes the work is vision, craft, "
+"and an obsession with the smallest detail."
+msgstr ""
+"ຜະລິດຕະພັນເປັນພຽງແຕ່ຈຸດເລີ່ມຕົ້ນເທົ່ານັ້ນ. ສິ່ງທີ່ຫຼໍ່ຫຼອມຜົນງານແມ່ນວິໄສທັດ, ຝີມື, ແລະ ຄວາມໃສ່ໃຈໃນລາຍລະອຽ"
+"ດທີ່ນ້ອຍທີ່ສຸດ."
+
+#. module: theme_brutalist
+#: model:ir.module.module,shortdesc:base.module_theme_brutalist
+msgid "Brutalist Theme"
+msgstr "ຮູບແບບ Brutalist"
+
+#. module: theme_brutalist
+#: model:ir.module.module,summary:base.module_theme_brutalist
+msgid "Brutalist, Bold, Raw, Monospace, High Contrast, Modern, Minimal"
+msgstr ""
+"Brutalist, ໂດດເດັ່ນ, ດິບ, ໄລຍະຫ່າງເທົ່າກັນ, ຄວາມຄົມຊັດສູງ, ທັນສະໄໝ, ລຽບງ່າຍ"
+
+#. module: theme_brutalist
+#: model_terms:theme.ir.ui.view,arch:theme_brutalist.s_wavy_grid
+msgid "Core Series"
+msgstr "ຊຸດຫຼັກ"
+
+#. module: theme_brutalist
+#: model:ir.model.fields,field_description:theme_brutalist.field_theme_utils__display_name
+msgid "Display Name"
+msgstr "ຊື່ສະແດງ"
+
+#. module: theme_brutalist
+#: model:ir.model.fields,field_description:theme_brutalist.field_theme_utils__id
+msgid "ID"
+msgstr "ລະຫັດ"
+
+#. module: theme_brutalist
+#: model_terms:theme.ir.ui.view,arch:theme_brutalist.s_wavy_grid
+msgid "Launch Edition"
+msgstr "ລຸ້ນເປີດໂຕ"
+
+#. module: theme_brutalist
+#: model:ir.module.module,description:base.module_theme_brutalist
+msgid ""
+"Minimal header opens onto a personal-brand hero pairing oversized serif "
+"typography with a yellow-framed portrait, then an awards list, a centered "
+"statement, and asymmetric black-and-white image grids before a full image "
+"wall and closing visual CTA, with yellow highlight accents as the recurring "
+"visual signature. Editorial and image-forward, portfolio-driven / suited for "
+"architecture firms, photographers, design studios, and personal portfolios"
+msgstr ""
+"ສ່ວນຫົວແບບລຽບງ່າຍເປີດຕົວດ້ວຍ hero ສຳລັບແບຣນສ່ວນບຸກຄົນ ທີ່ຈັບຄູ່ຕົວໜັງສືແບບ serif ຂະໜາດໃຫຍ່ພິເສດກັບ"
+"ຮູບຄົນໃນກອບສີເຫຼືອງ, ຕາມດ້ວຍລາຍການລາງວັນ, ຂໍ້ຄວາມກາງໜ້າ, ແລະ ຕາຕະລາງຮູບພາບຂາວດຳແບບບໍ່ສະໝ່ຳສ"
+"ະເໝີ ກ່ອນຈະຮອດກຳແພງຮູບພາບເຕັມຈໍ ແລະ ປຸ່ມກະຕຸ້ນການຕັດສິນໃຈ (CTA), ໂດຍມີຈຸດເດັ່ນສີເຫຼືອງເປັນເອກະລັກ"
+"ຫຼັກ. ເໝາະສຳລັບວຽກສິ່ງພິມ ແລະ ເນັ້ນຮູບພາບ, ຂັບເຄື່ອນດ້ວຍແຟ້ມຜົນງານ / ເໝາະສຳລັບບໍລິສັດສະຖາປັດຕະຍະກ"
+"ຳ, ຊ່າງຖ່າຍຮູບ, ສະຕູດິໂອອອກແບບ, ແລະ ແຟ້ມສະສົມຜົນງານສ່ວນຕົວ"
+
+#. module: theme_brutalist
+#: model_terms:theme.ir.ui.view,arch:theme_brutalist.s_wavy_grid
+msgid "The Design Lab"
+msgstr "ຫ້ອງທົດລອງການອອກແບບ"
+
+#. module: theme_brutalist
+#: model:ir.model,name:theme_brutalist.model_theme_utils
+msgid "Theme Utils"
+msgstr "ເຄື່ອງມືຮູບແບບ"
+
+#. module: theme_brutalist
+#: model_terms:theme.ir.ui.view,arch:theme_brutalist.s_wavy_grid
+msgid "Urban Studio"
+msgstr "Urban Studio"

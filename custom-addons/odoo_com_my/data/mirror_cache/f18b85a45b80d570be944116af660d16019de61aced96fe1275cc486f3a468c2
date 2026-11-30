@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en-US" data-website-id="1" data-main-object="ir.ui.view(12143,)" dir="ltr">
+
+
+<!--
+        ___  ___   ___   ___           
+       / _ \|   \ / _ \ / _ \          
+      | (_) | |) | (_) | (_) |         
+       \___/|___/ \___/ \___/          
+   ___ _         _ _                   
+  / __| |_  __ _| | |___ _ _  __ _ ___ 
+ | (__| ' \/ _` | | / -_| ' \/ _` / -_)
+  \___|_||_\__,_|_|_\___|_||_\__, \___|
+                             |___/     
+                             
+  If you're the kind of person who reads source code, you should try our challenge:
+  https://www.odoo.com/jobs/challenge
+-->
+
+
+    <head>
+        <meta charset="utf-8"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+      <meta name="mobile-web-app-capable" content="yes"/>
+        <meta name="generator" content="Odoo"/>
+      <meta name="google-site-verification" content="pgjyH0qvN69B0m_HrTKV6h8TVnbRXp5etEHo19unPy4"/>
+        <meta name="description" content="Skill up and have an impact; want to grow sales?
+be a paperless company? boost productivity?
+Your business hero career starts here."/>
+        <meta name="keywords" content="odoo elearning, odoo learning, odoo training, odoo training center, odoo academy, odoo e learning, odoo functional training, odoo learn, odoo certification, odoo learning program"/>
+            
+        <meta property="og:type" content="website"/>
+        <meta property="og:title" content="Odoo Learn"/>
+        <meta property="og:site_name" content="Odoo"/>
+        <meta property="og:url" content="https://www.odoo.com/slides"/>
+        <meta property="og:image" content="https://www.odoo.com/web/image/website/1/social_default_image"/>
+        <meta property="og:description" content="Skill up and have an impact; want to grow sales?
+be a paperless company? boost productivity?
+Your business hero career starts here."/>
+            
+        <meta name="twitter:card" content="summary_large_image"/>
+        
+        <link rel="alternate" hreflang="ar" href="http://127.0.0.1:8069/ar/slides"/>
+        <link rel="alternate" hreflang="ca" href="http://127.0.0.1:8069/ca_ES/slides"/>
+        <link rel="alternate" hreflang="zh" href="http://127.0.0.1:8069/zh_CN/slides"/>
+        <link rel="alternate" hreflang="zh-tw" href="http://127.0.0.1:8069/zh_TW/slides"/>
+        <link rel="alternate" hreflang="cs" href="http://127.0.0.1:8069/cs_CZ/slides"/>
+        <link rel="alternate" hreflang="da" href="http://127.0.0.1:8069/da_DK/slides"/>
+        <link rel="alternate" hreflang="nl" href="http://127.0.0.1:8069/nl_NL/slides"/>
+        <link rel="alternate" hreflang="en" href="http://127.0.0.1:8069/slides"/>
+        <link rel="alternate" hreflang="fi" href="http://127.0.0.1:8069/fi_FI/slides"/>
+        <link rel="alternate" hreflang="fr" href="http://127.0.0.1:8069/fr_FR/slides"/>
+        <link rel="alternate" hreflang="de" href="http://127.0.0.1:8069/de_DE/slides"/>
+        <link rel="alternate" hreflang="hi" href="http://127.0.0.1:8069/hi_IN/slides"/>
+        <link rel="alternate" hreflang="id" href="http://127.0.0.1:8069/id_ID/slides"/>
+        <link rel="alternate" hreflang="it" href="http://127.0.0.1:8069/it_IT/slides"/>
+        <link rel="alternate" hreflang="ja" href="http://127.0.0.1:8069/ja_JP/slides"/>
+        <link rel="alternate" hreflang="ko" href="http://127.0.0.1:8069/ko_KR/slides"/>
+        <link rel="alternate" hreflang="lt" href="http://127.0.0.1:8069/lt_LT/slides"/>
+        <link rel="alternate" hreflang="pl" href="http://127.0.0.1:8069/pl_PL/slides"/>
+        <link rel="alternate" hreflang="pt" href="http://127.0.0.1:8069/pt_BR/slides"/>
+        <link rel="alternate" hreflang="pt-pt" href="http://127.0.0.1:8069/pt_PT/slides"/>
+        <link rel="alternate" hreflang="ro" href="http://127.0.0.1:8069/ro_RO/slides"/>
+        <link rel="alternate" hreflang="ru" href="http://127.0.0.1:8069/ru_RU/slides"/>
+        <link rel="alternate" hreflang="sk" href="http://127.0.0.1:8069/sk_SK/slides"/>
+        <link rel="alternate" hreflang="sl" href="http://127.0.0.1:8069/sl_SI/slides"/>
+        <link rel="alternate" hreflang="es" href="http://127.0.0.1:8069/es/slides"/>
+        <link rel="alternate" hreflang="es-es" href="http://127.0.0.1:8069/es_ES/slides"/>
+        <link rel="alternate" hreflang="sv" href="http://127.0.0.1:8069/sv_SE/slides"/>
+        <link rel="alternate" hreflang="th" href="http://127.0.0.1:8069/th_TH/slides"/>
+        <link rel="alternate" hreflang="tr" href="http://127.0.0.1:8069/tr_TR/slides"/>
+        <link rel="alternate" hreflang="uk" href="http://127.0.0.1:8069/uk_UA/slides"/>
+        <link rel="alternate" hreflang="vi" href="http://127.0.0.1:8069/vi_VN/slides"/>
+        <link rel="alternate" hreflang="x-default" href="http://127.0.0.1:8069/slides"/>
+        <link rel="canonical" href="http://127.0.0.1:8069/slides"/>
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin=""/>
+        <link rel="apple-touch-icon" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fwebsite%2F1%2Ffavicon%3Funique%3De00425c"/>
+        <title>Odoo Learn</title>
+        <link type="image/x-icon" rel="shortcut icon" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fwebsite%2F1%2Ffavicon%3Funique%3De00425c"/>
+                <link type="text/css" rel="stylesheet" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F8fb6908%2Fsocial_push_notifications.assets_push_notifications.min.css"/>
+        <link rel="preload" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F0f8a7f3%2Fweb.fontawesome.min.woff2" as="font" crossorigin=""/>
+        <link rel="preload" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2Fef84e3c%2Fweb.odoo_ui_icons.min.woff2" as="font" crossorigin=""/>
+        <link type="text/css" rel="stylesheet" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F00d8416%2Fweb.assets_frontend.min.css"/>
+        <script type="text/javascript" src="http://127.0.0.1:8069/odoo_com_my/static/src/js/livechat_cors_shim.js"></script>
+        <script id="web.layout.odooscript" type="text/javascript">
+            var odoo = {
+                csrf_token: "cd9fc86ac4cab19a9bd58459a7dc25d5e5cca718o1827599843",
+                debug: "",
+            };
+        </script>
+        <script type="text/javascript">
+            odoo.__session_info__ = {"is_admin": false, "is_system": false, "is_public": true, "is_internal_user": false, "is_website_user": true, "uid": null, "registry_hash": "1058c551b33b62487370ef60934567bd5332975ba7fe8e2a557a94c1488e3f20", "is_frontend": true, "profile_session": null, "profile_collectors": null, "profile_params": null, "show_effect": true, "currencies": {"1": {"name": "EUR", "symbol": "\u20ac", "position": "after", "digits": [69, 2]}, "2": {"name": "USD", "symbol": "US$", "position": "before", "digits": [69, 2]}, "4": {"name": "CAD", "symbol": "CAD", "position": "after", "digits": [69, 2]}, "5": {"name": "CHF", "symbol": "CHF", "position": "after", "digits": [69, 2]}, "6": {"name": "BRL", "symbol": "R$", "position": "before", "digits": [69, 2]}, "7": {"name": "CNY", "symbol": "CNY", "position": "after", "digits": [69, 2]}, "10": {"name": "DKK", "symbol": "kr", "position": "after", "digits": [69, 2]}, "11": {"name": "HUF", "symbol": "HUF", "position": "after", "digits": [69, 2]}, "16": {"name": "PLN", "symbol": "z\u0142", "position": "after", "digits": [69, 2]}, "18": {"name": "GBP", "symbol": "GBP", "position": "after", "digits": [69, 2]}, "19": {"name": "ARS", "symbol": "ARS", "position": "after", "digits": [69, 2]}, "20": {"name": "INR", "symbol": "Rs", "position": "after", "digits": [69, 2]}, "21": {"name": "AUD", "symbol": "AUD", "position": "after", "digits": [69, 2]}, "24": {"name": "VND", "symbol": "\u20ab", "position": "after", "digits": [69, 2]}, "25": {"name": "HKD", "symbol": "HK$", "position": "after", "digits": [69, 2]}, "26": {"name": "JPY", "symbol": "\u00a5", "position": "after", "digits": [69, 2]}, "27": {"name": "BGN", "symbol": "\u043b\u0432", "position": "after", "digits": [69, 2]}, "30": {"name": "RON", "symbol": "kr", "position": "after", "digits": [69, 2]}, "34": {"name": "KRW", "symbol": "\u20a9", "position": "after", "digits": [69, 2]}, "35": {"name": "MXN", "symbol": "Mex$", "position": "before", "digits": [69, 2]}, "36": {"name": "MYR", "symbol": "RM", "position": "after", "digits": [69, 2]}, "37": {"name": "NZD", "symbol": "$", "position": "after", "digits": [69, 2]}, "38": {"name": "PHP", "symbol": "Php", "position": "before", "digits": [69, 2]}, "39": {"name": "SGD", "symbol": "$", "position": "after", "digits": [69, 2]}, "40": {"name": "THB", "symbol": "\u0e3f", "position": "after", "digits": [69, 2]}, "41": {"name": "ZAR", "symbol": "R", "position": "after", "digits": [69, 2]}, "44": {"name": "MUR", "symbol": "Rs", "position": "after", "digits": [69, 2]}, "45": {"name": "XOF", "symbol": "CFA", "position": "after", "digits": [69, 0]}, "59": {"name": "BDT", "symbol": "\u09f3", "position": "after", "digits": [69, 2]}, "80": {"name": "EGP", "symbol": "E\u00a3", "position": "after", "digits": [69, 2]}, "93": {"name": "ISK", "symbol": "kr", "position": "after", "digits": [69, 2]}, "100": {"name": "KES", "symbol": "KSh", "position": "after", "digits": [69, 2]}, "115": {"name": "MNT", "symbol": "\u20ae", "position": "after", "digits": [69, 2]}, "116": {"name": "MAD", "symbol": " \u062f.\u0645", "position": "after", "digits": [69, 2]}, "122": {"name": "MZN", "symbol": "MT", "position": "after", "digits": [69, 2]}, "137": {"name": "AED", "symbol": "AED", "position": "after", "digits": [69, 2]}, "141": {"name": "TND", "symbol": "DT", "position": "after", "digits": [69, 2]}, "146": {"name": "TWD", "symbol": "NT$", "position": "after", "digits": [69, 2]}, "151": {"name": "LKR", "symbol": "Rs", "position": "after", "digits": [69, 2]}, "158": {"name": "SAR", "symbol": "SR", "position": "after", "digits": [69, 2]}, "166": {"name": "QAR", "symbol": "QR", "position": "after", "digits": [69, 2]}, "171": {"name": "PKR", "symbol": "Rs.", "position": "after", "digits": [69, 2]}, "178": {"name": "SEK", "symbol": "kr", "position": "after", "digits": [69, 2]}, "183": {"name": "NOK", "symbol": "kr", "position": "before", "digits": [69, 2]}, "193": {"name": "IDR", "symbol": "Rp", "position": "before", "digits": [69, 2]}, "194": {"name": "CZK", "symbol": "K\u010d", "position": "after", "digits": [69, 2]}}, "quick_login": true, "bundle_params": {"lang": "en_US", "website_id": 1}, "server_version": "saas~19.3+e", "server_version_info": ["saas~19", 3, 0, "final", 0, "e"], "test_mode": false, "websocket_worker_version": "saas-19.3-2", "translationURL": "/website/translations", "translation_hash": "", "geoip_country_code": "US", "geoip_phone_code": 1, "lang_url_code": "en_US", "turnstile_site_key": "0x4AAAAAAADwqVOUIWCeR_H8", "public_partner_id": null, "add_to_cart_action": "stay"};
+            if (!/(^|;\s)tz=/.test(document.cookie)) {
+                const userTZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                document.cookie = `tz=${userTZ}; path=/`;
+            }
+        </script>
+        <script type="text/javascript" defer="defer" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F7adc926%2Fweb.assets_frontend_minimal.min.js" onerror="__odooAssetError=1"></script>
+        <script type="text/javascript" data-src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F89ad562%2Fweb.assets_frontend_lazy.min.js" onerror="__odooAssetError=1"></script>
+                <script type="text/javascript" data-src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F18f4340%2Fsocial_push_notifications.assets_push_notifications.min.js" onerror="__odooAssetError=1"></script>
+        
+            
+            <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  "name": "Odoo",
+  "url": "https://www.odoo.com",
+  "logo": "https://www.odoo.com/logo.png?company=1",
+  "sameAs": [
+    "https://twitter.com/odoo",
+    "https://www.facebook.com/odoo",
+    "https://github.com/odoo",
+    "https://www.linkedin.com/company/odoo",
+    "https://www.youtube.com/user/OpenERPonline"
+  ]
+}</script>
+                    <script>
+            
+                if (!window.odoo) {
+                    window.odoo = {};
+                }
+                odoo.__session_info__ = Object.assign(odoo.__session_info__ || {}, {
+                    ...{"server_version": "saas~19.3+e", "server_version_info": ["saas~19", 3, 0, "final", 0, "e"], "websocket_worker_version": "saas-19.3-2"},
+                    livechatData: {
+                        can_load_livechat: true,
+                        serverUrl: "https://www.odoo.com",
+                        options: {"header_background_color": "#714b67", "button_background_color": "#714b67", "title_color": "#FFFFFF", "button_text_color": "#FFFFFF", "button_text": "Chat with a human!", "default_message": "Welcome to Odoo. How can I help you today?", "channel_name": "Odoo Website ALL", "channel_id": 19, "review_link": false, "default_username": "Visitor"},
+                    },
+                    test_mode: false,
+                });
+            
+                    </script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+
+        </script>
+            <noscript>
+                <style>
+                    /* Prevent animated elements hiding */
+                    .o_animate_in_children > * {
+                        opacity: 1!important;
+                        -webkit-transform: scale(1)!important;
+                        -ms-transform: scale(1)!important;
+                        transform: scale(1)!important;
+                    }
+                </style>
+            </noscript>
+        
+    <style data-odoo-align>.o_main_header .o_header_buttons>.nav-item:not(.d-none),.o_main_header .o_header_buttons .nav-item:not(.d-none){display:flex!important;align-items:center!important;height:60px!important;}.o_main_header .o_header_buttons .trial_link{margin:0!important;}.o_main_header .o_wsale_my_cart{display:none!important;}</style></head>
+    <body class="o_wslides_body o_website_slides_courses_home">
+        
+
+
+
+
+
+        <div id="wrapwrap" class="    o_odoo_courses_homepage  o_footer_effect_enable">
+            <a class="o_skip_to_content btn btn-primary rounded-0 visually-hidden-focusable position-absolute start-0" href="#wrap">Skip to Content</a>
+                <header id="top" data-anchor="true" data-name="Header" data-extra-items-toggle-aria-label="Extra items button" class="   o_no_autohide_menu o_affix_enabled o_header_fixed o_header_fade_out o_main_header o_not_editable" style=" ">
+    <span id="o_fake_header_disclaimer"></span><div class="o_main_header_main top_menu" id="top_menu">
+                <a class="float-start o_logo" href="http://127.0.0.1:8069/"><span class="visually-hidden">Odoo</span></a>
+                <a href="#" role="button" class="o_mobile_menu_toggle d-inline-block d-lg-none">
+                    <i class="fa fa-bars" focusable="false"></i><span class="visually-hidden">Menu</span>
+                </a>
+                <ul class="o_header_buttons list-unstyled">
+            <li class="o_wsale_my_cart nav-item me-lg-0 d-none">
+                <a href="http://127.0.0.1:8069/shop/cart" class="nav-link px-1" aria-label="Shopping Cart">
+                    <i class="fa fa-shopping-cart"></i><sup class="my_cart_quantity rounded-pill bg-o-color-1 ms-1 py-1 px-2"></sup>
+                </a>
+            </li>
+            <li class="nav-item o_no_autohide_item">
+                <a href="http://127.0.0.1:8069/web/login" class="nav-link">Sign in</a>
+            </li>
+        <li class="nav-item o_no_autohide_item"><a class="btn btn-primary btn-sm text-nowrap trial_link" href="http://127.0.0.1:8069/trial">Try it free</a>
+        </li>
+                </ul>
+                <ul class="o_primary_nav">
+                    <li class="dropdown">
+                            <a href="#" aria-label="Apps: use the dropdown menu to switch apps" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" class="dropdown-toggle x_wd_no_caret">Apps</a>
+                        <div class="start-0 dropdown-menu o_secondary_nav" data-bs-parent="o_primary_nav">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-lg-3 o_finance_apps ">
+                                        <div class="o_nav_app_family">Finance</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/accounting">Accounting</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/invoicing">Invoicing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/expenses">Expenses</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/sign">Sign</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/spreadsheet">Spreadsheet</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/esg">ESG</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_sale_apps ">
+                                        <div class="o_nav_app_family">Sales</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/crm">CRM</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/sales">Sales</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/subscriptions">Subscriptions</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/point-of-sale-shop">POS Shop</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/point-of-sale-restaurant">POS Restaurant</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/rental">Rental</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_website_apps ">
+                                        <div class="o_nav_app_family">Websites</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/website">Website Builder</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/ecommerce">eCommerce</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/events">Events</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/blog">Blog</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/elearning">eLearning</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/forum">Forum</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_inventory_apps ">
+                                        <div class="o_nav_app_family">Supply Chain</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/inventory">Inventory</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/manufacturing">Manufacturing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/maintenance">Maintenance</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/plm">PLM</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/quality">Quality</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/purchase">Purchase</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-3 o_hr_apps ">
+                                        <div class="o_nav_app_family">Human Resources</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/employees">Employees</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/payroll">Payroll</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/recruitment">Recruitment</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/time-off">Time Off</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/appraisals">Appraisals</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/fleet">Fleet</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_marketing_apps ">
+                                        <div class="o_nav_app_family">Marketing</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/social-marketing">Social Marketing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/email-marketing">Email Marketing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/sms-marketing">SMS Marketing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/marketing-automation">Marketing Automation</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/whatsapp">WhatsApp</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/surveys">Surveys</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_services_apps ">
+                                        <div class="o_nav_app_family">Services</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/project">Project</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/timesheet">Timesheets</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/planning">Planning</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/appointments">Appointments</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/live-chat">Live Chat</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/helpdesk">Helpdesk</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_productivity_apps ">
+                                        <div class="o_nav_app_family">Productivity</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/artificial-intelligence">Artificial Intelligence</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/discuss">Discuss</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/voip">Phone</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/iot">IoT</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/documents">Documents</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/knowledge">Knowledge</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="o_store_link d-md-flex justify-content-md-center">
+                                <a class="mx-md-3 px-3 dropdown-item" href="https://apps.odoo.com/apps/modules"><i class="fa fa-cube fa-fw me-2"></i>Third party apps</a>
+                                <a class="mx-md-3 px-3 dropdown-item" href="http://127.0.0.1:8069/app/studio"><i class="fa fa-pencil fa-fw me-2"></i>Odoo Studio</a>
+                                <a href="https://www.odoo.sh" class="mx-md-3 px-3"><i class="fa fa-cloud fa-fw me-2"></i>Odoo Cloud Platform</a>
+                            </span>
+                        </div>
+                    </li>
+                        
+                        <li class="dropdown">
+                                <a href="#" aria-label="Industries: use the dropdown menu to find links to industries related pages" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" class="dropdown-toggle x_wd_no_caret">Industries</a>
+                            <div class="start-0 dropdown-menu o_secondary_nav" data-bs-parent="o_primary_nav">
+                                <div class="container pb-4">
+                                    <div class="row">
+                                        <div class="col-lg-3 o_retail_industries ">
+                                            <div class="o_nav_app_family">Retail</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/book-store">Book Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/clothing-store">Clothing Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/furniture-store">Furniture Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/grocery-store">Grocery Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hardware-store">Hardware Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/toy-store">Toy Store</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_food_industries ">
+                                            <div class="o_nav_app_family">Food & Hospitality</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/bar-pub">Bar and Pub</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/restaurant">Restaurant</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/fast-food">Fast Food</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/guest-house">Guest House</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/beverage-distributor">Beverage Distributor</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hotel">Hotel</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_real_estate_industries ">
+                                            <div class="o_nav_app_family">Real Estate</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/real-estate-agency">Real Estate Agency</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/architecture-firm">Architecture Firm</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/construction/general-contractor">Construction</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/property-management">Property Management</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/gardening">Gardening</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/property-owner-association">Property Owner Association</a></li>
+
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_consulting_industries ">
+                                            <div class="o_nav_app_family">Consulting</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/accounting-firm">Accounting Firm </a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/odoo-partner">Odoo Partner</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/marketing-agency">Marketing Agency</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/law-firm">Law firm</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/talent-acquisition">Talent Acquisition</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/audit-certification">Audit & Certification</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-3 o_manufacturing_industries ">
+                                            <div class="o_nav_app_family">Manufacturing</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/textile-manufacturing">Textile</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/metal-fabricator">Metal</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/custom-furniture-production">Furnitures</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/food-distribution">Food</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/micro-brewery">Brewery</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/corporate-gifts">Corporate Gifts</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_health_industries ">
+                                            <div class="o_nav_app_family">Health & Fitness</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/sports-club">Sports Facilities</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/eyewear-store">Eyewear Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/fitness-center">Fitness Center</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/personal-trainer">Personal Trainer</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/pharmacy">Pharmacy</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hair-salon">Hair Salon</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_trades_industries ">
+                                            <div class="o_nav_app_family">Trades</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/handyman">Handyman</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/it-hardware-support">IT Hardware & Support</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/solar-energy">Solar Energy Systems</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/electronics-store">Electronic Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/cleaning-services">Cleaning Services</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hvac-services">HVAC Services</a></li>
+
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_others_industries ">
+                                            <div class="o_nav_app_family">Others</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/nonprofit-organization">Nonprofit Organization</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/environmental-agency">Environmental Agency</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/billboard-rental">Billboard Rental</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/photography">Photography</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/bike-leasing">Bike Leasing</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/software-reseller">Software Reseller</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <span class="o_store_link d-md-flex justify-content-center text-center">
+                                    <a class="fs-6 fw-bold px-3" href="http://127.0.0.1:8069/all-industries">Browse all Industries &#10230</a>
+                                </span>
+                            </div>
+                        </li>
+                        
+                        <li class="dropdown">
+                            <a href="#" aria-label="Community: use the dropdown menu to find links to community related pages" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" class="dropdown-toggle x_wd_no_caret">Community</a>
+                            <div class="start-0 dropdown-menu o_secondary_nav pb-0" data-bs-parent="o_primary_nav">
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="col-lg-3 o_learn_com">
+                                            <div class="o_nav_com_family">Learn</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/slides/all/tag/odoo-tutorials-9">Tutorials</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/docs">Documentation</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/slides/all?slide_category=certification">Certifications</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/training-events">Training</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/blog">Blog</a></li>
+                                                <li><a class="dropdown-item" href="https://www.odoo.fm" target="_blank">Podcast</a></li>
+                                            </ul>
+                                            <div class="o_nav_com_family mt-lg-5">Empower Education</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/education/program">Education Program</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/education/scale-up-business-game">Scale Up! Business Game</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/education/visit-odoo">Visit Odoo</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_software_com">
+                                            <div class="o_nav_com_family">Get the Software</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/download">Download</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/editions">Compare Editions</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/release-notes">Releases</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_collab_com">
+                                            <div class="o_nav_com_family">Collaborate</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="https://github.com/odoo">Github</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/forum/help-1">Forum</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/events">Events</a></li>
+                                                <li><a class="dropdown-item" href="https://github.com/odoo/odoo/wiki/Translations">Translations</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/become-a-partner">Become a Partner</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/services/partners">Services for Partners</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/accounting-firms/register">Register your Accounting Firm</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/affiliate">Affiliate Program</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_services_com">
+                                            <div class="o_nav_com_family">Get Services</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/partners">Find a Partner</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/accounting-firms">Find an Accountant</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li>
+                <div class="o_schedule_demo ">
+                    
+                        <a target="_blank" href="http://127.0.0.1:8069/appointment?filter_appointment_type_ids=%255B7440%252C%2B181%252C%2B6865%252C%2B10498%252C%2B1481%252C%2B7511%252C%2B1113%255D" class="dropdown-item text-start">
+                            Meet an advisor
+                        </a>
+                    
+                </div>
+                                                </li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/pricing-packs">Implementation Services</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/blog/customer-reviews-6">Customer References</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/help">Support</a></li>
+                                                <li><a class="dropdown-item" href="https://upgrade.odoo.com">Upgrades</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="o_header_social">
+                                    <div class="social_icons">
+                                        <a target="_blank" href="https://github.com/odoo/odoo" class="d-inline dropdown-item"><i class="fa fa-fw fa-github" focusable="false"></i><span class="visually-hidden">Github</span></a>
+                                        <a target="_blank" href="https://www.youtube.com/channel/UCkQPikELWZFLgQNHd73jkdg" class="d-inline dropdown-item"><i class="fa fa-fw fa-youtube-play" focusable="false"></i><span class="visually-hidden">Youtube</span></a>
+                                        <a target="_blank" href="https://twitter.com/Odoo" class="d-inline dropdown-item"><i class="fa fa-fw fa-twitter" focusable="false"></i><span class="visually-hidden">Twitter</span></a>
+                                        <a target="_blank" href="https://www.linkedin.com/company/odoo" class="d-inline dropdown-item"><i class="fa fa-fw fa-linkedin" focusable="false"></i><span class="visually-hidden">Linkedin</span></a>
+                                        <a target="_blank" href="https://www.instagram.com/odoo.official" class="d-inline dropdown-item"><i class="fa fa-fw fa-instagram" focusable="false"></i><span class="visually-hidden">Instagram</span></a>
+                                        <a target="_blank" href="https://www.facebook.com/odoo" class="d-inline dropdown-item"><i class="fa fa-fw fa-facebook" focusable="false"></i><span class="visually-hidden">Facebook</span></a>
+                                        <a target="_blank" href="https://www.tiktok.com/@odoo" class="d-inline dropdown-item">
+                                            <svg xmlns="http://www.w3.org/2000/svg" style="width: 15px; margin-top: -3px;" class="custom-tiktok" viewBox="0 0 2859 3333" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"><path d="M2081 0c55 473 319 755 778 785v532c-266 26-499-61-770-225v995c0 1264-1378 1659-1932 753-356-583-138-1606 1004-1647v561c-87 14-180 36-265 65-254 86-398 247-358 531 77 544 1075 705 992-358V1h551z"></path></svg>
+                                        </a>
+                                        <a target="_blank" href="https://podcast.odoo.com" class="d-inline dropdown-item"><i class="fa fa-fw fa-spotify" focusable="false"></i><span class="visually-hidden">Spotify</span></a>
+                                    </div>
+                                    <div>
+                                        <a class="d-inline dropdown-item" href="tel:+1(650)691-3277"><i class="fa fa-phone text-muted me-1"></i>+1 (650) 691-3277</a>
+                <div class="o_schedule_demo w-auto">
+                    
+                        <a target="_blank" href="http://127.0.0.1:8069/appointment?filter_appointment_type_ids=%255B7440%252C%2B181%252C%2B6865%252C%2B10498%252C%2B1481%252C%2B7511%252C%2B1113%255D" class="dropdown-item d-inline text-start">
+                            <i class="fa fa-calendar text-muted"></i> Get a demo
+                        </a>
+                    
+                </div>
+                                    </div>
+                                </span>
+                            </div>
+                        </li>
+                        <li><a href="http://127.0.0.1:8069/pricing">Pricing</a></li>
+                        <li><a href="http://127.0.0.1:8069/help">Help</a></li>
+
+
+                </ul>
+            </div>
+    </header>
+                <main class="">
+                    
+        <div id="wrap" class="wrap o_wslides_wrap">
+            <div class="oe_structure oe_empty"></div>
+        <div class="oe_structure oe_empty">
+            
+            <section class="overflow-hidden oe_slides_s_banner" style="background-color:(0, 0, 0, 0); background-image: url(&#34;https://odoocdn.com/website_slides/static/src/img/banner_default.svg&#34;); background-size: cover; background-position: 55% 65%">
+                <div class="container mt-3 mb-5 pt-lg-4 pb-lg-1" data-oe-id="12268" data-oe-xpath="/data/xpath[3]/div" data-oe-model="ir.ui.view" data-oe-field="arch">
+                    <h1 class="display-1 text-white">Knowledge</h1>
+                    <div class="display-2 text-white d-flex">
+                        <span style="padding-top: 0.25em">is a</span>
+                        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_slides%2Fstatic%2Fsrc%2Fimg%2F2019%2Foe_slides_splash_super.svg" class="ml-n2 mr-n4" style="height: 2em; width: auto;" loading="lazy"/>
+                        <span style="padding-top: 0.25em">power!</span>
+                    </div>
+                    <div class="row mt-1 mb-3">
+                        <div class="col-auto text-white">
+                            Skill up and have an impact; want to grow sales?<br class="d-none d-md-inline"/>
+                            be a paperless company? boost productivity?<br class="d-none d-md-inline"/>
+                            Your business hero career starts here.
+                        </div>
+                        <div class="col mt-3 mt-md-0 d-flex">
+                            <div class="border-end d-none d-lg-block ps-0 me-3"></div>
+                            <div>
+                                <a href="#all-courses" class="btn btn-primary btn-lg">Pick a Quest!</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+            <div class="container">
+    
+    <div class="d-flex flex-wrap align-items-md-center gap-2 mt-4 mb-3">
+        <h1 class="h4 mb-0 me-auto">Courses</h1>
+        <div class="d-flex gap-2 flex-grow-1 flex-md-grow-0 align-items-start">
+            
+            <div id="navbarTagGroups" class="d-none d-lg-block">
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                        <li class="dropdown">
+                            <a href="http://127.0.0.1:8069/slides" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="btn btn-light dropdown-toggle " data-bs-target="#navToogleTagGroup4">Courses</a>
+                            <div class="dropdown-menu" id="navToogleTagGroup4">
+                                    <span class="post_link cursor-pointer dropdown-item " data-post="/slides/tag/odoo-tutorials-9?prevent_redirect=True">Odoo Tutorials</span>
+                            </div>
+                        </li>
+                <li class="order-first">
+                    <a class="btn btn-light" href="http://127.0.0.1:8069/slides?slide_category=certification">
+            <img alt="Certification icon" class="o_wss_certification_icon" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_slides%2Fstatic%2Fsrc%2Fimg%2F2019%2Foe_slides_icon_certifications_small.svg" loading="lazy"/>
+                        <span class="ms-1">Certifications</span>
+                    </a>
+                </li>
+                </ul>
+            </div>
+            <div class="d-flex gap-2 align-items-center ms-auto">
+    
+        <form method="get" class="o_searchbar_form s_searchbar_input d-none d-md-flex" data-snippet="s_searchbar_input">
+            <div role="search" class=" o_search_input_group input-group ">
+        <input type="search" name="search" class="border-0 bg-light search-query form-control oe_search_box" placeholder="Search courses..." data-search-type="slides" data-limit="6" data-order-by="name asc"/>
+        <button type="submit" aria-label="Search" title="Search" class=" btn btn-light oe_search_button">
+            <span class="o_search_spinner d-none spinner-border spinner-border-sm text-500" style="--spinner-border-width: 0.1em;" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </span>
+            <small class="o_search_found_results d-none">
+                <span class="o_search_count">107</span> result(s)
+            </small>
+            <i class=" oi oi-search"></i>
+        </button>
+    </div>
+
+            <input name="order" type="hidden" class="o_search_order_by oe_unremovable" value="name asc"/>
+            
+                    
+                    <input type="hidden" name="my" value="0"/>
+                    <input type="hidden" name="prevent_redirect" value="True"/>
+                
+        </form>
+                
+    
+        <form method="get" class="o_searchbar_form s_searchbar_input " data-snippet="s_searchbar_input">
+            <a role="button" title="Search" href="#" class="d-md-none btn-light btn o_not_editable">
+                <i class="fa-stack lh-lg oi oi-search" role="img"></i>
+            </a>
+            <div role="search" class=" o_search_input_group input-group d-none" data-force-modal-trigger="True">
+        <input type="search" name="search" class="border-0 bg-light search-query form-control oe_search_box" placeholder="Search courses..." data-search-type="slides" data-limit="6" data-order-by="name asc"/>
+        <button type="submit" aria-label="Search" title="Search" class=" btn btn-light oe_search_button">
+            <span class="o_search_spinner d-none spinner-border spinner-border-sm text-500" style="--spinner-border-width: 0.1em;" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </span>
+            <small class="o_search_found_results d-none">
+                <span class="o_search_count">107</span> result(s)
+            </small>
+            <i class=" oi oi-search"></i>
+        </button>
+    </div>
+
+            <input name="order" type="hidden" class="o_search_order_by oe_unremovable" value="name asc"/>
+            
+                    <input type="hidden" name="my" value="0"/>
+                    <input type="hidden" name="prevent_redirect" value="True"/>
+                
+        </form>
+                
+                <button class="o_not_editable btn btn-light position-relative d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#o_wslides_index_offcanvas">
+                    <i class="fa fa-sliders"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+                <div class="row">
+                    <div class="col-12 ">
+                        <div class="o_wslides_home_nav">
+                            <div class="o_wprofile_email_validation_container">
+
+                            </div>
+                        </div>
+    <div class="o_wslides_home_main pb-5" id="all-courses">
+        <h2 class="h5 mb-3">All Courses</h2>
+        
+            <div class="row g-4 g-lg-3 g-xxl-4 row-cols-1 row-cols-sm-2 row-cols-xl-4">
+                    <div class="d-flex">
+    <div class="card w-100 h-100 text-decoration-none" data-publish="on">
+        <a href="http://127.0.0.1:8069/slides/getting-started-15">
+            <div class="o_wslides_background_image ratio ratio-16x9"><img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fslide.channel%2F15%2Fimage_512%2FGetting%2520Started%3Funique%3D881ab10" srcset="https://odoocdn.com/web/image/slide.channel/15/image_128/Getting%20Started?unique=881ab10 128w, https://odoocdn.com/web/image/slide.channel/15/image_256/Getting%20Started?unique=881ab10 256w, https://odoocdn.com/web/image/slide.channel/15/image_512/Getting%20Started?unique=881ab10 512w" class="img img-fluid" alt="Getting Started" loading="lazy"/></div>
+        </a>
+        <div class="card-body">
+            <a class="o_line_clamp card-title h6" href="http://127.0.0.1:8069/slides/getting-started-15">Getting Started</a>
+            <div class="card-text d-flex flex-column flex-grow-1 mt-1">
+                
+                <div class="small o_wslides_desc_truncate_2_badges">
+                            <span data-post="/slides/tag/odoo-tutorials-9?prevent_redirect=True" class="post_link cursor-pointer badge o_badge_clickable o_wslides_channel_tag o_color_5">Odoo Tutorials</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer d-flex align-items-center justify-content-between">
+                <small data-oe-type="duration" data-oe-expression="channel.total_time">5h 48m</small>
+                <small>31 steps</small>
+        </div>
+    </div>
+                    </div>
+                    <div class="d-flex">
+    <div class="card w-100 h-100 text-decoration-none" data-publish="on">
+        <a href="http://127.0.0.1:8069/slides/crm-16">
+            <div class="o_wslides_background_image ratio ratio-16x9"><img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fslide.channel%2F16%2Fimage_512%2FCRM%3Funique%3D1563b8a" srcset="https://odoocdn.com/web/image/slide.channel/16/image_128/CRM?unique=1563b8a 128w, https://odoocdn.com/web/image/slide.channel/16/image_256/CRM?unique=1563b8a 256w, https://odoocdn.com/web/image/slide.channel/16/image_512/CRM?unique=1563b8a 512w" class="img img-fluid" alt="CRM" loading="lazy"/></div>
+        </a>
+        <div class="card-body">
+            <a class="o_line_clamp card-title h6" href="http://127.0.0.1:8069/slides/crm-16">CRM</a>
+            <div class="card-text d-flex flex-column flex-grow-1 mt-1">
+                
+                <div class="small o_wslides_desc_truncate_2_badges">
+                            <span data-post="/slides/tag/odoo-tutorials-9?prevent_redirect=True" class="post_link cursor-pointer badge o_badge_clickable o_wslides_channel_tag o_color_5">Odoo Tutorials</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer d-flex align-items-center justify-content-between">
+                <small data-oe-type="duration" data-oe-expression="channel.total_time">2h 40m</small>
+                <small>22 steps</small>
+        </div>
+    </div>
+                    </div>
+                    <div class="d-flex">
+    <div class="card w-100 h-100 text-decoration-none" data-publish="on">
+        <a href="http://127.0.0.1:8069/slides/website-ecommerce-25">
+            <div class="o_wslides_background_image ratio ratio-16x9"><img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fslide.channel%2F25%2Fimage_512%2FWebsite%2520%2526%2520eCommerce%3Funique%3De7b0adc" srcset="https://odoocdn.com/web/image/slide.channel/25/image_128/Website%20%26%20eCommerce?unique=e7b0adc 128w, https://odoocdn.com/web/image/slide.channel/25/image_256/Website%20%26%20eCommerce?unique=e7b0adc 256w, https://odoocdn.com/web/image/slide.channel/25/image_512/Website%20%26%20eCommerce?unique=e7b0adc 512w" class="img img-fluid" alt="Website &amp; eCommerce" loading="lazy"/></div>
+        </a>
+        <div class="card-body">
+            <a class="o_line_clamp card-title h6" href="http://127.0.0.1:8069/slides/website-ecommerce-25">Website &amp; eCommerce</a>
+            <div class="card-text d-flex flex-column flex-grow-1 mt-1">
+                
+                <div class="small o_wslides_desc_truncate_2_badges">
+                            <span data-post="/slides/tag/odoo-tutorials-9?prevent_redirect=True" class="post_link cursor-pointer badge o_badge_clickable o_wslides_channel_tag o_color_5">Odoo Tutorials</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer d-flex align-items-center justify-content-between">
+                <small data-oe-type="duration" data-oe-expression="channel.total_time">2h 48m</small>
+                <small>26 steps</small>
+        </div>
+    </div>
+                    </div>
+                    <div class="d-flex">
+    <div class="card w-100 h-100 text-decoration-none" data-publish="on">
+        <a href="http://127.0.0.1:8069/slides/accounting-and-invoicing-19">
+            <div class="o_wslides_background_image ratio ratio-16x9"><img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fslide.channel%2F19%2Fimage_512%2FAccounting%2520and%2520Invoicing%3Funique%3D1f4aba4" srcset="https://odoocdn.com/web/image/slide.channel/19/image_128/Accounting%20and%20Invoicing?unique=1f4aba4 128w, https://odoocdn.com/web/image/slide.channel/19/image_256/Accounting%20and%20Invoicing?unique=1f4aba4 256w, https://odoocdn.com/web/image/slide.channel/19/image_512/Accounting%20and%20Invoicing?unique=1f4aba4 512w" class="img img-fluid" alt="Accounting and Invoicing" loading="lazy"/></div>
+        </a>
+        <div class="card-body">
+            <a class="o_line_clamp card-title h6" href="http://127.0.0.1:8069/slides/accounting-and-invoicing-19">Accounting and Invoicing</a>
+            <div class="card-text d-flex flex-column flex-grow-1 mt-1">
+                
+                <div class="small o_wslides_desc_truncate_2_badges">
+                            <span data-post="/slides/tag/odoo-tutorials-9?prevent_redirect=True" class="post_link cursor-pointer badge o_badge_clickable o_wslides_channel_tag o_color_5">Odoo Tutorials</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer d-flex align-items-center justify-content-between">
+                <small data-oe-type="duration" data-oe-expression="channel.total_time">4h 10m</small>
+                <small>40 steps</small>
+        </div>
+    </div>
+                    </div>
+                    <div class="d-flex">
+    <div class="card w-100 h-100 text-decoration-none" data-publish="on">
+        <a href="http://127.0.0.1:8069/slides/inventory-24">
+            <div class="o_wslides_background_image ratio ratio-16x9"><img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fslide.channel%2F24%2Fimage_512%2FInventory%3Funique%3D7819baa" srcset="https://odoocdn.com/web/image/slide.channel/24/image_128/Inventory?unique=7819baa 128w, https://odoocdn.com/web/image/slide.channel/24/image_256/Inventory?unique=7819baa 256w, https://odoocdn.com/web/image/slide.channel/24/image_512/Inventory?unique=7819baa 512w" class="img img-fluid" alt="Inventory" loading="lazy"/></div>
+        </a>
+        <div class="card-body">
+            <a class="o_line_clamp card-title h6" href="http://127.0.0.1:8069/slides/inventory-24">Inventory</a>
+            <div class="card-text d-flex flex-column flex-grow-1 mt-1">
+                
+                <div class="small o_wslides_desc_truncate_2_badges">
+                            <span data-post="/slides/tag/odoo-tutorials-9?prevent_redirect=True" class="post_link cursor-pointer badge o_badge_clickable o_wslides_channel_tag o_color_5">Odoo Tutorials</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer d-flex align-items-center justify-content-between">
+                <small data-oe-type="duration" data-oe-expression="channel.total_time">4h 41m</small>
+                <small>38 steps</small>
+        </div>
+    </div>
+                    </div>
+                    <div class="d-flex">
+    <div class="card w-100 h-100 text-decoration-none" data-publish="on">
+        <a href="http://127.0.0.1:8069/slides/mrp-manufacturing-shop-floor-29">
+            <div class="o_wslides_background_image ratio ratio-16x9"><img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fslide.channel%2F29%2Fimage_512%2FMRP%2520-%2520Manufacturing%2520%2526%2520Shop%2520Floor%3Funique%3D5ebe0b8" srcset="https://odoocdn.com/web/image/slide.channel/29/image_128/MRP%20-%20Manufacturing%20%26%20Shop%20Floor?unique=5ebe0b8 128w, https://odoocdn.com/web/image/slide.channel/29/image_256/MRP%20-%20Manufacturing%20%26%20Shop%20Floor?unique=5ebe0b8 256w, https://odoocdn.com/web/image/slide.channel/29/image_512/MRP%20-%20Manufacturing%20%26%20Shop%20Floor?unique=5ebe0b8 512w" class="img img-fluid" alt="MRP - Manufacturing &amp; Shop Floor" loading="lazy"/></div>
+        </a>
+        <div class="card-body">
+            <a class="o_line_clamp card-title h6" href="http://127.0.0.1:8069/slides/mrp-manufacturing-shop-floor-29">MRP - Manufacturing &amp; Shop Floor</a>
+            <div class="card-text d-flex flex-column flex-grow-1 mt-1">
+                
+                <div class="small o_wslides_desc_truncate_2_badges">
+                            <span data-post="/slides/tag/odoo-tutorials-9?prevent_redirect=True" class="post_link cursor-pointer badge o_badge_clickable o_wslides_channel_tag o_color_5">Odoo Tutorials</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer d-flex align-items-center justify-content-between">
+                <small data-oe-type="duration" data-oe-expression="channel.total_time">5h 56m</small>
+                <small>42 steps</small>
+        </div>
+    </div>
+                    </div>
+                    <div class="d-flex">
+    <div class="card w-100 h-100 text-decoration-none" data-publish="on">
+        <a href="http://127.0.0.1:8069/slides/point-of-sale-28">
+            <div class="o_wslides_background_image ratio ratio-16x9"><img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fslide.channel%2F28%2Fimage_512%2FPoint%2520of%2520Sale%3Funique%3D04bde78" srcset="https://odoocdn.com/web/image/slide.channel/28/image_128/Point%20of%20Sale?unique=04bde78 128w, https://odoocdn.com/web/image/slide.channel/28/image_256/Point%20of%20Sale?unique=04bde78 256w, https://odoocdn.com/web/image/slide.channel/28/image_512/Point%20of%20Sale?unique=04bde78 512w" class="img img-fluid" alt="Point of Sale" loading="lazy"/></div>
+        </a>
+        <div class="card-body">
+            <a class="o_line_clamp card-title h6" href="http://127.0.0.1:8069/slides/point-of-sale-28">Point of Sale</a>
+            <div class="card-text d-flex flex-column flex-grow-1 mt-1">
+                
+                <div class="small o_wslides_desc_truncate_2_badges">
+                            <span data-post="/slides/tag/odoo-tutorials-9?prevent_redirect=True" class="post_link cursor-pointer badge o_badge_clickable o_wslides_channel_tag o_color_5">Odoo Tutorials</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer d-flex align-items-center justify-content-between">
+                <small data-oe-type="duration" data-oe-expression="channel.total_time">2h 27m</small>
+                <small>24 steps</small>
+        </div>
+    </div>
+                    </div>
+                    <div class="d-flex">
+    <div class="card w-100 h-100 text-decoration-none" data-publish="on">
+        <a href="http://127.0.0.1:8069/slides/sales-17">
+            <div class="o_wslides_background_image ratio ratio-16x9"><img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fslide.channel%2F17%2Fimage_512%2FSales%3Funique%3D87b732c" srcset="https://odoocdn.com/web/image/slide.channel/17/image_128/Sales?unique=87b732c 128w, https://odoocdn.com/web/image/slide.channel/17/image_256/Sales?unique=87b732c 256w, https://odoocdn.com/web/image/slide.channel/17/image_512/Sales?unique=87b732c 512w" class="img img-fluid" alt="Sales" loading="lazy"/></div>
+        </a>
+        <div class="card-body">
+            <a class="o_line_clamp card-title h6" href="http://127.0.0.1:8069/slides/sales-17">Sales</a>
+            <div class="card-text d-flex flex-column flex-grow-1 mt-1">
+                
+                <div class="small o_wslides_desc_truncate_2_badges">
+                            <span data-post="/slides/tag/odoo-tutorials-9?prevent_redirect=True" class="post_link cursor-pointer badge o_badge_clickable o_wslides_channel_tag o_color_5">Odoo Tutorials</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer d-flex align-items-center justify-content-between">
+                <small data-oe-type="duration" data-oe-expression="channel.total_time">4h 50m</small>
+                <small>35 steps</small>
+        </div>
+    </div>
+                    </div>
+                    <div class="d-flex">
+    <div class="card w-100 h-100 text-decoration-none" data-publish="on">
+        <a href="http://127.0.0.1:8069/slides/sign-61">
+            <div class="o_wslides_background_image ratio ratio-16x9"><img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fslide.channel%2F61%2Fimage_512%2FSign%3Funique%3D9764656" srcset="https://odoocdn.com/web/image/slide.channel/61/image_128/Sign?unique=9764656 128w, https://odoocdn.com/web/image/slide.channel/61/image_256/Sign?unique=9764656 256w, https://odoocdn.com/web/image/slide.channel/61/image_512/Sign?unique=9764656 512w" class="img img-fluid" alt="Sign" loading="lazy"/></div>
+        </a>
+        <div class="card-body">
+            <a class="o_line_clamp card-title h6" href="http://127.0.0.1:8069/slides/sign-61">Sign</a>
+            <div class="card-text d-flex flex-column flex-grow-1 mt-1">
+                
+                <div class="small o_wslides_desc_truncate_2_badges">
+                            <span data-post="/slides/tag/odoo-tutorials-9?prevent_redirect=True" class="post_link cursor-pointer badge o_badge_clickable o_wslides_channel_tag o_color_5">Odoo Tutorials</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer d-flex align-items-center justify-content-between">
+                <small data-oe-type="duration" data-oe-expression="channel.total_time">15m</small>
+                <small>1 steps</small>
+        </div>
+    </div>
+                    </div>
+                    <div class="d-flex">
+    <div class="card w-100 h-100 text-decoration-none" data-publish="on">
+        <a href="http://127.0.0.1:8069/slides/project-timesheets-21">
+            <div class="o_wslides_background_image ratio ratio-16x9"><img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fslide.channel%2F21%2Fimage_512%2FProject%2520%2526%2520Timesheets%3Funique%3Dbb6340c" srcset="https://odoocdn.com/web/image/slide.channel/21/image_128/Project%20%26%20Timesheets?unique=bb6340c 128w, https://odoocdn.com/web/image/slide.channel/21/image_256/Project%20%26%20Timesheets?unique=bb6340c 256w, https://odoocdn.com/web/image/slide.channel/21/image_512/Project%20%26%20Timesheets?unique=bb6340c 512w" class="img img-fluid" alt="Project &amp; Timesheets" loading="lazy"/></div>
+        </a>
+        <div class="card-body">
+            <a class="o_line_clamp card-title h6" href="http://127.0.0.1:8069/slides/project-timesheets-21">Project &amp; Timesheets</a>
+            <div class="card-text d-flex flex-column flex-grow-1 mt-1">
+                
+                <div class="small o_wslides_desc_truncate_2_badges">
+                            <span data-post="/slides/tag/odoo-tutorials-9?prevent_redirect=True" class="post_link cursor-pointer badge o_badge_clickable o_wslides_channel_tag o_color_5">Odoo Tutorials</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer d-flex align-items-center justify-content-between">
+                <small data-oe-type="duration" data-oe-expression="channel.total_time">4h 45m</small>
+                <small>18 steps</small>
+        </div>
+    </div>
+                    </div>
+                    <div class="d-flex">
+    <div class="card w-100 h-100 text-decoration-none" data-publish="on">
+        <a href="http://127.0.0.1:8069/slides/purchase-23">
+            <div class="o_wslides_background_image ratio ratio-16x9"><img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fslide.channel%2F23%2Fimage_512%2FPurchase%3Funique%3De82b1f4" srcset="https://odoocdn.com/web/image/slide.channel/23/image_128/Purchase?unique=e82b1f4 128w, https://odoocdn.com/web/image/slide.channel/23/image_256/Purchase?unique=e82b1f4 256w, https://odoocdn.com/web/image/slide.channel/23/image_512/Purchase?unique=e82b1f4 512w" class="img img-fluid" alt="Purchase" loading="lazy"/></div>
+        </a>
+        <div class="card-body">
+            <a class="o_line_clamp card-title h6" href="http://127.0.0.1:8069/slides/purchase-23">Purchase</a>
+            <div class="card-text d-flex flex-column flex-grow-1 mt-1">
+                
+                <div class="small o_wslides_desc_truncate_2_badges">
+                            <span data-post="/slides/tag/odoo-tutorials-9?prevent_redirect=True" class="post_link cursor-pointer badge o_badge_clickable o_wslides_channel_tag o_color_5">Odoo Tutorials</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer d-flex align-items-center justify-content-between">
+                <small data-oe-type="duration" data-oe-expression="channel.total_time">1h 30m</small>
+                <small>12 steps</small>
+        </div>
+    </div>
+                    </div>
+                    <div class="d-flex">
+    <div class="card w-100 h-100 text-decoration-none" data-publish="on">
+        <a href="http://127.0.0.1:8069/slides/human-resources-32">
+            <div class="o_wslides_background_image ratio ratio-16x9"><img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fslide.channel%2F32%2Fimage_512%2FHuman%2520Resources%3Funique%3D28e82ea" srcset="https://odoocdn.com/web/image/slide.channel/32/image_128/Human%20Resources?unique=28e82ea 128w, https://odoocdn.com/web/image/slide.channel/32/image_256/Human%20Resources?unique=28e82ea 256w, https://odoocdn.com/web/image/slide.channel/32/image_512/Human%20Resources?unique=28e82ea 512w" class="img img-fluid" alt="Human Resources" loading="lazy"/></div>
+        </a>
+        <div class="card-body">
+            <a class="o_line_clamp card-title h6" href="http://127.0.0.1:8069/slides/human-resources-32">Human Resources</a>
+            <div class="card-text d-flex flex-column flex-grow-1 mt-1">
+                
+                <div class="small o_wslides_desc_truncate_2_badges">
+                            <span data-post="/slides/tag/odoo-tutorials-9?prevent_redirect=True" class="post_link cursor-pointer badge o_badge_clickable o_wslides_channel_tag o_color_5">Odoo Tutorials</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer d-flex align-items-center justify-content-between">
+                <small data-oe-type="duration" data-oe-expression="channel.total_time">8h 9m</small>
+                <small>64 steps</small>
+        </div>
+    </div>
+                    </div>
+            </div>
+        <div class="d-flex justify-content-center">
+        <ul class=" pagination m-0 ">
+            <li class="page-item disabled">
+                <a class="page-link ">
+                    <span class="oi oi-chevron-left" role="img" aria-label="Previous" title="Previous"></span>
+                </a>
+            </li>
+                <li class="page-item active ">
+                    <a href="http://127.0.0.1:8069/slides" class="page-link  ">1</a>
+                </li>
+                <li class="page-item  ">
+                    <a href="http://127.0.0.1:8069/slides/page/2" class="page-link  ">2</a>
+                </li>
+                <li class="page-item  ">
+                    <a href="http://127.0.0.1:8069/slides/page/3" class="page-link  ">3</a>
+                </li>
+                <li class="page-item  ">
+                    <a href="http://127.0.0.1:8069/slides/page/4" class="page-link  ">4</a>
+                </li>
+                <li class="page-item  disabled">
+                    <a class="page-link  px-0">…</a>
+                </li>
+                <li class="page-item  ">
+                    <a href="http://127.0.0.1:8069/slides/page/9" class="page-link  ">9</a>
+                </li>
+            <li class="page-item ">
+                <a href="http://127.0.0.1:8069/slides/page/2" class="page-link ">
+                    <span class="oi oi-chevron-right" role="img" aria-label="Next" title="Next"></span>
+                </a>
+            </li>
+        </ul>
+        </div>
+    </div>
+                    </div>
+                </div>
+            </div>
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="o_wslides_overview_offcanvas" aria-labelledby="o_wslides_overview_offcanvas_header">
+                <div class="offcanvas-header">
+                    <h2 class="h5 offcanvas-title" id="o_wslides_overview_offcanvas_header">Overview</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body o_wslides_home_aside_loggedin d-flex flex-column gap-4">
+    <div class="o_wslides_home_aside">
+            <div class="d-flex flex-column gap-3">
+    <div class="d-flex align-items-start gap-2">
+    <img class="o_avatar rounded-circle" style="" src="http://127.0.0.1:8069/profile/avatar/749976?field=avatar_128" alt="Niyas Raphy" loading="lazy"/>
+        <div class="flex-grow-1">
+            <div class="lh-1">Niyas Raphy</div>
+            <div class="d-flex align-items-center">
+                <small class="text-muted">Master of the Universe</small>
+            </div>
+        </div>
+        <div class="small">
+            <span class="badge bg-light">104139 xp</span>
+        </div>
+    </div>
+    <div class="d-flex align-items-start gap-2">
+    <img class="o_avatar rounded-circle" style="" src="http://127.0.0.1:8069/profile/avatar/556534?field=avatar_128" alt="Cybrosys Technologies" loading="lazy"/>
+        <div class="flex-grow-1">
+            <div class="lh-1">Cybrosys Technologies</div>
+            <div class="d-flex align-items-center">
+                <small class="text-muted">Living Legend</small>
+            </div>
+        </div>
+        <div class="small">
+            <span class="badge bg-light">83681 xp</span>
+        </div>
+    </div>
+    <div class="d-flex align-items-start gap-2">
+    <img class="o_avatar rounded-circle" style="" src="http://127.0.0.1:8069/profile/avatar/11450?field=avatar_128" alt="Sudhir Arya (ERP Harbor Consulting Services)" loading="lazy"/>
+        <div class="flex-grow-1">
+            <div class="lh-1">Sudhir Arya (ERP Harbor Consulting Services)</div>
+            <div class="d-flex align-items-center">
+                <small class="text-muted">Living Legend</small>
+            </div>
+        </div>
+        <div class="small">
+            <span class="badge bg-light">68022 xp</span>
+        </div>
+    </div>
+    <div class="d-flex align-items-start gap-2">
+    <img class="o_avatar rounded-circle" style="" src="http://127.0.0.1:8069/profile/avatar/1131367?field=avatar_128" alt="Paresh Wagh" loading="lazy"/>
+        <div class="flex-grow-1">
+            <div class="lh-1">Paresh Wagh</div>
+            <div class="d-flex align-items-center">
+                <small class="text-muted">Living Legend</small>
+            </div>
+        </div>
+        <div class="small">
+            <span class="badge bg-light">55347 xp</span>
+        </div>
+    </div>
+    <div class="d-flex align-items-start gap-2">
+    <img class="o_avatar rounded-circle" style="" src="http://127.0.0.1:8069/profile/avatar/903744?field=avatar_128" alt="Yung-Wa Ng" loading="lazy"/>
+        <div class="flex-grow-1">
+            <div class="lh-1">Yung-Wa Ng</div>
+            <div class="d-flex align-items-center">
+                <small class="text-muted">Living Legend</small>
+            </div>
+        </div>
+        <div class="small">
+            <span class="badge bg-light">53747 xp</span>
+        </div>
+    </div>
+            </div>
+    </div>
+                </div>
+            </div>
+  
+  <section class="s_banner bg-900" style="background-image: url(https://odoocdn.com/website_slides/static/src/img/banner_heroes_default.svg); background-size: cover; background-position: right bottom">
+    <div class="container py-5">
+      <div class="row align-items-center">
+        <div class="col-12 col-md">
+          <h2 class="my-4 text-white">Meet The Heroes Who Transformed Their Company!</h2>
+          <a href="http://127.0.0.1:8069/profile/users" class="btn btn-primary btn-lg">Go meet them</a>
+        </div>
+        <div class="col-12 col-md-5">
+          <div class="ms-4">
+              <img class="rounded-circle img-fluid shadow ml-n4" style="border: 6px solid white" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fres.users%2F749976%2Fimage_medium" loading="lazy"/>
+              <img class="rounded-circle img-fluid shadow ml-n4" style="border: 6px solid white" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fres.users%2F556534%2Fimage_medium" loading="lazy"/>
+              <img class="rounded-circle img-fluid shadow ml-n4" style="border: 6px solid white" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fres.users%2F11450%2Fimage_medium" loading="lazy"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+            
+            <div id="o_wslides_index_offcanvas" class="o_website_offcanvas offcanvas offcanvas-end d-lg-none p-0 overflow-visible">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title">Filters</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body p-0">
+                    <div class="accordion accordion-flush">
+                        
+                        <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" aria-expanded="false" aria-controls="o_wslides_offcanvas_cat_4" data-bs-target=".o_wslides_offcanvas_cat_4">
+                                        Courses
+                                    </button>
+                                </h2>
+                                <div id="o_wslides_offcanvas_cat_4" class="o_wslides_offcanvas_cat_4 accordion-collapse collapse">
+                                    <div class="accordion-body pt-0">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item border-0 px-0">
+                                                <div class="post_link text-reset cursor-pointer" data-post="/slides/tag/odoo-tutorials-9?prevent_redirect=True" title="Odoo Tutorials">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input pe-none" type="checkbox" name="5"/>
+                                                        <label class="form-check-label" for="5">Odoo Tutorials</label>
+                                                    </div>
+                                                </div>
+                                            </li><li class="list-group-item border-0 px-0">
+                                                <div class="post_link text-reset cursor-pointer" data-post="/slides/tag/masterclass-50?prevent_redirect=True" title="MasterClass">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input pe-none" type="checkbox" name="7"/>
+                                                        <label class="form-check-label" for="7">MasterClass</label>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="offcanvas-body flex-grow-0 border-top overflow-hidden">
+                    <a href="http://127.0.0.1:8069/slides" class="btn btn-light">Clear Filters</a>
+                </div>
+            </div>
+        </div>
+    
+        <div id="o_shared_blocks" class="oe_unremovable"></div>
+                </main><footer id="bottom" data-anchor="true" data-name="Footer" class="o_footer o_colored_level o_cc  o_footer_slideout">
+                    <div id="footer" class="container o_not_editable ">
+                <span class="o_logo d-block mx-auto o_footer_logo my-5" data-wd-logo-variant="inverse" data-wd-logo-size="30"></span>
+                <div class="row">
+                    <div class="col-12 col-lg-7 col-xl-6">
+                        <div class="row">
+                            <div class="col-12 col-md-4 mb-3 mb-md-0">
+                                <div class="row">
+                                    <div class="col-6 col-md-12">
+                                        <span class="o_footer_title">Community</span>
+                                        <ul class="o_footer_links list-unstyled">
+                                            <li><a href="http://127.0.0.1:8069/slides/all/tag/odoo-tutorials-9">Tutorials</a></li>
+                                            <li><a href="http://127.0.0.1:8069/page/docs">Documentation</a></li>
+                                            <li><a href="http://127.0.0.1:8069/forum/help-1">Forum</a></li>
+                                            
+                                        </ul>
+                                    </div>
+                                    <div class="col-6 col-md-12">
+                                        <span class="o_footer_title">Open Source</span>
+                                        <ul class="o_footer_links list-unstyled">
+                                            <li><a href="http://127.0.0.1:8069/page/download">Download</a></li>
+                                            <li class="divider"></li>
+                                            <li><a href="https://github.com/odoo/odoo">Github</a></li>
+                                            <li><a href="https://runbot.odoo.com/">Runbot</a></li>
+                                            <li><a href="https://github.com/odoo/odoo/wiki/Translations">Translations</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <span class="o_footer_title">Services</span>
+                                <ul class="o_footer_links list-unstyled">
+                                    <li><a href="https://www.odoo.sh">Odoo.sh Hosting</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/help">Support</a></li>
+                                    <li><a href="https://upgrade.odoo.com">Upgrade</a></li>
+                                    <li><a href="http://127.0.0.1:8069/page/developers-on-demand">Custom Developments</a></li>
+                                    <li><a href="http://127.0.0.1:8069/education/program">Education</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/accounting-firms">Find an Accountant</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/partners">Find a Partner</a></li>
+                                    <li><a href="http://127.0.0.1:8069/become-a-partner">Become a Partner</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-6 col-md-4 mb-4">
+                                <span class="o_footer_title">About us</span>
+                                <ul class="o_footer_links list-unstyled">
+                                    <li><a href="http://127.0.0.1:8069/page/about-us">Our company</a></li>
+                                    <li><a href="http://127.0.0.1:8069/page/brand-assets">Brand Assets</a></li>
+                                    <li><a href="http://127.0.0.1:8069/contactus">Contact us</a></li>
+                                    <li><a href="http://127.0.0.1:8069/jobs">Jobs</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/events">Events</a></li>
+                                    <li><a href="https://podcast.odoo.com">Podcast</a></li>
+                                    <li><a href="http://127.0.0.1:8069/blog">Blog</a></li>
+                                    <li><a href="http://127.0.0.1:8069/blog/6">Customers</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/legal">Legal</a> <span class="small text-muted">•</span> <a href="http://127.0.0.1:8069/privacy">Privacy</a></li>
+                                    <li><a href="http://127.0.0.1:8069/security">Security</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-5 col-xl-5 offset-xl-1">
+                        <div class="d-flex align-items-center justify-content-between">
+        <div class="js_language_selector o_language_selector dropdown d-print-none">
+            <button type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="border-0 dropdown-toggle btn btn-sm btn-outline-secondary">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fus.png%3Fheight%3D25" alt="" loading="lazy"/>
+                <span class="">English</span>
+            </button>
+            <div role="menu" class="dropdown-menu ">
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ar/slides" data-url_code="ar" title=" الْعَرَبيّة">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fres.lang%2F23%2Fflag_image%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> الْعَرَبيّة</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ca_ES/slides" data-url_code="ca_ES" title=" Català">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fres.lang%2F30%2Fflag_image%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Català</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/zh_CN/slides" data-url_code="zh_CN" title=" 简体中文">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fcn.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 简体中文</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/zh_TW/slides" data-url_code="zh_TW" title=" 繁體中文 (台灣)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ftw.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 繁體中文 (台灣)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/cs_CZ/slides" data-url_code="cs_CZ" title=" Čeština">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fcz.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Čeština</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/da_DK/slides" data-url_code="da_DK" title=" Dansk">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fdk.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Dansk</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/nl_NL/slides" data-url_code="nl_NL" title=" Nederlands">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fnl.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Nederlands</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang active" role="menuitem" href="http://127.0.0.1:8069/slides" data-url_code="en_US" title="English">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fus.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class="">English</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/fi_FI/slides" data-url_code="fi_FI" title=" Suomi">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ffi.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Suomi</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/fr_FR/slides" data-url_code="fr_FR" title=" Français">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ffr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Français</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/de_DE/slides" data-url_code="de_DE" title=" Deutsch">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fde.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Deutsch</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/hi_IN/slides" data-url_code="hi_IN" title=" हिंदी">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fin.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> हिंदी</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/id_ID/slides" data-url_code="id_ID" title=" Bahasa Indonesia">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fid.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Bahasa Indonesia</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/it_IT/slides" data-url_code="it_IT" title=" Italiano">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fit.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Italiano</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ja_JP/slides" data-url_code="ja_JP" title=" 日本語">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fjp.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 日本語</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ko_KR/slides" data-url_code="ko_KR" title=" 한국어 (KR)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fkr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 한국어 (KR)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/lt_LT/slides" data-url_code="lt_LT" title=" Lietuvių kalba">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Flt.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Lietuvių kalba</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/pl_PL/slides" data-url_code="pl_PL" title=" Język polski">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fpl.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Język polski</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/pt_BR/slides" data-url_code="pt_BR" title=" Português (BR)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fbr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Português (BR)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/pt_PT/slides" data-url_code="pt_PT" title=" Português">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fpt.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Português</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ro_RO/slides" data-url_code="ro_RO" title=" română">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fro.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> română</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ru_RU/slides" data-url_code="ru_RU" title=" русский язык">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fru.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> русский язык</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/sk_SK/slides" data-url_code="sk_SK" title=" Slovenský jazyk">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fsk.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Slovenský jazyk</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/sl_SI/slides" data-url_code="sl_SI" title=" Slovenščina">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fsi.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Slovenščina</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/es/slides" data-url_code="es" title=" Español (América Latina)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2F419.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Español (América Latina)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/es_ES/slides" data-url_code="es_ES" title=" Español">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fes.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Español</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/sv_SE/slides" data-url_code="sv_SE" title=" Svenska">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fse.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Svenska</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/th_TH/slides" data-url_code="th_TH" title=" ภาษาไทย">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fth.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> ภาษาไทย</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/tr_TR/slides" data-url_code="tr_TR" title=" Türkçe">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ftr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Türkçe</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/uk_UA/slides" data-url_code="uk_UA" title=" українська">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fua.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> українська</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/vi_VN/slides" data-url_code="vi_VN" title=" Tiếng Việt">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fvn.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Tiếng Việt</span>
+                    </a>
+            </div>
+        </div>
+                        </div>
+                        <hr class="mt-3 mb-4"/>
+                        <p class="small text-muted">Odoo is a suite of open source business apps that cover all your company needs: CRM, eCommerce, accounting, inventory, point of sale, project management, etc.</p>
+                        <p class="small text-muted mb-4">Odoo's unique value proposition is to be at the same time very easy to use and fully integrated.</p>
+                        <div class="o_footer_social_media mb-4">
+                            <a target="_blank" href="https://www.facebook.com/odoo" class="me-3"><i class="fa fa-fw fa-facebook"></i></a>
+                            <a target="_blank" href="https://twitter.com/Odoo" class="me-3"><i class="fa fa-fw fa-twitter"></i></a>
+                            <a target="_blank" href="https://www.linkedin.com/company/odoo" class="me-3"><i class="fa fa-fw fa-linkedin"></i></a>
+                            <a target="_blank" href="https://github.com/odoo/odoo" class="me-3"><i class="fa fa-fw fa-github"></i></a>
+                            <a target="_blank" href="https://www.instagram.com/odoo.official" class="me-3"><i class="fa fa-fw fa-instagram"></i></a>
+                            <a target="_blank" href="https://www.tiktok.com/@odoo" class="me-3"><i class="fa fa-fw fa-tiktok"></i></a>
+                            <a target="_blank" class="me-3" href="tel:+1(650)691-3277"><i class="fa fa-fw fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <div class="o_footer_copyright o_not_editable">
+                <div class="container py-3 text-center">
+                    <a class="small" href="http://127.0.0.1:8069/app/website">Website made with <span class="o_logo" data-wd-logo-variant="inverse" data-wd-logo-size="15"></span></a>
+                </div>
+            </div>
+    </footer>
+
+
+        </div>
+  
+        
+        
+        
+    
+        
+        
+        
+        
+        
+        
+        
+        
+         
+        
+        
+         
+
+
+         
+      
+      
+          
+            <div id="o_live_modal" class="modal fade" tabindex="-1" role="dialog" contentEditable="false">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 class="mt-1"><b>Odoo Experience</b> on YouTube</h3>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><span title="Close" class="fa fa-times"></span></button>
+                            <p class="text-black">
+                                <b>1.</b> Use the live chat to ask your questions.<br/>
+                                <b>2.</b> The operator answers within a few minutes.
+                            </p>
+                        </div>
+                        <div class="modal-body bg-200">
+                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2F2016%2Flive-support%2Finfo.gif" class="img img-fluid" alt="Live support on Youtube" loading="lazy"/>
+                        </div>
+                        <div class="modal-footer">
+                            <a class="btn btn-primary btn-lg" target="_blank" href="http://127.0.0.1:8069/event/odoo-experience-2026-9099/track">Watch now<i class="fa fa-1x fa-long-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+        </body>
+</html>

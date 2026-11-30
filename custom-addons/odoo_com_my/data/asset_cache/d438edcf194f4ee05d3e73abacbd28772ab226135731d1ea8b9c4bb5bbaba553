@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 39 39">
+  <circle fill="#E5E5E6" cx="21.1" cy="21.1" r="1.6"/>
+  <circle fill="#E5E5E6" cx="1.6" cy="21.1" r="1.6"/>
+  <circle fill="#E5E5E6" cx="21.1" cy="1.6" r="1.6"/>
+  <circle fill="#E5E5E6" cx="1.6" cy="1.6" r="1.6"/>
+</svg>

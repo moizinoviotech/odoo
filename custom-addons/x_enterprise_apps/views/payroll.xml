@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_payroll" model="ir.actions.act_window">
+    <field name="name">Payslips</field>
+    <field name="res_model">x.payslip</field>
+    <field name="view_mode">kanban,list,form</field>
+  </record>
+  <record id="view_x_payslip_kanban" model="ir.ui.view">
+    <field name="name">x.payslip.kanban</field>
+    <field name="model">x.payslip</field>
+    <field name="arch" type="xml">
+      <kanban>
+        <field name="name"/>
+        <templates><t t-name="card">
+          <div class="oe_kanban_details">
+            <strong><field name="name"/></strong>
+            <div></div>
+          </div>
+        </t></templates>
+      </kanban>
+    </field>
+  </record>
+  <record id="view_x_payslip_list" model="ir.ui.view">
+    <field name="name">x.payslip.list</field>
+    <field name="model">x.payslip</field>
+    <field name="arch" type="xml">
+      <list><field name="name"/></list>
+    </field>
+  </record>
+  <record id="view_x_payslip_form" model="ir.ui.view">
+    <field name="name">x.payslip.form</field>
+    <field name="model">x.payslip</field>
+    <field name="arch" type="xml">
+      <form>
+        
+        <sheet><group><field name="name"/></group></sheet>
+      </form>
+    </field>
+  </record>
+</odoo>

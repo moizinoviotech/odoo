@@ -1,0 +1,15 @@
+# Self-contained restore: data/ + databases + assets sab repo me hain.
+# Bas local-db/ (is machine ke PG experiments) nahi.
+
+# Ab PUSH hoga: vendor (Odoo source + themes), data/ (filestore + caches), .venv
+# Purani exclusions hata rahe hain - sirf local-db/ aur pycache excluded rahega.
+
+__pycache__/
+*.pyc
+*.pyo
+local-db/
+.DS_Store
+Thumbs.db
+
+# git histories of vendored clones (huge packs - not needed)
+vendor/*/.git/

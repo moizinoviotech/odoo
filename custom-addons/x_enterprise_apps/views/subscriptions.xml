@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_subscriptions" model="ir.actions.act_window">
+    <field name="name">Subscriptions</field>
+    <field name="res_model">x.subscription</field>
+    <field name="view_mode">kanban,list,form</field>
+  </record>
+  <record id="view_x_subscription_kanban" model="ir.ui.view">
+    <field name="name">x.subscription.kanban</field>
+    <field name="model">x.subscription</field>
+    <field name="arch" type="xml">
+      <kanban>
+        <field name="name"/>
+        <templates><t t-name="card">
+          <div class="oe_kanban_details">
+            <strong><field name="name"/></strong>
+            <div><field name="state" widget="label_selection"/></div>
+          </div>
+        </t></templates>
+      </kanban>
+    </field>
+  </record>
+  <record id="view_x_subscription_list" model="ir.ui.view">
+    <field name="name">x.subscription.list</field>
+    <field name="model">x.subscription</field>
+    <field name="arch" type="xml">
+      <list><field name="name"/><field name="state" widget="badge"/></list>
+    </field>
+  </record>
+  <record id="view_x_subscription_form" model="ir.ui.view">
+    <field name="name">x.subscription.form</field>
+    <field name="model">x.subscription</field>
+    <field name="arch" type="xml">
+      <form>
+        <header><field name="state" widget="statusbar"/></header>
+        <sheet><group><field name="name"/></group></sheet>
+      </form>
+    </field>
+  </record>
+</odoo>

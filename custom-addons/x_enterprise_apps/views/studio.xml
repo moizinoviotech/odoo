@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_studio" model="ir.actions.act_window">
+    <field name="name">Models</field>
+    <field name="res_model">x.studio.customization</field>
+    <field name="view_mode">kanban,list,form</field>
+  </record>
+  <record id="view_x_studio_customization_kanban" model="ir.ui.view">
+    <field name="name">x.studio.customization.kanban</field>
+    <field name="model">x.studio.customization</field>
+    <field name="arch" type="xml">
+      <kanban>
+        <field name="name"/>
+        <templates><t t-name="card">
+          <div class="oe_kanban_details">
+            <strong><field name="name"/></strong>
+            <div></div>
+          </div>
+        </t></templates>
+      </kanban>
+    </field>
+  </record>
+  <record id="view_x_studio_customization_list" model="ir.ui.view">
+    <field name="name">x.studio.customization.list</field>
+    <field name="model">x.studio.customization</field>
+    <field name="arch" type="xml">
+      <list><field name="name"/></list>
+    </field>
+  </record>
+  <record id="view_x_studio_customization_form" model="ir.ui.view">
+    <field name="name">x.studio.customization.form</field>
+    <field name="model">x.studio.customization</field>
+    <field name="arch" type="xml">
+      <form>
+        
+        <sheet><group><field name="name"/></group></sheet>
+      </form>
+    </field>
+  </record>
+</odoo>

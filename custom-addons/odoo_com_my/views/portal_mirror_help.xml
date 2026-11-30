@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_mirror_help" name="Refresh odoo.com session">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-5">
+                <div class="alert alert-warning">
+                    <h4>Refresh your odoo.com session</h4>
+                    <p>
+                        Sign in on
+                        <a t-att-href="odoo_login_url" target="_blank" rel="noopener">odoo.com</a>
+                        in the desktop browser, then run
+                        <code>./scripts/sync_mirror.sh</code>
+                        to refresh the exact portal clone.
+                    </p>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

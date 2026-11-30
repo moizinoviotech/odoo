@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="affiliation_body" name="Affiliation Program">
+        <t t-call="portal.portal_layout" no_breadcrumbs="1">
+            <div class="o_js_my_affiliations">
+                <div>
+                    <h4 class="mb-2">
+                        Affiliation Program
+                        <small>
+                            <a href="/affiliate" class="btn btn-link text-secondary">More information?</a>
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#affiliateTermsModal" class="btn btn-link text-secondary">Terms</a>
+                        </small>
+                    </h4>
+                    <p class="text-muted mb-4">
+                        Share your link with friends or your community and earn a 10% commission on their purchases for an entire year.<br/>
+                        Your referral link already includes your code, so there's nothing for your contacts to fill in. It just works!
+                    </p>
+                    <div id="warning" style="display:none;" class="alert alert-danger" role="alert"/>
+                    <div class="col-lg-6 col-md-12">
+                        <div id="newCodeGroup">
+                            <div class="mb-3">
+                                <label class="form-label">Page to Refer</label>
+                                <select id="url" class="form-select">
+                                    <option value="/">Homepage</option>
+                                    <option value="/app/accounting">Accounting</option>
+                                    <option value="/app/appointments">appointments</option>
+                                    <option value="/app/appraisals">appraisals</option>
+                                    <option value="/app/approvals">Approvals</option>
+                                    <option value="/app/artificial-intelligence">Artificial Intelligence</option>
+                                    <option value="/app/blog">Blog</option>
+                                    <option value="/app/crm">CRM</option>
+                                    <option value="/app/discuss">discuss</option>
+                                    <option value="/app/documents">Documents</option>
+                                    <option value="/app/ecommerce">eCommerce</option>
+                                    <option value="/app/elearning">eLearning</option>
+                                    <option value="/app/email-marketing">mailing</option>
+                                    <option value="/app/employees">employees</option>
+                                    <option value="/app/events">events</option>
+                                    <option value="/app/expenses">Expenses</option>
+                                    <option value="/app/fleet">fleet</option>
+                                    <option value="/app/forum">Forum</option>
+                                    <option value="/app/helpdesk">helpdesk</option>
+                                    <option value="/app/inventory">warehouse</option>
+                                    <option value="/app/invoicing">Invoicing</option>
+                                    <option value="/app/iot">IoT</option>
+                                    <option value="/app/knowledge">Knowledge</option>
+                                    <option value="/app/live-chat">live-chat</option>
+                                    <option value="/app/marketing-automation">marketing-automation</option>
+                                    <option value="/app/planning">Planning</option>
+                                    <option value="/app/point-of-sale-restaurant">Point of Sale - Restaurant</option>
+                                    <option value="/app/point-of-sale-shop">Point of Sale - Shop</option>
+                                    <option value="/app/project">Project</option>
+                                    <option value="/app/purchase">purchase</option>
+                                    <option value="/app/recruitment">recruitment</option>
+                                    <option value="/app/referrals">referral</option>
+                                    <option value="/app/rental">Rental</option>
+                                    <option value="/app/sales">Sales</option>
+                                    <option value="/app/sign">Sign</option>
+                                    <option value="/app/sms-marketing">sms-marketing</option>
+                                    <option value="/app/social-marketing">social-marketing</option>
+                                    <option value="/app/spreadsheet">Spreadsheet</option>
+                                    <option value="/app/studio">studio</option>
+                                    <option value="/app/subscriptions">subscriptions</option>
+                                    <option value="/app/surveys">Surveys</option>
+                                    <option value="/app/time-off">Time Off</option>
+                                    <option value="/app/timesheet">Timesheets</option>
+                                    <option value="/app/voip">Phone</option>
+                                    <option value="/app/whatsapp">WhatsApp</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <div class="input-group">
+                                    <span class="input-group-text">https://www.odoo.com/r/aff-</span>
+                                    <input type="text" id="prefix" class="form-control" placeholder="Leave empty for a random name"/>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" id="createLink">Create Affiliation Link</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-5">
+                    <h4 class="mb-2">Track your links</h4>
+                    <div t-if="not links" class="card border-0 shadow-sm nolink">
+                        <div class="card-body">
+                            <p class="text-muted">Create your first link to start to win commissions.
+                            <img src="https://odoocdn.com/website_affiliation/static/src/img/arrow.svg" alt="" loading="lazy"/></p>
+                        </div>
+                    </div>
+                    <t t-foreach="links" t-as="link">
+                        <div class="card border-0 shadow-sm mb-3" t-att-id="link['code']">
+                            <div class="card-body d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                                <div class="min-w-0">
+                                    <div class="text-truncate" t-out="link['short_url']"/>
+                                    <div class="text-muted small text-truncate" t-out="link['url']"/>
+                                </div>
+                                <div class="text-muted"><t t-out="link['count']"/> clicks</div>
+                                <button type="button" class="btn btn-primary copyLink" t-att-data-copy="link['short_url']">Copy</button>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+            <div class="modal fade" id="affiliateTermsModal" tabindex="-1" aria-labelledby="affiliateTermsModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h6 class="modal-title font-weight-bold" id="affiliateTermsModalLabel">Affiliate Program Policies</h6>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"/>
+                        </div>
+                        <div class="modal-body small text-muted" style="font-size: 0.85rem; line-height: 1.45;">
+                            <p class="font-weight-bold text-dark">1. Prohibited Search Engine Marketing (SEM)</p>
+                            <p>Affiliates are strictly prohibited from running paid advertisements (including but not limited to Google Ads, Microsoft Advertising/Bing Ads, Yahoo Ads, and Facebook/Meta Ads) that target or bid on Odoo’s intellectual property, trademarks, or brand terms.</p>
+                            <p>Prohibited keywords include, but are not limited to: the exact trademark term <strong>"Odoo"</strong>, any phrase, broad, or exact match variations, misspellings, or compounding terms (e.g., <em>"Odoo software", "Odoo ERP", "0doo", "Odoo login"</em>).</p>
+                            <hr class="my-2"/>
+                            <p class="font-weight-bold text-dark">2. Direct Linking and Bridge Pages (Arbitrage)</p>
+                            <p>Affiliates are strictly forbidden from configuration techniques known as Direct Linking, Bridge Pages, or Ad Arbitrage.</p>
+                            <ul>
+                                <li>You may NOT use your affiliate tracking links (<code>odoo.com/r/...</code>) as the final or display URL in any paid search or social media advertisement.</li>
+                                <li>Paid advertisements must drive traffic exclusively to an original, distinct landing page owned and operated by the Affiliate containing significant value-added content.</li>
+                            </ul>
+                            <hr class="my-2"/>
+                            <p class="font-weight-bold text-dark">3. Prohibited Promotional Methods &amp; Traffic Fraud</p>
+                            <p>To preserve the integrity of the Odoo ecosystem, the following promotional techniques are strictly banned:</p>
+                            <ul>
+                                <li><strong>No Cookie-Stuffing &amp; Forced Traffic:</strong> Affiliates must not employ cookie-stuffing, pop-unders, hidden layers, invisible iFrames, tracking pixels, or automated scripts designed to drop affiliate cookies onto a user's browser without a conscious, affirmative click by the user.</li>
+                                <li><strong>No Cybersquatting or Typosquatting:</strong> You are strictly prohibited from registering, purchasing, purchasing ads for, or utilizing domain names, subdomains, social media handles, or business profiles containing the word "Odoo" or any visually/phonetically similar variations that could cause market confusion.</li>
+                                <li><strong>Inappropriate Content Hosting:</strong> Odoo tracking links may not be embedded in software bundles, spyware, malware, or hosted on platforms containing adult content, violence, hate speech, or defamatory material.</li>
+                            </ul>
+                            <hr class="my-2"/>
+                            <p class="font-weight-bold text-dark">4. Self-Referral and Discount Loopholes</p>
+                            <p>The Affiliate Program is designed strictly to incentivize the acquisition of net-new customers. It is not an internal discount mechanism.</p>
+                            <ul>
+                                <li><strong>No Self-Referrals:</strong> Affiliates are prohibited from earning commissions on their own employee accounts, personal purchases, or licenses purchased for entities they own, control, or operate under shared ownership.</li>
+                                <li><strong>Commission Voidance:</strong> Any tracking link triggered to bypass standard internal sales loops or to secure an unapproved discount on an internal invoice will be flagged, and the associated commission will be automatically nullified.</li>
+                            </ul>
+                            <hr class="my-2"/>
+                            <p class="font-weight-bold text-dark">5. Enforcement, Termination, and Forfeiture</p>
+                            <p>Odoo S.A. monitors global ad networks, domain registries, and click patterns continuously. Any breach of these terms will result in immediate account termination permanently without prior notice, warnings, or detailed justification. All pending, unpaid, and future commissions generated through the violating campaigns will be voided and forfeited permanently.</p>
+                            <p><em>Odoo S.A. reserves the sole and absolute right to determine compliance and execute terminations without further communication or disclosure of its internal tracking data.</em></p>
+                            <hr class="my-2"/>
+                            <p class="font-weight-bold text-dark">6. Amendments and Updates</p>
+                            <p>Odoo S.A. reserves the right to modify, update, or replace any part of these policies and the Affiliate Program terms at any time, at its sole discretion, and without prior notice or prior consent from the Affiliate. Continued participation in the Affiliate Program or generation of new affiliate links following the posting of any changes constitutes binding acceptance of those modifications.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

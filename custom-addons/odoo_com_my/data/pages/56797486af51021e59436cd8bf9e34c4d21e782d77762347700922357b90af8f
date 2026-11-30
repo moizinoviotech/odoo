@@ -1,0 +1,1155 @@
+<html lang="en-US" data-website-id="1" data-main-object="ir.ui.view(1629,)" data-country="US" data-logged="false"><head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="mobile-web-app-capable" content="yes">
+        <meta name="generator" content="Odoo">
+      <meta name="google-site-verification" content="pgjyH0qvN69B0m_HrTKV6h8TVnbRXp5etEHo19unPy4">
+            
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Odoo Apps Welcome Homepage | Odoo Apps Store">
+        <meta property="og:site_name" content="Odoo Apps Store">
+        <meta property="og:url" content="https://apps.odoo.com/apps">
+        <meta property="og:image" content="https://apps.odoo.com/web/image/website/1/social_default_image?unique=780507e">
+            
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Odoo Apps Welcome Homepage | Odoo Apps Store">
+        <meta name="twitter:image" content="https://apps.odoo.com/web/image/website/1/social_default_image/300x300?unique=780507e">
+        
+        <link rel="canonical" href="https://apps.odoo.com/apps">
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+        <title>Odoo Apps | Odoo Apps Store</title>
+        <link type="image/x-icon" rel="shortcut icon" href="https://apps.odoocdn.com/web/image/website/1/favicon?unique=780507e">
+        <link rel="preload" href="https://apps.odoocdn.com/web/static/src/libs/fontawesome/fonts/fontawesome-webfont.woff2?v=4.7.0" as="font" crossorigin="">
+        <link type="text/css" rel="stylesheet" href="https://odoocdn.com/web/assets/1/1aad8d2/web.assets_frontend.min.css">
+        <script id="web.layout.odooscript" type="text/javascript">
+            var odoo = {
+                csrf_token: "5f92740c6affee3cb885b5f9364e3152a3d081d5o1827354401",
+                debug: "",
+            };
+        </script>
+        <script type="text/javascript">
+            odoo.__session_info__ = {"is_admin": false, "is_system": false, "is_public": true, "is_internal_user": false, "is_website_user": true, "uid": null, "registry_hash": "3b009b06487b72aef901a10e5098fcbf59bf686e2b0fa484d9272ce2004dd9f2", "is_frontend": true, "profile_session": null, "profile_collectors": null, "profile_params": null, "show_effect": true, "currencies": {"1": {"name": "EUR", "symbol": "\u20ac", "position": "after", "digits": [69, 2]}, "152": {"name": "GBP", "symbol": "\u00a3", "position": "before", "digits": [69, 2]}, "25": {"name": "HKD", "symbol": "$", "position": "after", "digits": [69, 2]}, "21": {"name": "INR", "symbol": "\u20b9", "position": "after", "digits": [69, 2]}, "3": {"name": "USD", "symbol": "$", "position": "before", "digits": [69, 2]}}, "quick_login": true, "bundle_params": {"lang": "en_US", "website_id": 1}, "test_mode": false, "websocket_worker_version": "19.0-3", "translationURL": "/website/translations", "translation_hash": "0d359546183530c4846ebded5b1b4d41ce91fa3c", "geoip_country_code": "US", "geoip_phone_code": 1, "lang_url_code": "en_US"};
+            if (!/(^|;\s)tz=/.test(document.cookie)) {
+                const userTZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                document.cookie = `tz=${userTZ}; path=/`;
+            }
+        </script>
+        <script type="text/javascript" defer="defer" src="https://odoocdn.com/web/assets/1/4ff5080/web.assets_frontend_minimal.min.js" onerror="__odooAssetError=1"></script>
+        <script type="text/javascript" onerror="__odooAssetError=1" defer="defer" src="https://odoocdn.com/web/assets/1/c9b8c24/web.assets_frontend_lazy.min.js"></script>
+        
+            <noscript>
+                <style>
+                    /* Prevent animated elements hiding */
+                    .o_animate_in_children > * {
+                        opacity: 1!important;
+                        -webkit-transform: scale(1)!important;
+                        -ms-transform: scale(1)!important;
+                        transform: scale(1)!important;
+                    }
+                </style>
+            </noscript>
+        
+    <style id="conditional_visibility"></style><style data-odoo-align>.o_main_header .o_header_buttons>.nav-item:not(.d-none),.o_main_header .o_header_buttons .nav-item:not(.d-none){display:flex!important;align-items:center!important;height:60px!important;}.o_main_header .o_header_buttons .trial_link{margin:0!important;}.o_main_header .o_wsale_my_cart{display:none!important;}</style></head>
+    <body class="" is-ready="true">
+        
+
+
+
+        <div id="wrapwrap" class="    o_odoo_apps_welcome_homepage  loempia_modules_page o_footer_effect_enable">
+            <a class="o_skip_to_content btn btn-primary rounded-0 visually-hidden-focusable position-absolute start-0" href="#wrap">Skip to Content</a>
+                <header id="top" data-anchor="true" data-name="Header" data-extra-items-toggle-aria-label="Extra items button" class="o_no_autohide_menu o_header_fixed o_main_header o_inverted o_not_editable o_has_sub_nav loempia_sub_nav o_top_fixed_element" style=" ">
+                    <div class="o_main_header_main top_menu" id="top_menu">
+                <a class="float-start o_logo" href="http://127.0.0.1:8069/"><span class="visually-hidden">Odoo</span></a>
+                <a href="#" role="button" class="o_mobile_menu_toggle d-inline-block d-lg-none">
+                    <i class="fa fa-bars" focusable="false"></i><span class="visually-hidden">Menu</span>
+                </a>
+                <ul class="o_header_buttons list-unstyled">
+            <li class="nav-item o_no_autohide_item">
+                <a href="http://127.0.0.1:8069/web/login" class="nav-link">Sign in</a>
+            </li>
+        <li class="nav-item o_no_autohide_item">
+            <a class="btn btn-primary btn-sm text-nowrap trial_link" href="http://127.0.0.1:8069/trial">Try it free</a>
+        </li>
+                </ul>
+                <ul class="o_primary_nav">
+                    <li class="dropdown">
+                            <a href="#" aria-label="Apps: use the dropdown menu to switch apps" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" class="dropdown-toggle x_wd_no_caret">Apps</a>
+                        <div class="start-0 dropdown-menu o_secondary_nav" data-bs-parent="o_primary_nav">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-lg-3 o_finance_apps ">
+                                        <div class="o_nav_app_family">Finance</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/accounting">Accounting</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/invoicing">Invoicing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/expenses">Expenses</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/spreadsheet">Spreadsheet (BI)</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/documents">Documents</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/sign">Sign</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_sale_apps ">
+                                        <div class="o_nav_app_family">Sales</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/crm">CRM</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/sales">Sales</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/point-of-sale-shop">POS Shop</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/point-of-sale-restaurant">POS Restaurant</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/subscriptions">Subscriptions</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/rental">Rental</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_website_apps ">
+                                        <div class="o_nav_app_family">Websites</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/website">Website Builder</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/ecommerce">eCommerce</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/blog">Blog</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/forum">Forum</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/live-chat">Live Chat</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/elearning">eLearning</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_inventory_apps ">
+                                        <div class="o_nav_app_family">Supply Chain</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/inventory">Inventory</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/manufacturing">Manufacturing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/plm">PLM</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/purchase">Purchase</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/maintenance">Maintenance</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/quality">Quality</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-3 o_hr_apps ">
+                                        <div class="o_nav_app_family">Human Resources</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/employees">Employees</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/recruitment">Recruitment</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/time-off">Time Off</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/appraisals">Appraisals</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/referrals">Referrals</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/fleet">Fleet</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_marketing_apps ">
+                                        <div class="o_nav_app_family">Marketing</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/social-marketing">Social Marketing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/email-marketing">Email Marketing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/sms-marketing">SMS Marketing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/events">Events</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/marketing-automation">Marketing Automation</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/surveys">Surveys</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_services_apps ">
+                                        <div class="o_nav_app_family">Services</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/project">Project</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/timesheet">Timesheets</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/field-service">Field Service</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/helpdesk">Helpdesk</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/planning">Planning</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/appointments">Appointments</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_productivity_apps ">
+                                        <div class="o_nav_app_family">Productivity</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/discuss">Discuss</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/artificial-intelligence">Artificial Intelligence</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/iot">IoT</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/voip">VoIP</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/knowledge">Knowledge</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/whatsapp">WhatsApp</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="o_store_link d-md-flex justify-content-md-center">
+                                <a class="mx-md-3 px-3 dropdown-item" href="http://127.0.0.1:8069/apps/modules"><i class="fa fa-cube fa-fw me-2"></i>Third party apps</a>
+                                <a class="mx-md-3 px-3 dropdown-item" href="http://127.0.0.1:8069/app/studio"><i class="fa fa-pencil fa-fw me-2"></i>Odoo Studio</a>
+                                <a href="https://www.odoo.sh" class="mx-md-3 px-3"><i class="fa fa-cloud fa-fw me-2"></i>Odoo Cloud Platform</a>
+                            </span>
+                        </div>
+                    </li>
+                        
+                        <li class="dropdown">
+                            <a href="#" aria-label="Industries: use the dropdown menu to find links to industries related pages" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" class="dropdown-toggle x_wd_no_caret">Industries</a>
+                            <div class="start-0 dropdown-menu o_secondary_nav" data-bs-parent="o_primary_nav">
+                                <div class="container pb-4">
+                                    <div class="row">
+                                        <div class="col-lg-3 o_retail_industries ">
+                                            <div class="o_nav_app_family">Retail</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/book-store">Book Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/clothing-store">Clothing Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/furniture-store">Furniture Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/grocery-store">Grocery Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hardware-store">Hardware Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/toy-store">Toy Store</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_food_industries ">
+                                            <div class="o_nav_app_family">Food &amp; Hospitality</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/bar-pub">Bar and Pub</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/restaurant">Restaurant</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/fast-food">Fast Food</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/guest-house">Guest House</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/beverage-distributor">Beverage Distributor</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hotel">Hotel</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_real_estate_industries ">
+                                            <div class="o_nav_app_family">Real Estate</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/real-estate-agency">Real Estate Agency</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/architecture-firm">Architecture Firm</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/construction/general-contractor">Construction</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/property-management">Property Management</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/gardening">Gardening</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/property-owner-association">Property Owner Association</a></li>
+
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_consulting_industries ">
+                                            <div class="o_nav_app_family">Consulting</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/accounting-firm">Accounting Firm </a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/odoo-partner">Odoo Partner</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/marketing-agency">Marketing Agency</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/law-firm">Law firm</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/talent-acquisition">Talent Acquisition</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/audit-certification">Audit &amp; Certification</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-3 o_manufacturing_industries ">
+                                            <div class="o_nav_app_family">Manufacturing</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/textile-manufacturing">Textile</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/metal-fabricator">Metal</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/custom-furniture-production">Furnitures</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/food-distribution">Food</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/micro-brewery">Brewery</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/corporate-gifts">Corporate Gifts</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_health_industries ">
+                                            <div class="o_nav_app_family">Health &amp; Fitness</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/sports-club">Sports Club</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/eyewear-store">Eyewear Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/fitness-center">Fitness Center</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/wellness-practitioners">Wellness Practitioners</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/pharmacy">Pharmacy</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hair-salon">Hair Salon</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_trades_industries ">
+                                            <div class="o_nav_app_family">Trades</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/handyman">Handyman</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/it-hardware-support">IT Hardware &amp; Support</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/solar-energy">Solar Energy Systems</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/shoe-maker">Shoe Maker</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/cleaning-services">Cleaning Services</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hvac-services">HVAC Services</a></li>
+
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_others_industries ">
+                                            <div class="o_nav_app_family">Others</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/nonprofit-organization">Nonprofit Organization</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/environmental-agency">Environmental Agency</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/billboard-rental">Billboard Rental</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/photography">Photography</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/bike-leasing">Bike Leasing</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/software-reseller">Software Reseller</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <span class="o_store_link d-md-flex justify-content-center text-center">
+                                    <a class="fs-6 fw-bold px-3" href="http://127.0.0.1:8069/all-industries">Browse all Industries ⟶</a>
+                                </span>
+                            </div>
+                        </li>
+                        
+                        <li class="dropdown">
+                            <a href="#" aria-label="Community: use the dropdown menu to find links to community related pages" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" class="dropdown-toggle x_wd_no_caret">Community</a>
+                            <div class="start-0 dropdown-menu o_secondary_nav pb-0" data-bs-parent="o_primary_nav">
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="col-lg-3 o_learn_com">
+                                            <div class="o_nav_com_family">Learn</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/slides/all/tag/odoo-tutorials-9">Tutorials</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/docs">Documentation</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/slides/all?slide_category=certification">Certifications</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/training-events">Training</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/blog">Blog</a></li>
+                                                <li><a class="dropdown-item" href="https://www.odoo.fm" target="_blank">Podcast</a></li>
+                                            </ul>
+                                            <div class="o_nav_com_family mt-lg-5">Empower Education</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/education/program">Education Program</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/education/scale-up-business-game">Scale Up! Business Game</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/education/visit-odoo">Visit Odoo</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_software_com">
+                                            <div class="o_nav_com_family">Get the Software</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/download">Download</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/editions">Compare Editions</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/release-notes">Releases</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_collab_com">
+                                            <div class="o_nav_com_family">Collaborate</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="https://github.com/odoo">Github</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/forum/help-1">Forum</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/events">Events</a></li>
+                                                <li><a class="dropdown-item" href="https://github.com/odoo/odoo/wiki/Translations">Translations</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/become-a-partner">Become a Partner</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/services/partners">Services for Partners</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/accounting-firms/register">Register your Accounting Firm</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/affiliate">Affiliate Program</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_services_com">
+                                            <div class="o_nav_com_family">Get Services</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/partners">Find a Partner</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/accounting-firms">Find an Accountant</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li><ul class="pt-lg-3">
+            <li>
+                <a target="_blank" href="http://127.0.0.1:8069/r/meeting">Get a Tailored Demo</a>
+            </li>
+        </ul>
+                                                </li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/pricing-packs">Implementation Services</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/blog/customer-reviews-6">Customer References</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/help">Support</a></li>
+                                                <li><a class="dropdown-item" href="https://upgrade.odoo.com">Upgrades</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="o_header_social">
+                                    <div class="social_icons">
+                                        <a target="_blank" href="https://github.com/odoo/odoo" class="d-inline dropdown-item"><i class="fa fa-fw fa-github" focusable="false"></i><span class="visually-hidden">Github</span></a>
+                                        <a target="_blank" href="https://www.youtube.com/channel/UCkQPikELWZFLgQNHd73jkdg" class="d-inline dropdown-item"><i class="fa fa-fw fa-youtube-play" focusable="false"></i><span class="visually-hidden">Youtube</span></a>
+                                        <a target="_blank" href="https://twitter.com/Odoo" class="d-inline dropdown-item"><i class="fa fa-fw fa-twitter" focusable="false"></i><span class="visually-hidden">Twitter</span></a>
+                                        <a target="_blank" href="https://www.linkedin.com/company/odoo" class="d-inline dropdown-item"><i class="fa fa-fw fa-linkedin" focusable="false"></i><span class="visually-hidden">Linkedin</span></a>
+                                        <a target="_blank" href="https://www.instagram.com/odoo.official" class="d-inline dropdown-item"><i class="fa fa-fw fa-instagram" focusable="false"></i><span class="visually-hidden">Instagram</span></a>
+                                        <a target="_blank" href="https://www.facebook.com/odoo" class="d-inline dropdown-item"><i class="fa fa-fw fa-facebook" focusable="false"></i><span class="visually-hidden">Facebook</span></a>
+                                        <a target="_blank" href="https://www.tiktok.com/@odoo" class="d-inline dropdown-item">
+                                            <svg xmlns="http://www.w3.org/2000/svg" style="width: 15px; margin-top: -3px;" class="custom-tiktok" viewBox="0 0 2859 3333" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"><path d="M2081 0c55 473 319 755 778 785v532c-266 26-499-61-770-225v995c0 1264-1378 1659-1932 753-356-583-138-1606 1004-1647v561c-87 14-180 36-265 65-254 86-398 247-358 531 77 544 1075 705 992-358V1h551z"></path></svg>
+                                        </a>
+                                        <a target="_blank" href="https://podcast.odoo.com" class="d-inline dropdown-item"><i class="fa fa-fw fa-spotify" focusable="false"></i><span class="visually-hidden">Spotify</span></a>
+                                    </div>
+                                    <div>
+                                        <a class="d-inline dropdown-item" href="tel:+3222903490"><i class="fa fa-phone text-muted me-1"></i>+32 2 290 34 90</a><ul class="pt-lg-3">
+            <li>
+                <a target="_blank" href="http://127.0.0.1:8069/r/meeting">Get a Tailored Demo</a>
+            </li>
+        </ul>
+                                    </div>
+                                </span>
+                            </div>
+                        </li>
+                        <li><a href="http://127.0.0.1:8069/pricing">Pricing</a></li>
+                        <li><a href="http://127.0.0.1:8069/help">Help</a></li>
+
+
+                </ul>
+            </div>
+        <div id="loempia_navbar">
+            <div class="container">
+                <div class="row">
+                    
+                    <div class="col-12 col-md-4 col-lg-3 loempia_navbar_btn">
+                        <a href="http://127.0.0.1:8069/apps//modules" class="loempia_btn loempia_btn_modules active"><i class="fa fa-cube"></i> APPS</a>
+                        <a href="http://127.0.0.1:8069/apps//industries" class="loempia_btn loempia_btn_modules "><i class="fa fa-industry"></i> INDUSTRIES</a>
+                        <a href="http://127.0.0.1:8069/apps//themes" class="loempia_btn "><i class="fa fa-paint-brush"></i> THEMES</a>
+                    </div>
+                    
+                    <div class="d-none d-md-block col-md-2 order-md-2 col-lg-3 order-xl-2 text-end loempia_navbar_btn">
+                        <a class="loempia_btn" href="http://127.0.0.1:8069/apps/upload">
+                            <i class="fa fa-upload"></i> SUBMIT
+                        </a>
+                    </div>
+                    <div class="clearfix d-block d-md-none"></div>
+                    
+                    <div class="col-md-6 col-lg-6 order-md-1 order-lg-1">
+        <div class="row row-cols-lg-auto">
+            <form method="get" class="navbar-search input-group" action="http://127.0.0.1:8069/apps/modules/browse">
+                <input type="text" name="search" class="search-query form-control" placeholder="Your search..." value="">
+                <button type="submit" class="btn btn-link"><i class="fa fa-search"></i></button>
+            </form>
+        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav id="loempia_sub_menu" class="mb-0 navbar navbar-light bg-white  navbar-expand-lg">
+            <div class="container">
+                <ul class="nav align-items-center ps-3 ps-lg-0">
+                    <li class="nav-item dropdown loempia_category_dropdown">
+                        <a href="#" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" class="nav-link dropdown-toggle">
+                            <span class="d-inline-block d-md-none">Categories</span>
+                            <span class="d-none d-md-inline">Categories</span>
+                        </a>
+                        <div class="dropdown-menu">
+                            
+                            <a href="http://127.0.0.1:8069/apps/modules/browse" class="dropdown-item active">All</a>
+                            
+                                <a href="http://127.0.0.1:8069/apps/modules/category/Accounting/browse" class="dropdown-item">
+                                    Accounting
+                                </a>
+                                <a href="http://127.0.0.1:8069/apps/modules/category/Discuss/browse" class="dropdown-item">
+                                    Discuss
+                                </a>
+                                <a href="http://127.0.0.1:8069/apps/modules/category/Document Management/browse" class="dropdown-item">
+                                    Document Management
+                                </a>
+                                <a href="http://127.0.0.1:8069/apps/modules/category/eCommerce/browse" class="dropdown-item">
+                                    eCommerce
+                                </a>
+                                <a href="http://127.0.0.1:8069/apps/modules/category/Human Resources/browse" class="dropdown-item">
+                                    Human Resources
+                                </a>
+                                <a href="http://127.0.0.1:8069/apps/modules/category/Industries/browse" class="dropdown-item">
+                                    Industries
+                                </a>
+                                <a href="http://127.0.0.1:8069/apps/modules/category/Localization/browse" class="dropdown-item">
+                                    Localization
+                                </a>
+                                <a href="http://127.0.0.1:8069/apps/modules/category/Manufacturing/browse" class="dropdown-item">
+                                    Manufacturing
+                                </a>
+                                <a href="http://127.0.0.1:8069/apps/modules/category/Marketing/browse" class="dropdown-item">
+                                    Marketing
+                                </a>
+                                <a href="http://127.0.0.1:8069/apps/modules/category/Point of Sale/browse" class="dropdown-item">
+                                    Point of Sale
+                                </a>
+                                <a href="http://127.0.0.1:8069/apps/modules/category/Productivity/browse" class="dropdown-item">
+                                    Productivity
+                                </a>
+                                <a href="http://127.0.0.1:8069/apps/modules/category/Project/browse" class="dropdown-item">
+                                    Project
+                                </a>
+                                <a href="http://127.0.0.1:8069/apps/modules/category/Purchases/browse" class="dropdown-item">
+                                    Purchases
+                                </a>
+                                <a href="http://127.0.0.1:8069/apps/modules/category/Sales/browse" class="dropdown-item">
+                                    Sales
+                                </a>
+                                <a href="http://127.0.0.1:8069/apps/modules/category/Warehouse/browse" class="dropdown-item">
+                                    Warehouse
+                                </a>
+                                <a href="http://127.0.0.1:8069/apps/modules/category/Website/browse" class="dropdown-item">
+                                    Website
+                                </a>
+                                <a href="http://127.0.0.1:8069/apps/modules/category/Extra Tools/browse" class="dropdown-item">
+                                    Extra Tools
+                                </a>
+                                <a href="http://127.0.0.1:8069/apps/modules/category/Tutorial/browse" class="dropdown-item">
+                                    Tutorial
+                                </a>
+                        </div>
+                    </li>
+                    <li class="nav-item divider"></li>
+                </ul>
+
+                <button class="navbar-toggler btn btn-sm ms-auto me-3 me-lg-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"> <span class="navbar-toggler-icon"></span></button>
+
+                <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                    <ul class="navbar-nav loempia_price_nav align-items-lg-center">
+                        <li class="nav-item dropdown loempia_price_dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                                All Prices 
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-left" role="menu">
+                                <a href="?" class="dropdown-item active">All Prices</a>
+                                <a href="?price=Free" class="dropdown-item">Open Source</a>
+                                <a href="?price=Paid" class="dropdown-item">Paid</a>
+                            </div>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav loempia_data_module_nav align-items-lg-center">
+                        <li class="nav-item divider d-none d-lg-block"></li>
+                        <li class="nav-item dropdown loempia_data_module_dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                                All Platforms 
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-left" role="menu">
+                                <a href="?" class="dropdown-item active">All Platforms</a>
+                                <a href="?data_module=1" class="dropdown-item">Odoo Online</a>
+                            </div>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav loempia_version_nav align-items-lg-center">
+                        <li class="nav-item divider d-none d-lg-block"></li>
+                        <li class="nav-item dropdown loempia_version_dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                                All versions 
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-start" role="menu">
+                                <a href="?series=" class="dropdown-item active">All versions</a>
+                                    <a href="?series=20.0" class="dropdown-item">
+                                        20.0
+                                    </a>
+                                    <a href="?series=19.0" class="dropdown-item">
+                                        19.0
+                                    </a>
+                                    <a href="?series=18.0" class="dropdown-item">
+                                        18.0
+                                    </a>
+                                    <a href="?series=17.0" class="dropdown-item">
+                                        17.0
+                                    </a>
+                                    <a href="?series=16.0" class="dropdown-item">
+                                        16.0
+                                    </a>
+                                    <a href="?series=15.0" class="dropdown-item">
+                                        15.0
+                                    </a>
+                                    <a href="?series=14.0" class="dropdown-item">
+                                        14.0
+                                    </a>
+                                    <a href="?series=13.0" class="dropdown-item">
+                                        13.0
+                                    </a>
+                                    <a href="?series=12.0" class="dropdown-item">
+                                        12.0
+                                    </a>
+                                    <a href="?series=11.0" class="dropdown-item">
+                                        11.0
+                                    </a>
+                                    <a href="?series=10.0" class="dropdown-item">
+                                        10.0
+                                    </a>
+                                    <a href="?series=9.0" class="dropdown-item">
+                                        9.0
+                                    </a>
+                                    <a href="?series=8.0" class="dropdown-item">
+                                        8.0
+                                    </a>
+                                    <a href="?series=7.0" class="dropdown-item">
+                                        7.0
+                                    </a>
+                                    <a href="?series=6.1" class="dropdown-item">
+                                        6.1
+                                    </a>
+                                    <a href="?series=6.0" class="dropdown-item">
+                                        6.0
+                                    </a>
+                                    <a href="?series=5.0" class="dropdown-item">
+                                        5.0
+                                    </a>
+                            </div>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav navbar-right">
+                        <li class="nav-item"><a href="http://127.0.0.1:8069/apps/faq" class="nav-link">FAQ</a></li>
+                        <li class="nav-item"><a href="http://127.0.0.1:8069/apps/sales-conditions" class="nav-link">Sales Conditions</a></li>
+                        <li class="nav-item"><a href="http://127.0.0.1:8069/apps/vendor-guidelines" class="nav-link">Vendor Guidelines</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        </header>
+                <main>
+                    
+
+                <div id="wrap" class="js_apps top_apps">
+                    <div class="container mb-3">
+                        <div class="row">
+                            
+                            <div id="loempia_content" class="col-12">
+                                <div class="row">
+                                    
+                                    <div class="col-12">
+                                        <h1 class="mb-0 mt-0 h3">
+                                            <small style="font-weight:500"><i class="fa fa-star active"></i> Top charts:</small>
+                                            <b>
+                                                Odoo
+                                                </b>
+                                            Apps
+                                        </h1>
+                                    </div>
+                                </div>
+                                
+
+                                    <h3 class="mb-3 mt-3 clearfix">
+                                        <span class="fw-light">Top Apps</span>
+                                        <a class="btn fw_medium btn-primary float-end" href="http://127.0.0.1:8069/apps/modules/browse?order=Relevance">View all </a>
+                                    </h3>
+                                    <div class="row mb-3 ">
+
+
+
+        <div class="loempia_app_entry loempia_app_card col-md-6 col-lg-3 " data-publish="on">
+            <a href="http://127.0.0.1:8069/apps/modules/20.0/shopify_ept">
+                <div class="loempia_app_entry_top loempia_cover">
+                    <p class="loempia_panel_summary">Shopify Odoo Connector</p>
+                    <div class="img img-fluid" style="background-image: url('https://apps.odoocdn.com/apps/module_image?image_id=44680602');"></div>
+                </div>
+                <div class="loempia_app_entry_bottom">
+                    <div><h5 title="Shopify Odoo Connector"><b>Shopify Odoo Connector</b></h5></div>
+                    <div class="row">
+                        <div class="col-8 loempia_panel_author">
+                            <b>Emipro Technologies Pvt. Ltd.</b>
+                        </div>
+                        <div class="col-4 loempia_panel_price text-end">
+                            <b><span>$&nbsp;<span class="oe_currency_value">603.35</span></span></b>
+                        </div>
+                    </div>
+                    
+                    <div>
+        <span class="loempia_rating_stars" title="309 votes">
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+            <b><small>309</small></b>
+        </span>
+                        <span class="loempia_tags float-end">
+                                <span title="Total Purchases: 2484, Last month: 29">
+                                    <i class="fa fa-shopping-cart"></i>
+                                        2484
+                                </span>
+                            
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+
+        <div class="loempia_app_entry loempia_app_card col-md-6 col-lg-3 " data-publish="on">
+            <a href="http://127.0.0.1:8069/apps/modules/20.0/simplify_access_management">
+                <div class="loempia_app_entry_top loempia_cover">
+                    <p class="loempia_panel_summary">Simplify Odoo access rights management by controlling menus, submenus, fields, buttons, reports, views, tabs, exports, and user permissions from a single interface. Configure read-only access, role-based security, user restrictions, and multi-company access with easy setup.
+access management, user permissions, access rights manager, role based security, menu restriction, field access control, read only access, user access management, security configuration, multi company access</p>
+                    <div class="img img-fluid" style="background-image: url('https://apps.odoocdn.com/apps/module_image?image_id=44839577');"></div>
+                </div>
+                <div class="loempia_app_entry_bottom">
+                    <div><h5 title="Simplify Access Management"><b>Simplify Access Management</b></h5></div>
+                    <div class="row">
+                        <div class="col-8 loempia_panel_author">
+                            <b>Terabits Technolab</b>
+                        </div>
+                        <div class="col-4 loempia_panel_price text-end">
+                            <b><span>$&nbsp;<span class="oe_currency_value">359.38</span></span></b>
+                        </div>
+                    </div>
+                    
+                    <div>
+        <span class="loempia_rating_stars" title="14 votes">
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+            <b><small>14</small></b>
+        </span>
+                        <span class="loempia_tags float-end">
+                                <span title="Total Purchases: 1067, Last month: 17">
+                                    <i class="fa fa-shopping-cart"></i>
+                                        1067
+                                </span>
+                            
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+
+        <div class="loempia_app_entry loempia_app_card col-md-6 col-lg-3 " data-publish="on">
+            <a href="http://127.0.0.1:8069/apps/modules/20.0/cloud_base">
+                <div class="loempia_app_entry_top loempia_cover">
+                    <p class="loempia_panel_summary">The tool to flexibly structure Odoo attachments in folders and synchronize directories with cloud clients: Google Drive, OneDrive/SharePoint, Nextcloud/ownCloud, Dropbox, Amazon S3, Box, and NAS. DMS. File Manager. Document management system. Attachments cloud base. Attachments manager. Two way integration. Files Sharing. Share files. Share directories. Share folders. Website File Manager. Filestore Replicator. Storage Optimization. Multi-Drive. Clouds Storage. File Browser. File management. Document Organizer. Backups. Documents finder. Document finder. Windows Explorer Style. Cloudlink. File sharing. Filestore Replicator. S3 Connector. MinIO. TrueNAS. Synology. QNAP. Webdav. Attachment tags. File explorer. Attachments tags. Bilateral synchronization. Attachment manager. Cloud services. Odoo 19 cloud storage. Odoo DMS. Odoo file manager. Odoo attachment sync. Automatic folder rules. Portal file sharing. Multi cloud document management. WebDAV Odoo connector. MinIO Odoo sync. Enterprise Documents cloud sync. Odoo filestore optimization.</p>
+                    <div class="img img-fluid" style="background-image: url('https://apps.odoocdn.com/apps/module_image?image_id=44782698');"></div>
+                </div>
+                <div class="loempia_app_entry_bottom">
+                    <div><h5 title="Cloud Storage Solutions"><b>Cloud Storage Solutions</b></h5></div>
+                    <div class="row">
+                        <div class="col-8 loempia_panel_author">
+                            <b>faOtools</b>
+                        </div>
+                        <div class="col-4 loempia_panel_price text-end">
+                            <b><span>$&nbsp;<span class="oe_currency_value">437.40</span></span></b>
+                        </div>
+                    </div>
+                    
+                    <div>
+        <span class="loempia_rating_stars" title="6 votes">
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star-o rating_star_active"></span>
+            <b><small>6</small></b>
+        </span>
+                        <span class="loempia_tags float-end">
+                                <span title="Total Purchases: 818, Last month: 14">
+                                    <i class="fa fa-shopping-cart"></i>
+                                        818
+                                </span>
+                            
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+
+        <div class="loempia_app_entry loempia_app_card col-md-6 col-lg-3 " data-publish="on">
+            <a href="http://127.0.0.1:8069/apps/modules/20.0/woo_commerce_ept">
+                <div class="loempia_app_entry_top loempia_cover">
+                    <p class="loempia_panel_summary">Odoo WooCommerce Connector</p>
+                    <div class="img img-fluid" style="background-image: url('https://apps.odoocdn.com/apps/module_image?image_id=44680604');"></div>
+                </div>
+                <div class="loempia_app_entry_bottom">
+                    <div><h5 title="Odoo WooCommerce Connector"><b>Odoo WooCommerce Connector</b></h5></div>
+                    <div class="row">
+                        <div class="col-8 loempia_panel_author">
+                            <b>Emipro Technologies Pvt. Ltd.</b>
+                        </div>
+                        <div class="col-4 loempia_panel_price text-end">
+                            <b><span>$&nbsp;<span class="oe_currency_value">603.35</span></span></b>
+                        </div>
+                    </div>
+                    
+                    <div>
+        <span class="loempia_rating_stars" title="134 votes">
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+            <b><small>134</small></b>
+        </span>
+                        <span class="loempia_tags float-end">
+                                <span title="Total Purchases: 1844, Last month: 10">
+                                    <i class="fa fa-shopping-cart"></i>
+                                        1844
+                                </span>
+                            
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+                                    </div>
+                                
+                                    <h3 class="mb-3 mt-0 clearfix">
+                                        <span class="fw-light">New Apps</span>
+                                        <a class="btn fw_medium btn-primary float-end" href="http://127.0.0.1:8069/apps/modules/browse?order=Newest">View all </a>
+                                    </h3>
+                                    <div class="row mb-3 ">
+
+
+
+        <div class="loempia_app_entry loempia_app_card col-md-6 col-lg-3 " data-publish="on">
+            <a href="http://127.0.0.1:8069/apps/modules/19.0/barakat_dormant_portal_users">
+                <div class="loempia_app_entry_top loempia_cover">
+                    <p class="loempia_panel_summary">Staged reminders, a keep-active link that needs no login and automatic deactivation of portal or internal users who stopped logging in, with exemptions, an immutable log and a preview</p>
+                    <div class="img img-fluid" style="background-image: url('https://apps.odoocdn.com/apps/module_image?image_id=45024776');"></div>
+                </div>
+                <div class="loempia_app_entry_bottom">
+                    <div><h5 title="Dormant Account Reminders &amp; Auto-Deactivation"><b>Dormant Account Reminders &amp; Auto-Deactivation</b></h5></div>
+                    <div class="row">
+                        <div class="col-8 loempia_panel_author">
+                            <b>Barakat</b>
+                        </div>
+                        <div class="col-4 loempia_panel_price text-end">
+                            <b><span>$&nbsp;<span class="oe_currency_value">19.45</span></span></b>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <span class="loempia_tags float-end">
+                            
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+
+        <div class="loempia_app_entry loempia_app_card col-md-6 col-lg-3 " data-publish="on">
+            <a href="http://127.0.0.1:8069/apps/modules/19.0/barakat_fund_transfer">
+                <div class="loempia_app_entry_top loempia_cover">
+                    <p class="loempia_panel_summary">Move cash between companies and branches with an entry in both: send, receive, fees, approval, returns and a balance check</p>
+                    <div class="img img-fluid" style="background-image: url('https://apps.odoocdn.com/apps/module_image?image_id=45024719');"></div>
+                </div>
+                <div class="loempia_app_entry_bottom">
+                    <div><h5 title="Inter-Company Fund Transfers"><b>Inter-Company Fund Transfers</b></h5></div>
+                    <div class="row">
+                        <div class="col-8 loempia_panel_author">
+                            <b>Barakat</b>
+                        </div>
+                        <div class="col-4 loempia_panel_price text-end">
+                            <b><span>$&nbsp;<span class="oe_currency_value">11.07</span></span></b>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <span class="loempia_tags float-end">
+                            
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+
+        <div class="loempia_app_entry loempia_app_card col-md-6 col-lg-3 " data-publish="on">
+            <a href="http://127.0.0.1:8069/apps/modules/19.0/barakat_invoice_order_link">
+                <div class="loempia_app_entry_top loempia_cover">
+                    <p class="loempia_panel_summary">Link hand-made customer invoices and credit notes to sales order lines so invoiced quantities and invoice status are right.</p>
+                    <div class="img img-fluid" style="background-image: url('https://apps.odoocdn.com/apps/module_image?image_id=45024712');"></div>
+                </div>
+                <div class="loempia_app_entry_bottom">
+                    <div><h5 title="Invoice to Sales Order Line Link"><b>Invoice to Sales Order Line Link</b></h5></div>
+                    <div class="row">
+                        <div class="col-8 loempia_panel_author">
+                            <b>Barakat</b>
+                        </div>
+                        <div class="col-4 loempia_panel_price text-end">
+                            <b><span>$&nbsp;<span class="oe_currency_value">8.85</span></span></b>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <span class="loempia_tags float-end">
+                            
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+
+        <div class="loempia_app_entry loempia_app_card col-md-6 col-lg-3 " data-publish="on">
+            <a href="http://127.0.0.1:8069/apps/modules/19.0/barakat_kiosk_job_time">
+                <div class="loempia_app_entry_top loempia_cover">
+                    <p class="loempia_panel_summary">Workers pick a project and a task on the Odoo attendance kiosk, can switch project without checking out, and timesheet lines are created from each attendance</p>
+                    <div class="img img-fluid" style="background-image: url('https://apps.odoocdn.com/apps/module_image?image_id=45024770');"></div>
+                </div>
+                <div class="loempia_app_entry_bottom">
+                    <div><h5 title="Kiosk Project Time Tracking"><b>Kiosk Project Time Tracking</b></h5></div>
+                    <div class="row">
+                        <div class="col-8 loempia_panel_author">
+                            <b>Barakat</b>
+                        </div>
+                        <div class="col-4 loempia_panel_price text-end">
+                            <b><span>$&nbsp;<span class="oe_currency_value">49.13</span></span></b>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <span class="loempia_tags float-end">
+                            
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+                                    </div>
+                                
+                                    <h3 class="mb-3 mt-0 clearfix">
+                                        <span class="fw-light">Most Downloaded</span>
+                                        <a class="btn fw_medium btn-primary float-end" href="http://127.0.0.1:8069/apps/modules/browse?order=Downloads">View all </a>
+                                    </h3>
+                                    <div class="row mb-3 ">
+
+
+
+        <div class="loempia_app_entry loempia_app_card col-md-6 col-lg-3 " data-publish="on">
+            <a href="http://127.0.0.1:8069/apps/modules/20.0/mcp_server">
+                <div class="loempia_app_entry_top loempia_cover">
+                    <p class="loempia_panel_summary">Connect AI assistants to your Odoo instance via Model Context Protocol</p>
+                    <div class="img img-fluid" style="background-image: url('https://apps.odoocdn.com/apps/module_image?image_id=44111926');"></div>
+                </div>
+                <div class="loempia_app_entry_bottom">
+                    <div><h5 title="MCP Server"><b>MCP Server</b></h5></div>
+                    <div class="row">
+                        <div class="col-8 loempia_panel_author">
+                            <b>much. Consulting</b>
+                        </div>
+                        <div class="col-4 loempia_panel_price text-end">
+                            <b>FREE</b>
+                        </div>
+                    </div>
+                    
+                    <div>
+        <span class="loempia_rating_stars" title="14 votes">
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+            <b><small>14</small></b>
+        </span>
+                        <span class="loempia_tags float-end">
+                            
+                                <span title="Total Downloads: 11257, Last month: 1816">
+                                    <i class="fa fa-download"></i>
+                                        11257
+                                </span>
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+
+        <div class="loempia_app_entry loempia_app_card col-md-6 col-lg-3 " data-publish="on">
+            <a href="http://127.0.0.1:8069/apps/modules/20.0/om_account_accountant">
+                <div class="loempia_app_entry_top loempia_cover">
+                    <p class="loempia_panel_summary">Annual Report, Bank Reconciliation Statement, Accounting Reports, Asset Management and Budget, Recurring Payments, Lock Dates, Fiscal Year, Period Closing, Accounting Dashboard, Financial Reports, Cash Flow Statement, Cash Forecast, Customer Follow up Management, Bank Reconciliation, Cheque Printing, Automatic Currency Rates, Currency Revaluation, Bank Statement Import, Vendor Bill OCR</p>
+                    <div class="img img-fluid" style="background-image: url('https://apps.odoocdn.com/apps/module_image?image_id=44996638');"></div>
+                </div>
+                <div class="loempia_app_entry_bottom">
+                    <div><h5 title="Odoo 20 Accounting Community"><b>Odoo 20 Accounting Community</b></h5></div>
+                    <div class="row">
+                        <div class="col-8 loempia_panel_author">
+                            <b>Odoo Mates</b>
+                            <b>, <b>Odoo S.A.</b></b>
+                        </div>
+                        <div class="col-4 loempia_panel_price text-end">
+                            <b>FREE</b>
+                        </div>
+                    </div>
+                    
+                    <div>
+        <span class="loempia_rating_stars" title="117 votes">
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star-o rating_star_active"></span>
+            <b><small>117</small></b>
+        </span>
+                        <span class="loempia_tags float-end">
+                            
+                                <span title="Total Downloads: 126999, Last month: 1393">
+                                    <i class="fa fa-download"></i>
+                                        126999
+                                </span>
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+
+        <div class="loempia_app_entry loempia_app_card col-md-6 col-lg-3 " data-publish="on">
+            <a href="http://127.0.0.1:8069/apps/modules/20.0/base_accounting_kit">
+                <div class="loempia_app_entry_top loempia_cover">
+                    <p class="loempia_panel_summary">Odoo20 Accounting, Dynamic Reports, Odoo20 Financial Reports, Accounting Kit, Accounting for community, odoo accounting, accounting reports for community, community accounting, odoo20 account reports, odoo20, accounting</p>
+                    <div class="img img-fluid" style="background-image: url('https://apps.odoocdn.com/apps/module_image?image_id=44812693');"></div>
+                </div>
+                <div class="loempia_app_entry_bottom">
+                    <div><h5 title="Odoo 20 Accounting for Community : Financial Report, PDC, Assets, Bank Reconciliation, Lock Dates"><b>Odoo 20 Accounting for Community : Financial Report, PDC, Assets, Bank Reconciliation, Lock Dates</b></h5></div>
+                    <div class="row">
+                        <div class="col-8 loempia_panel_author">
+                            <b>Cybrosys Techno Solutions</b>
+                        </div>
+                        <div class="col-4 loempia_panel_price text-end">
+                            <b>FREE</b>
+                        </div>
+                    </div>
+                    
+                    <div>
+        <span class="loempia_rating_stars" title="119 votes">
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star rating_star_active"></span>
+                    <span class="fa fa-star-o rating_star_active"></span>
+            <b><small>119</small></b>
+        </span>
+                        <span class="loempia_tags float-end">
+                            
+                                <span title="Total Downloads: 91124, Last month: 840">
+                                    <i class="fa fa-download"></i>
+                                        91124
+                                </span>
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+
+        <div class="loempia_app_entry loempia_app_card col-md-6 col-lg-3 " data-publish="on">
+            <a href="http://127.0.0.1:8069/apps/modules/20.0/om_access_manager">
+                <div class="loempia_app_entry_top loempia_cover">
+                    <p class="loempia_panel_summary">Free Access Manager: Access Profiles, Hide Menus, Hide Fields, Hide Buttons, Record Rules, Read Only User, Allowed Journals and Warehouses, Login Hours, IP Restriction, Preview as User</p>
+                    <div class="img img-fluid" style="background-image: url('https://apps.odoocdn.com/apps/module_image?image_id=44996586');"></div>
+                </div>
+                <div class="loempia_app_entry_bottom">
+                    <div><h5 title="User Access Manager"><b>User Access Manager</b></h5></div>
+                    <div class="row">
+                        <div class="col-8 loempia_panel_author">
+                            <b>Odoo Mates</b>
+                        </div>
+                        <div class="col-4 loempia_panel_price text-end">
+                            <b>FREE</b>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <span class="loempia_tags float-end">
+                            
+                                <span title="Total Downloads: 835, Last month: 599">
+                                    <i class="fa fa-download"></i>
+                                        835
+                                </span>
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+                                    </div>
+                                <input id="url_cart" type="hidden" value="https://www.odoo.com">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+        <div id="o_shared_blocks" class="oe_unremovable"></div>
+                </main>
+                <footer id="bottom" data-anchor="true" data-name="Footer" class="o_footer o_colored_level o_cc  o_footer_slideout">
+                    <div id="footer" class="container o_not_editable ">
+                <span class="o_logo d-block mx-auto o_footer_logo my-5" data-wd-logo-variant="inverse" data-wd-logo-size="30"></span>
+                <div class="row">
+                    <div class="col-12 col-lg-7 col-xl-6">
+                        <div class="row">
+                            <div class="col-12 col-md-4 mb-3 mb-md-0">
+                                <div class="row">
+                                    <div class="col-6 col-md-12">
+                                        <span class="o_footer_title">Community</span>
+                                        <ul class="o_footer_links list-unstyled">
+                                            <li><a href="http://127.0.0.1:8069/slides/all/tag/odoo-tutorials-9">Tutorials</a></li>
+                                            <li><a href="http://127.0.0.1:8069/page/docs">Documentation</a></li>
+                                            <li><a href="http://127.0.0.1:8069/forum/help-1">Forum</a></li>
+                                            
+                                        </ul>
+                                    </div>
+                                    <div class="col-6 col-md-12">
+                                        <span class="o_footer_title">Open Source</span>
+                                        <ul class="o_footer_links list-unstyled">
+                                            <li><a href="http://127.0.0.1:8069/page/download">Download</a></li>
+                                            <li class="divider"></li>
+                                            <li><a href="https://github.com/odoo/odoo">Github</a></li>
+                                            <li><a href="https://runbot.odoo.com/">Runbot</a></li>
+                                            <li><a href="https://github.com/odoo/odoo/wiki/Translations">Translations</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <span class="o_footer_title">Services</span>
+                                <ul class="o_footer_links list-unstyled">
+                                    <li><a href="https://www.odoo.sh">Odoo.sh Hosting</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/help">Support</a></li>
+                                    <li><a href="https://upgrade.odoo.com">Upgrade</a></li>
+                                    <li><a href="http://127.0.0.1:8069/page/developers-on-demand">Custom Developments</a></li>
+                                    <li><a href="http://127.0.0.1:8069/education/program">Education</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/accounting-firms">Find an Accountant</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/partners">Find a Partner</a></li>
+                                    <li><a href="http://127.0.0.1:8069/become-a-partner">Become a Partner</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-6 col-md-4 mb-4">
+                                <span class="o_footer_title">About us</span>
+                                <ul class="o_footer_links list-unstyled">
+                                    <li><a href="http://127.0.0.1:8069/page/about-us">Our company</a></li>
+                                    <li><a href="http://127.0.0.1:8069/page/brand-assets">Brand Assets</a></li>
+                                    <li><a href="http://127.0.0.1:8069/contactus">Contact us</a></li>
+                                    <li><a href="http://127.0.0.1:8069/jobs">Jobs</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/events">Events</a></li>
+                                    <li><a href="https://podcast.odoo.com">Podcast</a></li>
+                                    <li><a href="http://127.0.0.1:8069/blog">Blog</a></li>
+                                    <li><a href="http://127.0.0.1:8069/blog/6">Customers</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/legal">Legal</a> <span class="small text-muted">•</span> <a href="http://127.0.0.1:8069/privacy">Privacy</a></li>
+                                    <li><a href="http://127.0.0.1:8069/security">Security</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-5 col-xl-5 offset-xl-1">
+                        <div class="d-flex align-items-center justify-content-between">
+                        </div>
+                        <hr class="mt-3 mb-4">
+                        <p class="small text-muted">Odoo is a suite of open source business apps that cover all your company needs: CRM, eCommerce, accounting, inventory, point of sale, project management, etc.</p>
+                        <p class="small text-muted mb-4">Odoo's unique value proposition is to be at the same time very easy to use and fully integrated.</p>
+                        <div class="o_footer_social_media mb-4">
+                            <a target="_blank" href="https://www.facebook.com/odoo" class="me-3"><i class="fa fa-fw fa-facebook"></i></a>
+                            <a target="_blank" href="https://twitter.com/Odoo" class="me-3"><i class="fa fa-fw fa-twitter"></i></a>
+                            <a target="_blank" href="https://www.linkedin.com/company/odoo" class="me-3"><i class="fa fa-fw fa-linkedin"></i></a>
+                            <a target="_blank" href="https://github.com/odoo/odoo" class="me-3"><i class="fa fa-fw fa-github"></i></a>
+                            <a target="_blank" href="https://www.instagram.com/odoo.official" class="me-3"><i class="fa fa-fw fa-instagram"></i></a>
+                            <a target="_blank" href="https://www.tiktok.com/@odoo" class="me-3"><i class="fa fa-fw fa-tiktok"></i></a>
+                            <a target="_blank" class="me-3" href="tel:+3222903490"><i class="fa fa-fw fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <div class="o_footer_copyright o_not_editable">
+              <div class="container py-3">
+                <div class="row">
+                    <div class="col-sm text-center text-sm-start text-muted">
+                        <span class="o_footer_copyright_name me-2"><a class="small" href="http://127.0.0.1:8069/app/website">Website made with <span class="o_logo" data-wd-logo-variant="inverse" data-wd-logo-size="15"></span></a></span>
+                    </div>
+                </div>
+              </div>
+            </div>
+        </footer>
+            </div>
+        <script name="plausible" defer="defer" src="https://download.odoo.com/js/plausi_odoo.js" data-domain="odoo.com"></script>
+        
+<div class="o-main-components-container"><div class="o-overlay-container"></div><div></div><div class="editor_notification_manager o_notification_manager o_upload_progress_toast"></div><div class="o_notification_manager"></div></div></body></html>

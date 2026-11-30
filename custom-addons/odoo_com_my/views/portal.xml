@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home_odoo_com" inherit_id="portal.portal_my_home" name="Odoo.com portal home grid">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="attributes">
+            <attribute name="class" add="row g-2" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='portal_cards']" position="attributes">
+            <attribute name="class" remove="d-grid" add="row g-2" separator=" "/>
+        </xpath>
+    </template>
+
+    <template id="portal_side_content_odoo_com" inherit_id="portal.side_content" name="Odoo.com sidebar">
+        <xpath expr="//a[@href='/my/account']/i" position="replace">
+            <i class="fa fa-pencil"/>
+        </xpath>
+        <xpath expr="//div[@name='portal_contact']" position="replace"/>
+        <xpath expr="//a[@href='/my/account']" position="after">
+            <div class="o_portal_my_security mt-3">
+                <h4>Useful Links</h4>
+                <hr class="mt-1 mb-1"/>
+                <a href="https://www.odoo.com/my/partner" class="fw-normal">My Partner Dashboard</a><br/>
+                <a target="_blank" class="fw-normal" href="https://apps.odoo.com/apps/dashboard">My Apps Dashboard</a><br/>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="portal_user_dropdown_odoo_com" inherit_id="portal.user_dropdown" name="Odoo.com user menu">
+        <xpath expr="//*[@id='o_logout_divider']" position="before">
+            <a href="https://www.odoo.com/my/databases" role="menuitem" class="dropdown-item ps-3">
+                <i class="oi oi-fw me-1 small text-primary-emphasis" data-icon="memory"/> My Databases
+            </a>
+        </xpath>
+    </template>
+</odoo>

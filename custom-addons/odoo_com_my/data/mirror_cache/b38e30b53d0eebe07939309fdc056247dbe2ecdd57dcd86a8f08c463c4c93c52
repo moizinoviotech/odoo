@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="en-US" data-website-id="1" data-main-object="ir.ui.view(2654,)" dir="ltr">
+
+
+<!--
+        ___  ___   ___   ___           
+       / _ \|   \ / _ \ / _ \          
+      | (_) | |) | (_) | (_) |         
+       \___/|___/ \___/ \___/          
+   ___ _         _ _                   
+  / __| |_  __ _| | |___ _ _  __ _ ___ 
+ | (__| ' \/ _` | | / -_| ' \/ _` / -_)
+  \___|_||_\__,_|_|_\___|_||_\__, \___|
+                             |___/     
+                             
+  If you're the kind of person who reads source code, you should try our challenge:
+  https://www.odoo.com/jobs/challenge
+-->
+
+
+    <head>
+        <meta charset="utf-8"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+      <meta name="mobile-web-app-capable" content="yes"/>
+        <meta name="generator" content="Odoo"/>
+      <meta name="google-site-verification" content="pgjyH0qvN69B0m_HrTKV6h8TVnbRXp5etEHo19unPy4"/>
+        <meta name="description" content="With a small team of smart people, we released the most disruptive enterprise management software in the world. Join us!"/>
+        <meta name="keywords" content="odoo, openerp, career at odoo, odoo career"/>
+            
+        <meta property="og:type" content="website"/>
+        <meta property="og:title" content="Jobs - Odoo"/>
+        <meta property="og:site_name" content="Odoo"/>
+        <meta property="og:url" content="https://www.odoo.com/jobs"/>
+        <meta property="og:image" content="https://www.odoo.com/web/image/website/1/social_default_image"/>
+        <meta property="og:description" content="With a small team of smart people, we released the most disruptive enterprise management software in the world. Join us!"/>
+            
+        <meta name="twitter:card" content="summary_large_image"/>
+        
+        <link rel="alternate" hreflang="ar" href="http://127.0.0.1:8069/ar/jobs"/>
+        <link rel="alternate" hreflang="ca" href="http://127.0.0.1:8069/ca_ES/jobs"/>
+        <link rel="alternate" hreflang="zh" href="http://127.0.0.1:8069/zh_CN/jobs"/>
+        <link rel="alternate" hreflang="zh-tw" href="http://127.0.0.1:8069/zh_TW/jobs"/>
+        <link rel="alternate" hreflang="cs" href="http://127.0.0.1:8069/cs_CZ/jobs"/>
+        <link rel="alternate" hreflang="da" href="http://127.0.0.1:8069/da_DK/jobs"/>
+        <link rel="alternate" hreflang="nl" href="http://127.0.0.1:8069/nl_NL/jobs"/>
+        <link rel="alternate" hreflang="en" href="http://127.0.0.1:8069/jobs"/>
+        <link rel="alternate" hreflang="fi" href="http://127.0.0.1:8069/fi_FI/jobs"/>
+        <link rel="alternate" hreflang="fr" href="http://127.0.0.1:8069/fr_FR/jobs"/>
+        <link rel="alternate" hreflang="de" href="http://127.0.0.1:8069/de_DE/jobs"/>
+        <link rel="alternate" hreflang="hi" href="http://127.0.0.1:8069/hi_IN/jobs"/>
+        <link rel="alternate" hreflang="id" href="http://127.0.0.1:8069/id_ID/jobs"/>
+        <link rel="alternate" hreflang="it" href="http://127.0.0.1:8069/it_IT/jobs"/>
+        <link rel="alternate" hreflang="ja" href="http://127.0.0.1:8069/ja_JP/jobs"/>
+        <link rel="alternate" hreflang="ko" href="http://127.0.0.1:8069/ko_KR/jobs"/>
+        <link rel="alternate" hreflang="lt" href="http://127.0.0.1:8069/lt_LT/jobs"/>
+        <link rel="alternate" hreflang="pl" href="http://127.0.0.1:8069/pl_PL/jobs"/>
+        <link rel="alternate" hreflang="pt" href="http://127.0.0.1:8069/pt_BR/jobs"/>
+        <link rel="alternate" hreflang="pt-pt" href="http://127.0.0.1:8069/pt_PT/jobs"/>
+        <link rel="alternate" hreflang="ro" href="http://127.0.0.1:8069/ro_RO/jobs"/>
+        <link rel="alternate" hreflang="ru" href="http://127.0.0.1:8069/ru_RU/jobs"/>
+        <link rel="alternate" hreflang="sk" href="http://127.0.0.1:8069/sk_SK/jobs"/>
+        <link rel="alternate" hreflang="sl" href="http://127.0.0.1:8069/sl_SI/jobs"/>
+        <link rel="alternate" hreflang="es" href="http://127.0.0.1:8069/es/jobs"/>
+        <link rel="alternate" hreflang="es-es" href="http://127.0.0.1:8069/es_ES/jobs"/>
+        <link rel="alternate" hreflang="sv" href="http://127.0.0.1:8069/sv_SE/jobs"/>
+        <link rel="alternate" hreflang="th" href="http://127.0.0.1:8069/th_TH/jobs"/>
+        <link rel="alternate" hreflang="tr" href="http://127.0.0.1:8069/tr_TR/jobs"/>
+        <link rel="alternate" hreflang="uk" href="http://127.0.0.1:8069/uk_UA/jobs"/>
+        <link rel="alternate" hreflang="vi" href="http://127.0.0.1:8069/vi_VN/jobs"/>
+        <link rel="alternate" hreflang="x-default" href="http://127.0.0.1:8069/jobs"/>
+        <link rel="canonical" href="http://127.0.0.1:8069/jobs"/>
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin=""/>
+        <link rel="apple-touch-icon" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fwebsite%2F1%2Ffavicon%3Funique%3De00425c"/>
+        <title>Jobs - Odoo</title>
+        <link type="image/x-icon" rel="shortcut icon" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fwebsite%2F1%2Ffavicon%3Funique%3De00425c"/>
+                <link type="text/css" rel="stylesheet" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F8fb6908%2Fsocial_push_notifications.assets_push_notifications.min.css"/>
+        <link rel="preload" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F0f8a7f3%2Fweb.fontawesome.min.woff2" as="font" crossorigin=""/>
+        <link rel="preload" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2Fef84e3c%2Fweb.odoo_ui_icons.min.woff2" as="font" crossorigin=""/>
+        <link type="text/css" rel="stylesheet" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F00d8416%2Fweb.assets_frontend.min.css"/>
+        <script type="text/javascript" src="http://127.0.0.1:8069/odoo_com_my/static/src/js/livechat_cors_shim.js"></script>
+        <script id="web.layout.odooscript" type="text/javascript">
+            var odoo = {
+                csrf_token: "1c68644ec193a89d7f90d17c82605478b4a8fbb1o1827599844",
+                debug: "",
+            };
+        </script>
+        <script type="text/javascript">
+            odoo.__session_info__ = {"is_admin": false, "is_system": false, "is_public": true, "is_internal_user": false, "is_website_user": true, "uid": null, "registry_hash": "1058c551b33b62487370ef60934567bd5332975ba7fe8e2a557a94c1488e3f20", "is_frontend": true, "profile_session": null, "profile_collectors": null, "profile_params": null, "show_effect": true, "currencies": {"1": {"name": "EUR", "symbol": "\u20ac", "position": "after", "digits": [69, 2]}, "2": {"name": "USD", "symbol": "US$", "position": "before", "digits": [69, 2]}, "4": {"name": "CAD", "symbol": "CAD", "position": "after", "digits": [69, 2]}, "5": {"name": "CHF", "symbol": "CHF", "position": "after", "digits": [69, 2]}, "6": {"name": "BRL", "symbol": "R$", "position": "before", "digits": [69, 2]}, "7": {"name": "CNY", "symbol": "CNY", "position": "after", "digits": [69, 2]}, "10": {"name": "DKK", "symbol": "kr", "position": "after", "digits": [69, 2]}, "11": {"name": "HUF", "symbol": "HUF", "position": "after", "digits": [69, 2]}, "16": {"name": "PLN", "symbol": "z\u0142", "position": "after", "digits": [69, 2]}, "18": {"name": "GBP", "symbol": "GBP", "position": "after", "digits": [69, 2]}, "19": {"name": "ARS", "symbol": "ARS", "position": "after", "digits": [69, 2]}, "20": {"name": "INR", "symbol": "Rs", "position": "after", "digits": [69, 2]}, "21": {"name": "AUD", "symbol": "AUD", "position": "after", "digits": [69, 2]}, "24": {"name": "VND", "symbol": "\u20ab", "position": "after", "digits": [69, 2]}, "25": {"name": "HKD", "symbol": "HK$", "position": "after", "digits": [69, 2]}, "26": {"name": "JPY", "symbol": "\u00a5", "position": "after", "digits": [69, 2]}, "27": {"name": "BGN", "symbol": "\u043b\u0432", "position": "after", "digits": [69, 2]}, "30": {"name": "RON", "symbol": "kr", "position": "after", "digits": [69, 2]}, "34": {"name": "KRW", "symbol": "\u20a9", "position": "after", "digits": [69, 2]}, "35": {"name": "MXN", "symbol": "Mex$", "position": "before", "digits": [69, 2]}, "36": {"name": "MYR", "symbol": "RM", "position": "after", "digits": [69, 2]}, "37": {"name": "NZD", "symbol": "$", "position": "after", "digits": [69, 2]}, "38": {"name": "PHP", "symbol": "Php", "position": "before", "digits": [69, 2]}, "39": {"name": "SGD", "symbol": "$", "position": "after", "digits": [69, 2]}, "40": {"name": "THB", "symbol": "\u0e3f", "position": "after", "digits": [69, 2]}, "41": {"name": "ZAR", "symbol": "R", "position": "after", "digits": [69, 2]}, "44": {"name": "MUR", "symbol": "Rs", "position": "after", "digits": [69, 2]}, "45": {"name": "XOF", "symbol": "CFA", "position": "after", "digits": [69, 0]}, "59": {"name": "BDT", "symbol": "\u09f3", "position": "after", "digits": [69, 2]}, "80": {"name": "EGP", "symbol": "E\u00a3", "position": "after", "digits": [69, 2]}, "93": {"name": "ISK", "symbol": "kr", "position": "after", "digits": [69, 2]}, "100": {"name": "KES", "symbol": "KSh", "position": "after", "digits": [69, 2]}, "115": {"name": "MNT", "symbol": "\u20ae", "position": "after", "digits": [69, 2]}, "116": {"name": "MAD", "symbol": " \u062f.\u0645", "position": "after", "digits": [69, 2]}, "122": {"name": "MZN", "symbol": "MT", "position": "after", "digits": [69, 2]}, "137": {"name": "AED", "symbol": "AED", "position": "after", "digits": [69, 2]}, "141": {"name": "TND", "symbol": "DT", "position": "after", "digits": [69, 2]}, "146": {"name": "TWD", "symbol": "NT$", "position": "after", "digits": [69, 2]}, "151": {"name": "LKR", "symbol": "Rs", "position": "after", "digits": [69, 2]}, "158": {"name": "SAR", "symbol": "SR", "position": "after", "digits": [69, 2]}, "166": {"name": "QAR", "symbol": "QR", "position": "after", "digits": [69, 2]}, "171": {"name": "PKR", "symbol": "Rs.", "position": "after", "digits": [69, 2]}, "178": {"name": "SEK", "symbol": "kr", "position": "after", "digits": [69, 2]}, "183": {"name": "NOK", "symbol": "kr", "position": "before", "digits": [69, 2]}, "193": {"name": "IDR", "symbol": "Rp", "position": "before", "digits": [69, 2]}, "194": {"name": "CZK", "symbol": "K\u010d", "position": "after", "digits": [69, 2]}}, "quick_login": true, "bundle_params": {"lang": "en_US", "website_id": 1}, "server_version": "saas~19.3+e", "server_version_info": ["saas~19", 3, 0, "final", 0, "e"], "test_mode": false, "websocket_worker_version": "saas-19.3-2", "translationURL": "/website/translations", "translation_hash": "", "geoip_country_code": "US", "geoip_phone_code": 1, "lang_url_code": "en_US", "turnstile_site_key": "0x4AAAAAAADwqVOUIWCeR_H8", "public_partner_id": null, "add_to_cart_action": "stay"};
+            if (!/(^|;\s)tz=/.test(document.cookie)) {
+                const userTZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                document.cookie = `tz=${userTZ}; path=/`;
+            }
+        </script>
+        <script type="text/javascript" defer="defer" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F7adc926%2Fweb.assets_frontend_minimal.min.js" onerror="__odooAssetError=1"></script>
+        <script type="text/javascript" data-src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F89ad562%2Fweb.assets_frontend_lazy.min.js" onerror="__odooAssetError=1"></script>
+                <script type="text/javascript" data-src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F18f4340%2Fsocial_push_notifications.assets_push_notifications.min.js" onerror="__odooAssetError=1"></script>
+        
+            
+            <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  "name": "Odoo",
+  "url": "https://www.odoo.com",
+  "logo": "https://www.odoo.com/logo.png?company=1",
+  "sameAs": [
+    "https://twitter.com/odoo",
+    "https://www.facebook.com/odoo",
+    "https://github.com/odoo",
+    "https://www.linkedin.com/company/odoo",
+    "https://www.youtube.com/user/OpenERPonline"
+  ]
+}</script>
+                    <script>
+            
+                if (!window.odoo) {
+                    window.odoo = {};
+                }
+                odoo.__session_info__ = Object.assign(odoo.__session_info__ || {}, {
+                    ...{"server_version": "saas~19.3+e", "server_version_info": ["saas~19", 3, 0, "final", 0, "e"], "websocket_worker_version": "saas-19.3-2"},
+                    livechatData: {
+                        can_load_livechat: true,
+                        serverUrl: "https://www.odoo.com",
+                        options: {"header_background_color": "#714b67", "button_background_color": "#714b67", "title_color": "#FFFFFF", "button_text_color": "#FFFFFF", "button_text": "Chat with a human!", "default_message": "Welcome to Odoo. How can I help you today?", "channel_name": "Odoo Website ALL", "channel_id": 19, "review_link": false, "default_username": "Visitor"},
+                    },
+                    test_mode: false,
+                });
+            
+                    </script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+
+        </script>
+            <noscript>
+                <style>
+                    /* Prevent animated elements hiding */
+                    .o_animate_in_children > * {
+                        opacity: 1!important;
+                        -webkit-transform: scale(1)!important;
+                        -ms-transform: scale(1)!important;
+                        transform: scale(1)!important;
+                    }
+                </style>
+            </noscript>
+        
+    <style data-odoo-align>.o_main_header .o_header_buttons>.nav-item:not(.d-none),.o_main_header .o_header_buttons .nav-item:not(.d-none){display:flex!important;align-items:center!important;height:60px!important;}.o_main_header .o_header_buttons .trial_link{margin:0!important;}.o_main_header .o_wsale_my_cart{display:none!important;}</style></head>
+    <body class=" o_website_hr_recruitment_index">
+        
+
+
+
+
+
+        <div id="wrapwrap" class="
+                o_header_overlay
+                o_jobs  o_footer_effect_enable">
+            <a class="o_skip_to_content btn btn-primary rounded-0 visually-hidden-focusable position-absolute start-0" href="#wrap">Skip to Content</a>
+                <header id="top" data-anchor="true" data-name="Header" data-extra-items-toggle-aria-label="Extra items button" class="   o_no_autohide_menu o_affix_enabled o_header_fixed o_header_fade_out o_main_header o_not_editable" style=" ">
+    <span id="o_fake_header_disclaimer"></span><div class="o_main_header_main top_menu" id="top_menu">
+                <a class="float-start o_logo" href="http://127.0.0.1:8069/"><span class="visually-hidden">Odoo</span></a>
+                <a href="#" role="button" class="o_mobile_menu_toggle d-inline-block d-lg-none">
+                    <i class="fa fa-bars" focusable="false"></i><span class="visually-hidden">Menu</span>
+                </a>
+                <ul class="o_header_buttons list-unstyled">
+            <li class="o_wsale_my_cart nav-item me-lg-0 d-none">
+                <a href="http://127.0.0.1:8069/shop/cart" class="nav-link px-1" aria-label="Shopping Cart">
+                    <i class="fa fa-shopping-cart"></i><sup class="my_cart_quantity rounded-pill bg-o-color-1 ms-1 py-1 px-2"></sup>
+                </a>
+            </li>
+            <li class="nav-item o_no_autohide_item">
+                <a href="http://127.0.0.1:8069/web/login" class="nav-link">Sign in</a>
+            </li>
+        <li class="nav-item o_no_autohide_item"><a class="btn btn-primary btn-sm text-nowrap trial_link" href="http://127.0.0.1:8069/trial">Try it free</a>
+        </li>
+                </ul>
+                <ul class="o_primary_nav">
+                    <li class="dropdown">
+                            <a href="#" aria-label="Apps: use the dropdown menu to switch apps" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" class="dropdown-toggle x_wd_no_caret">Apps</a>
+                        <div class="start-0 dropdown-menu o_secondary_nav" data-bs-parent="o_primary_nav">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-lg-3 o_finance_apps ">
+                                        <div class="o_nav_app_family">Finance</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/accounting">Accounting</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/invoicing">Invoicing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/expenses">Expenses</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/sign">Sign</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/spreadsheet">Spreadsheet</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/esg">ESG</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_sale_apps ">
+                                        <div class="o_nav_app_family">Sales</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/crm">CRM</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/sales">Sales</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/subscriptions">Subscriptions</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/point-of-sale-shop">POS Shop</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/point-of-sale-restaurant">POS Restaurant</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/rental">Rental</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_website_apps ">
+                                        <div class="o_nav_app_family">Websites</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/website">Website Builder</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/ecommerce">eCommerce</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/events">Events</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/blog">Blog</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/elearning">eLearning</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/forum">Forum</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_inventory_apps ">
+                                        <div class="o_nav_app_family">Supply Chain</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/inventory">Inventory</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/manufacturing">Manufacturing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/maintenance">Maintenance</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/plm">PLM</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/quality">Quality</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/purchase">Purchase</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-3 o_hr_apps ">
+                                        <div class="o_nav_app_family">Human Resources</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/employees">Employees</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/payroll">Payroll</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/recruitment">Recruitment</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/time-off">Time Off</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/appraisals">Appraisals</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/fleet">Fleet</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_marketing_apps ">
+                                        <div class="o_nav_app_family">Marketing</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/social-marketing">Social Marketing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/email-marketing">Email Marketing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/sms-marketing">SMS Marketing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/marketing-automation">Marketing Automation</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/whatsapp">WhatsApp</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/surveys">Surveys</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_services_apps ">
+                                        <div class="o_nav_app_family">Services</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/project">Project</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/timesheet">Timesheets</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/planning">Planning</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/appointments">Appointments</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/live-chat">Live Chat</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/helpdesk">Helpdesk</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_productivity_apps ">
+                                        <div class="o_nav_app_family">Productivity</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/artificial-intelligence">Artificial Intelligence</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/discuss">Discuss</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/voip">Phone</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/iot">IoT</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/documents">Documents</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/knowledge">Knowledge</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="o_store_link d-md-flex justify-content-md-center">
+                                <a class="mx-md-3 px-3 dropdown-item" href="https://apps.odoo.com/apps/modules"><i class="fa fa-cube fa-fw me-2"></i>Third party apps</a>
+                                <a class="mx-md-3 px-3 dropdown-item" href="http://127.0.0.1:8069/app/studio"><i class="fa fa-pencil fa-fw me-2"></i>Odoo Studio</a>
+                                <a href="https://www.odoo.sh" class="mx-md-3 px-3"><i class="fa fa-cloud fa-fw me-2"></i>Odoo Cloud Platform</a>
+                            </span>
+                        </div>
+                    </li>
+                        
+                        <li class="dropdown">
+                                <a href="#" aria-label="Industries: use the dropdown menu to find links to industries related pages" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" class="dropdown-toggle x_wd_no_caret">Industries</a>
+                            <div class="start-0 dropdown-menu o_secondary_nav" data-bs-parent="o_primary_nav">
+                                <div class="container pb-4">
+                                    <div class="row">
+                                        <div class="col-lg-3 o_retail_industries ">
+                                            <div class="o_nav_app_family">Retail</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/book-store">Book Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/clothing-store">Clothing Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/furniture-store">Furniture Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/grocery-store">Grocery Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hardware-store">Hardware Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/toy-store">Toy Store</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_food_industries ">
+                                            <div class="o_nav_app_family">Food & Hospitality</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/bar-pub">Bar and Pub</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/restaurant">Restaurant</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/fast-food">Fast Food</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/guest-house">Guest House</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/beverage-distributor">Beverage Distributor</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hotel">Hotel</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_real_estate_industries ">
+                                            <div class="o_nav_app_family">Real Estate</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/real-estate-agency">Real Estate Agency</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/architecture-firm">Architecture Firm</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/construction/general-contractor">Construction</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/property-management">Property Management</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/gardening">Gardening</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/property-owner-association">Property Owner Association</a></li>
+
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_consulting_industries ">
+                                            <div class="o_nav_app_family">Consulting</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/accounting-firm">Accounting Firm </a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/odoo-partner">Odoo Partner</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/marketing-agency">Marketing Agency</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/law-firm">Law firm</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/talent-acquisition">Talent Acquisition</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/audit-certification">Audit & Certification</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-3 o_manufacturing_industries ">
+                                            <div class="o_nav_app_family">Manufacturing</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/textile-manufacturing">Textile</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/metal-fabricator">Metal</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/custom-furniture-production">Furnitures</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/food-distribution">Food</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/micro-brewery">Brewery</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/corporate-gifts">Corporate Gifts</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_health_industries ">
+                                            <div class="o_nav_app_family">Health & Fitness</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/sports-club">Sports Facilities</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/eyewear-store">Eyewear Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/fitness-center">Fitness Center</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/personal-trainer">Personal Trainer</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/pharmacy">Pharmacy</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hair-salon">Hair Salon</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_trades_industries ">
+                                            <div class="o_nav_app_family">Trades</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/handyman">Handyman</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/it-hardware-support">IT Hardware & Support</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/solar-energy">Solar Energy Systems</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/electronics-store">Electronic Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/cleaning-services">Cleaning Services</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hvac-services">HVAC Services</a></li>
+
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_others_industries ">
+                                            <div class="o_nav_app_family">Others</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/nonprofit-organization">Nonprofit Organization</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/environmental-agency">Environmental Agency</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/billboard-rental">Billboard Rental</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/photography">Photography</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/bike-leasing">Bike Leasing</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/software-reseller">Software Reseller</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <span class="o_store_link d-md-flex justify-content-center text-center">
+                                    <a class="fs-6 fw-bold px-3" href="http://127.0.0.1:8069/all-industries">Browse all Industries &#10230</a>
+                                </span>
+                            </div>
+                        </li>
+                        
+                        <li class="dropdown">
+                            <a href="#" aria-label="Community: use the dropdown menu to find links to community related pages" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" class="dropdown-toggle x_wd_no_caret">Community</a>
+                            <div class="start-0 dropdown-menu o_secondary_nav pb-0" data-bs-parent="o_primary_nav">
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="col-lg-3 o_learn_com">
+                                            <div class="o_nav_com_family">Learn</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/slides/all/tag/odoo-tutorials-9">Tutorials</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/docs">Documentation</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/slides/all?slide_category=certification">Certifications</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/training-events">Training</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/blog">Blog</a></li>
+                                                <li><a class="dropdown-item" href="https://www.odoo.fm" target="_blank">Podcast</a></li>
+                                            </ul>
+                                            <div class="o_nav_com_family mt-lg-5">Empower Education</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/education/program">Education Program</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/education/scale-up-business-game">Scale Up! Business Game</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/education/visit-odoo">Visit Odoo</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_software_com">
+                                            <div class="o_nav_com_family">Get the Software</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/download">Download</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/editions">Compare Editions</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/release-notes">Releases</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_collab_com">
+                                            <div class="o_nav_com_family">Collaborate</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="https://github.com/odoo">Github</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/forum/help-1">Forum</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/events">Events</a></li>
+                                                <li><a class="dropdown-item" href="https://github.com/odoo/odoo/wiki/Translations">Translations</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/become-a-partner">Become a Partner</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/services/partners">Services for Partners</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/accounting-firms/register">Register your Accounting Firm</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/affiliate">Affiliate Program</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_services_com">
+                                            <div class="o_nav_com_family">Get Services</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/partners">Find a Partner</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/accounting-firms">Find an Accountant</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li>
+                <div class="o_schedule_demo ">
+                    
+                        <a target="_blank" href="http://127.0.0.1:8069/appointment?filter_appointment_type_ids=%255B7440%252C%2B181%252C%2B6865%252C%2B10498%252C%2B1481%252C%2B7511%252C%2B1113%255D" class="dropdown-item text-start">
+                            Meet an advisor
+                        </a>
+                    
+                </div>
+                                                </li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/pricing-packs">Implementation Services</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/blog/customer-reviews-6">Customer References</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/help">Support</a></li>
+                                                <li><a class="dropdown-item" href="https://upgrade.odoo.com">Upgrades</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="o_header_social">
+                                    <div class="social_icons">
+                                        <a target="_blank" href="https://github.com/odoo/odoo" class="d-inline dropdown-item"><i class="fa fa-fw fa-github" focusable="false"></i><span class="visually-hidden">Github</span></a>
+                                        <a target="_blank" href="https://www.youtube.com/channel/UCkQPikELWZFLgQNHd73jkdg" class="d-inline dropdown-item"><i class="fa fa-fw fa-youtube-play" focusable="false"></i><span class="visually-hidden">Youtube</span></a>
+                                        <a target="_blank" href="https://twitter.com/Odoo" class="d-inline dropdown-item"><i class="fa fa-fw fa-twitter" focusable="false"></i><span class="visually-hidden">Twitter</span></a>
+                                        <a target="_blank" href="https://www.linkedin.com/company/odoo" class="d-inline dropdown-item"><i class="fa fa-fw fa-linkedin" focusable="false"></i><span class="visually-hidden">Linkedin</span></a>
+                                        <a target="_blank" href="https://www.instagram.com/odoo.official" class="d-inline dropdown-item"><i class="fa fa-fw fa-instagram" focusable="false"></i><span class="visually-hidden">Instagram</span></a>
+                                        <a target="_blank" href="https://www.facebook.com/odoo" class="d-inline dropdown-item"><i class="fa fa-fw fa-facebook" focusable="false"></i><span class="visually-hidden">Facebook</span></a>
+                                        <a target="_blank" href="https://www.tiktok.com/@odoo" class="d-inline dropdown-item">
+                                            <svg xmlns="http://www.w3.org/2000/svg" style="width: 15px; margin-top: -3px;" class="custom-tiktok" viewBox="0 0 2859 3333" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"><path d="M2081 0c55 473 319 755 778 785v532c-266 26-499-61-770-225v995c0 1264-1378 1659-1932 753-356-583-138-1606 1004-1647v561c-87 14-180 36-265 65-254 86-398 247-358 531 77 544 1075 705 992-358V1h551z"></path></svg>
+                                        </a>
+                                        <a target="_blank" href="https://podcast.odoo.com" class="d-inline dropdown-item"><i class="fa fa-fw fa-spotify" focusable="false"></i><span class="visually-hidden">Spotify</span></a>
+                                    </div>
+                                    <div>
+                                        <a class="d-inline dropdown-item" href="tel:+1(650)691-3277"><i class="fa fa-phone text-muted me-1"></i>+1 (650) 691-3277</a>
+                <div class="o_schedule_demo w-auto">
+                    
+                        <a target="_blank" href="http://127.0.0.1:8069/appointment?filter_appointment_type_ids=%255B7440%252C%2B181%252C%2B6865%252C%2B10498%252C%2B1481%252C%2B7511%252C%2B1113%255D" class="dropdown-item d-inline text-start">
+                            <i class="fa fa-calendar text-muted"></i> Get a demo
+                        </a>
+                    
+                </div>
+                                    </div>
+                                </span>
+                            </div>
+                        </li>
+                        <li><a href="http://127.0.0.1:8069/pricing">Pricing</a></li>
+                        <li><a href="http://127.0.0.1:8069/help">Help</a></li>
+
+
+                </ul>
+            </div>
+    </header>
+                <main class="">
+                    
+        <div id="wrap" class="o_website_hr_recruitment_jobs_list">
+            
+            <section class="x_wd_jobs_header position-relative pt-5 mb-5 bg-200" data-oe-shape-data="{&#34;shape&#34;:&#34;illustration/doodle/03&#34;,&#34;flip&#34;:[&#34;y&#34;],&#34;showOnMobile&#34;:true,&#34;shapeAnimationSpeed&#34;:&#34;0&#34;}">
+                <div class="o_we_shape o_shape_show_mobile o_illustration_doodle_01" style="background-image: url('https://odoocdn.com/html_editor/shape/illustration%2Fdoodle%2F03.svg?c4=%23ffffff&amp;flip=y'); background-position: 50% 100%;"></div>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-10 col-xl-9 col-xxl-8">
+                            <h1 class="x_wd_jobs_title position-relative x_wd_ff_script display-1 mb-0 mb-lg-5 pt-lg-4">Want to have an <span class="x_wd_yellow_highlight_02">impact</span> while having <span class="x_wd_display_circle">fun</span>?</h1>
+                        </div>
+                        <div class="col-xl-3 offset-xxl-1 position-relative d-none d-xl-flex">
+                            <span class="x_wd_jobs_love_letter x_wd_ff_script display-6 d-sm-inline-block ms-auto ms-lg-0 mt-lg-auto"><i class="x_wd_icon pe-none img d-block mb-3" data-wd-icon="mail_surprise" data-wd-icon-color="o-color-6" data-wd-icon-size="2" aria-hidden="true"></i><span class="position-relative"><img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fgrey_arrow_loop_02.svg" class="pe-none img x_wd_jobs_love_letter_arrow position-absolute top-50 end-100" alt="" loading="lazy"/>Your next adventure starts below!</span></span>
+                        </div>
+                    </div>
+                    <div class="x_wd_jobs_filters_wrap position-relative z-1 mt-5 mt-sm-3 mb-n5">
+            <section class="o_wevent_index_topbar_filters d-flex d-print-none align-items-center flex-wrap rounded-2 p-4 mt-4 mb-5 bg-200 shadow-sm gap-2">
+                    
+    
+    
+    <div class="dropdown d-none d-lg-block" data-type="countries_dropdown">
+            <div class="text-primary fw-bold mb-2">Countries</div>
+        <button type="button" class="btn btn-light dropdown-toggle text-reset fw-normal" data-bs-toggle="dropdown" title="
+                Filter by countries
+            " aria-label="
+                Filter by countries
+            " aria-expanded="false">
+            United States
+        </button>
+        <div class="dropdown-menu w-100 w-md-auto">
+                        <a href="http://127.0.0.1:8069/jobs?all_countries=1&amp;" class="dropdown-item d-flex align-items-center justify-content-between">
+                            All Countries<span class="badge pagination text-bg-primary ms-2">186</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?country_id=101&amp;" class="dropdown-item d-flex align-items-center justify-content-between">
+                            India<span class="badge pagination text-bg-primary ms-2">16</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?country_id=110&amp;" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Kenya<span class="badge pagination text-bg-primary ms-2">10</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?country_id=2&amp;" class="dropdown-item d-flex align-items-center justify-content-between">
+                            United Arab Emirates<span class="badge pagination text-bg-primary ms-2">13</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?country_id=106&amp;" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Italy<span class="badge pagination text-bg-primary ms-2">4</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?country_id=14&amp;" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Australia<span class="badge pagination text-bg-primary ms-2">3</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?country_id=20&amp;" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Belgium<span class="badge pagination text-bg-primary ms-2">44</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?country_id=171&amp;" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Philippines<span class="badge pagination text-bg-primary ms-2">7</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?country_id=92&amp;" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Hong Kong<span class="badge pagination text-bg-primary ms-2">14</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?country_id=56&amp;" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Germany<span class="badge pagination text-bg-primary ms-2">9</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?country_id=74&amp;" class="dropdown-item d-flex align-items-center justify-content-between">
+                            France<span class="badge pagination text-bg-primary ms-2">4</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?country_id=29&amp;" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Brazil<span class="badge pagination text-bg-primary ms-2">7</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?country_id=224&amp;" class="dropdown-item d-flex align-items-center justify-content-between active">
+                            United States<span class="badge pagination text-bg-primary ms-2">22</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?country_id=67&amp;" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Spain<span class="badge pagination text-bg-primary ms-2">7</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?country_id=98&amp;" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Indonesia<span class="badge pagination text-bg-primary ms-2">15</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?country_id=129&amp;" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Luxembourg<span class="badge pagination text-bg-primary ms-2">3</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?country_id=150&amp;" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Mexico<span class="badge pagination text-bg-primary ms-2">8</span>
+                        </a>
+        </div>
+    </div>
+    <div class="dropdown d-none d-lg-block" data-type="officesDropdown">
+            <div class="text-primary fw-bold mb-2">Offices</div>
+        <button type="button" class="btn btn-light dropdown-toggle text-reset fw-normal" data-bs-toggle="dropdown" title="
+                Filter by offices
+            " aria-label="
+                Filter by offices
+            " aria-expanded="false">All Offices
+        </button>
+        <div class="dropdown-menu w-100 w-md-auto">
+                        <a href="http://127.0.0.1:8069/jobs?all_offices=1&amp;" class="dropdown-item d-flex align-items-center justify-content-between active">
+                            All Offices<span class="badge pagination text-bg-primary ms-2">22</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?office_id=7534&amp;" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Odoo Inc.<span class="badge pagination text-bg-primary ms-2">20</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?office_id=455383&amp;" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Odoo Inc. (Buffalo, NY)<span class="badge pagination text-bg-primary ms-2">2</span>
+                        </a>
+        </div>
+    </div>
+    <div class="dropdown d-none d-lg-block" data-type="departmentsDropdown">
+            <div class="text-primary fw-bold mb-2">Departments</div>
+        <button type="button" class="btn btn-light dropdown-toggle text-reset fw-normal" data-bs-toggle="dropdown" title="
+                Filter by departments
+            " aria-label="
+                Filter by departments
+            " aria-expanded="false">All Departments
+        </button>
+        <div class="dropdown-menu w-100 w-md-auto">
+                        <a href="http://127.0.0.1:8069/jobs?all_departments=1&amp;&amp;country_id=224" class="dropdown-item d-flex align-items-center justify-content-between active">
+                            All Departments<span class="badge pagination text-bg-primary ms-2">22</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?department_id=161&amp;&amp;country_id=224" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Research &amp; Development<span class="badge pagination text-bg-primary ms-2">1</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?department_id=146&amp;&amp;country_id=224" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Human Resources<span class="badge pagination text-bg-primary ms-2">2</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?department_id=253&amp;&amp;country_id=224" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Content &amp; Learning<span class="badge pagination text-bg-primary ms-2">1</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?department_id=157&amp;&amp;country_id=224" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Direct Sales<span class="badge pagination text-bg-primary ms-2">5</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?department_id=147&amp;&amp;country_id=224" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Finance<span class="badge pagination text-bg-primary ms-2">1</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?department_id=156&amp;&amp;country_id=224" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Direct Customer Success<span class="badge pagination text-bg-primary ms-2">3</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?department_id=158&amp;&amp;country_id=224" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Indirect Customer Success<span class="badge pagination text-bg-primary ms-2">2</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?department_id=160&amp;&amp;country_id=224" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Partnership Recruitment<span class="badge pagination text-bg-primary ms-2">4</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?department_id=179&amp;&amp;country_id=224" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Marketing<span class="badge pagination text-bg-primary ms-2">1</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?department_id=247&amp;&amp;country_id=224" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Business Services<span class="badge pagination text-bg-primary ms-2">1</span>
+                        </a>
+                        <a href="http://127.0.0.1:8069/jobs?department_id=152&amp;&amp;country_id=224" class="dropdown-item d-flex align-items-center justify-content-between">
+                            Business Support<span class="badge pagination text-bg-primary ms-2">1</span>
+                        </a>
+        </div>
+    </div>
+    <div class="o_jobs_topbar_search_bar col-12 col-lg-4 d-flex flex-lg-wrap flex-column flex-sm-row flex-grow-1 pe-lg-4 row-gap-3 row-gap-lg-0 column-gap-2 column-gap-lg-0">
+            <div class="d-none d-lg-block text-primary fw-bold mb-2 w-100">
+                Job position
+            </div>
+    
+        <form method="get" class="o_searchbar_form s_searchbar_input flex-grow-1" data-snippet="s_searchbar_input">
+            <div role="search" class=" o_search_input_group input-group ">
+        <input type="search" name="search" class="
+                rounded-1
+             search-query form-control oe_search_box" placeholder="
+                Accountant, designer, ...
+            " data-search-type="jobs" data-limit="6" data-order-by="name asc"/>
+        <button type="submit" aria-label="Search" title="Search" class="
+                btn-primary rounded-1
+             btn btn-light oe_search_button">
+            <span class="o_search_spinner d-none spinner-border spinner-border-sm text-500" style="--spinner-border-width: 0.1em;" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </span>
+            <small class="o_search_found_results d-none">
+                <span class="o_search_count">22</span> result(s)
+            </small>
+            <i class=" oi oi-search"></i>
+        </button>
+    </div>
+
+            <input name="order" type="hidden" class="o_search_order_by oe_unremovable" value="name asc"/>
+            
+            <input type="hidden" name="country_id" value="224"/>
+        
+        </form>
+        <button class="o_not_editable btn btn-light d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#o_jobs_offcanvas">
+            <i class="fa fa-sliders"></i>
+        </button>
+    </div>
+    
+    <div id="o_jobs_offcanvas" class="o_website_offcanvas offcanvas offcanvas-end d-lg-none p-0 overflow-visible">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Filters</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body p-0">
+            <div class="accordion accordion-flush">
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button type="button" data-bs-toggle="collapse" class="accordion-button" aria-controls="countriesDropdown" data-bs-target="#countriesDropdown" aria-expanded="True">
+                Countries
+            </button>
+        </h2>
+        <div id="countriesDropdown" class="accordion-collapse collapse show" data-bs-parent="#countriesDropdown">
+            <div class="accordion-body pt-0">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?all_countries=1&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="country_id_all"/>
+                                    <label class="form-check-label" for="country_id_all">
+                                        All Countries
+                                    </label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">186</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?country_id=101&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="country_id_101"/>
+                                    <label class="form-check-label" for="country_id_101">India</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">16</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?country_id=110&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="country_id_110"/>
+                                    <label class="form-check-label" for="country_id_110">Kenya</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">10</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?country_id=2&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="country_id_2"/>
+                                    <label class="form-check-label" for="country_id_2">United Arab Emirates</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">13</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?country_id=106&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="country_id_106"/>
+                                    <label class="form-check-label" for="country_id_106">Italy</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">4</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?country_id=14&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="country_id_14"/>
+                                    <label class="form-check-label" for="country_id_14">Australia</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">3</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?country_id=20&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="country_id_20"/>
+                                    <label class="form-check-label" for="country_id_20">Belgium</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">44</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?country_id=171&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="country_id_171"/>
+                                    <label class="form-check-label" for="country_id_171">Philippines</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">7</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?country_id=92&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="country_id_92"/>
+                                    <label class="form-check-label" for="country_id_92">Hong Kong</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">14</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?country_id=56&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="country_id_56"/>
+                                    <label class="form-check-label" for="country_id_56">Germany</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">9</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?country_id=74&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="country_id_74"/>
+                                    <label class="form-check-label" for="country_id_74">France</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">4</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?country_id=29&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="country_id_29"/>
+                                    <label class="form-check-label" for="country_id_29">Brazil</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">7</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?country_id=224&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="country_id_224" checked="True"/>
+                                    <label class="form-check-label" for="country_id_224">United States</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">22</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?country_id=67&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="country_id_67"/>
+                                    <label class="form-check-label" for="country_id_67">Spain</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">7</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?country_id=98&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="country_id_98"/>
+                                    <label class="form-check-label" for="country_id_98">Indonesia</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">15</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?country_id=129&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="country_id_129"/>
+                                    <label class="form-check-label" for="country_id_129">Luxembourg</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">3</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?country_id=150&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="country_id_150"/>
+                                    <label class="form-check-label" for="country_id_150">Mexico</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">8</span>
+                            </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button type="button" data-bs-toggle="collapse" class="accordion-button collapsed" aria-controls="officesDropdown" data-bs-target="#officesDropdown">
+                Offices
+            </button>
+        </h2>
+        <div id="officesDropdown" class="accordion-collapse collapse" data-bs-parent="#officesDropdown">
+            <div class="accordion-body pt-0">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?all_offices=1&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="office_id_all" checked="True"/>
+                                    <label class="form-check-label" for="office_id_all">
+                                        All Offices
+                                    </label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">22</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?office_id=7534&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="office_id_7534"/>
+                                    <label class="form-check-label" for="office_id_7534">Odoo Inc.</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">20</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?office_id=455383&amp;">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="office_id_455383"/>
+                                    <label class="form-check-label" for="office_id_455383">Odoo Inc. (Buffalo, NY)</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">2</span>
+                            </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button type="button" data-bs-toggle="collapse" class="accordion-button collapsed" aria-controls="departmentsDropdown" data-bs-target="#departmentsDropdown">
+                Departments
+            </button>
+        </h2>
+        <div id="departmentsDropdown" class="accordion-collapse collapse" data-bs-parent="#departmentsDropdown">
+            <div class="accordion-body pt-0">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?all_departments=1&amp;&amp;country_id=224">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="department_id_all" checked="True"/>
+                                    <label class="form-check-label" for="department_id_all">
+                                        All Departments
+                                    </label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">22</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?department_id=161&amp;&amp;country_id=224">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="department_id_161"/>
+                                    <label class="form-check-label" for="department_id_161">Research &amp; Development</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">1</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?department_id=146&amp;&amp;country_id=224">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="department_id_146"/>
+                                    <label class="form-check-label" for="department_id_146">Human Resources</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">2</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?department_id=253&amp;&amp;country_id=224">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="department_id_253"/>
+                                    <label class="form-check-label" for="department_id_253">Content &amp; Learning</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">1</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?department_id=157&amp;&amp;country_id=224">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="department_id_157"/>
+                                    <label class="form-check-label" for="department_id_157">Direct Sales</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">5</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?department_id=147&amp;&amp;country_id=224">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="department_id_147"/>
+                                    <label class="form-check-label" for="department_id_147">Finance</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">1</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?department_id=156&amp;&amp;country_id=224">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="department_id_156"/>
+                                    <label class="form-check-label" for="department_id_156">Direct Customer Success</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">3</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?department_id=158&amp;&amp;country_id=224">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="department_id_158"/>
+                                    <label class="form-check-label" for="department_id_158">Indirect Customer Success</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">2</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?department_id=160&amp;&amp;country_id=224">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="department_id_160"/>
+                                    <label class="form-check-label" for="department_id_160">Partnership Recruitment</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">4</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?department_id=179&amp;&amp;country_id=224">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="department_id_179"/>
+                                    <label class="form-check-label" for="department_id_179">Marketing</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">1</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?department_id=247&amp;&amp;country_id=224">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="department_id_247"/>
+                                    <label class="form-check-label" for="department_id_247">Business Services</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">1</span>
+                            </a>
+                    </li><li class="list-group-item px-0 border-0">
+                            <a class="d-flex align-items-center justify-content-between text-reset text-decoration-none" href="http://127.0.0.1:8069/jobs?department_id=152&amp;&amp;country_id=224">
+                                <div class="form-check flex-basis-100">
+                                    <input class="form-check-input pe-none" type="radio" name="department_id_152"/>
+                                    <label class="form-check-label" for="department_id_152">Business Support</label>
+                                </div>
+                                <span class="badge pagination text-bg-primary ms-2">1</span>
+                            </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div></div>
+        </div>
+    </div>
+                </section></div>
+                </div>
+            </section>
+        
+            <div class="container oe_website_jobs">
+                
+                
+                <div class="row pb16">
+                    <div class="d-none" id="jobs_grid_left"></div>
+                    <div class="col-lg" id="jobs_grid">
+                        <div class="row flex-column">
+                            <div class="col-lg mb32">
+                                <div class="card" data-publish="on">
+                                    <a class="text-decoration-none text-reset p-3" draggable="false" href="http://127.0.0.1:8069/jobs/junior-r-d-software-engineer-2804">
+                                        <div class="card-body p-4 text-800">
+            <div class="x_wd_job_header d-flex flex-column flex-lg-row align-items-baseline justify-content-between gap-2 mb-3">
+            <div class="x_wd_job_heading">
+                                                <h3 class="text-900 mb-0">Junior R&amp;D Software Engineer</h3>
+                                            </div>
+            <span class="bg-200 rounded-2 px-3 py-2 flex-shrink-0">
+                <span>2</span>
+                open positions
+            </span></div>
+            <div class="o_job_infos d-flex flex-column fs-6 gap-1">
+                                                <div class="d-flex align-items-center fw-light">
+                <i class="x_wd_icon me-2" data-wd-icon="location" data-wd-icon-outline="true" role="img" aria-label="Address" title="Address" aria-hidden="true"></i>
+                <div>
+    <address class="o_portal_address mb-0">
+        <div class="gap-2" itemscope="itemscope" itemtype="http://schema.org/PostalAddress">
+
+            <div class="d-flex align-items-baseline gap-1">
+                <span class="w-100 lh-sm text-break d-block" itemprop="streetAddress">8000 Marina Blvd #300, Brisbane, CA 94005, United States</span>
+            </div>
+            
+            <div itemprop="telephone"></div>
+        </div>
+        <div>
+
+        </div>
+    </address></div>
+            </div>
+        <div class="d-inline-flex align-items-center">
+                                                    <i class="x_wd_icon me-2" data-wd-icon="people" data-wd-icon-outline="true" aria-hidden="true"></i>
+        <span class="fw-light">Research &amp; Development</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class=" x_wd_job_description mt-4 fw-light" data-editor-message="Insert a Job Description..."><p>As an employee of our company, you will <b>collaborate with each department
+to create and deploy disruptive products.</b> Come work at a growing company
+that offers great benefits with opportunities to moving forward and learn
+alongside accomplished leaders. We're seeking an experienced and outstanding
+member of staff.
+<br><br>
+This position is both <b>creative and rigorous</b> by nature you need to think
+outside the box. We expect the candidate to be proactive and have a "get it done"
+spirit. To be successful, you will have solid solving problem skills.</p></div>
+                                            
+                                        </div>
+                                    </a>
+                                </div>
+                            </div><div class="col-lg mb32">
+                                <div class="card" data-publish="on">
+                                    <a class="text-decoration-none text-reset p-3" draggable="false" href="http://127.0.0.1:8069/jobs/senior-human-resources-business-partner-2785">
+                                        <div class="card-body p-4 text-800">
+            <div class="x_wd_job_header d-flex flex-column flex-lg-row align-items-baseline justify-content-between gap-2 mb-3">
+            <div class="x_wd_job_heading">
+                                                <h3 class="text-900 mb-0">Senior Human Resources Business Partner</h3>
+                                            </div>
+            <span class="bg-200 rounded-2 px-3 py-2 flex-shrink-0">
+                <span>1</span>
+                open position
+            </span></div>
+            <div class="o_job_infos d-flex flex-column fs-6 gap-1">
+                                                <div class="d-flex align-items-center fw-light">
+                <i class="x_wd_icon me-2" data-wd-icon="location" data-wd-icon-outline="true" role="img" aria-label="Address" title="Address" aria-hidden="true"></i>
+                <div>
+    <address class="o_portal_address mb-0">
+        <div class="gap-2" itemscope="itemscope" itemtype="http://schema.org/PostalAddress">
+
+            <div class="d-flex align-items-baseline gap-1">
+                <span class="w-100 lh-sm text-break d-block" itemprop="streetAddress">8000 Marina Blvd #300, Brisbane, CA 94005, United States</span>
+            </div>
+            
+            <div itemprop="telephone"></div>
+        </div>
+        <div>
+
+        </div>
+    </address></div>
+            </div>
+        <div class="d-inline-flex align-items-center">
+                                                    <i class="x_wd_icon me-2" data-wd-icon="people" data-wd-icon-outline="true" aria-hidden="true"></i>
+        <span class="fw-light">Administration / Human Resources</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class=" x_wd_job_description mt-4 fw-light" data-editor-message="Insert a Job Description..."><p>Odoo is looking for a Senior HR Business Partner to join our People team and partner closely with leaders across the business.</p>
+<p>This is a hybrid (4 days in office, 1 day work from home on Fridays) role in Brisbane, CA. To get the best candidate experience, please consider applying for a maximum of 3 applications within 12 months to ensure you are not duplicating efforts. Applicants must be authorized to work for any employer in the U.S. We are unable to sponsor or assume sponsorship responsibilities for employment visas at this time.</p></div>
+                                            
+                                        </div>
+                                    </a>
+                                </div>
+                            </div><div class="col-lg mb32">
+                                <div class="card" data-publish="on">
+                                    <a class="text-decoration-none text-reset p-3" draggable="false" href="http://127.0.0.1:8069/jobs/videographer-and-content-producer-2334">
+                                        <div class="card-body p-4 text-800">
+            <div class="x_wd_job_header d-flex flex-column flex-lg-row align-items-baseline justify-content-between gap-2 mb-3">
+            <div class="x_wd_job_heading">
+                                                <h3 class="text-900 mb-0">Videographer and Content Producer</h3>
+                                            </div></div>
+            <div class="o_job_infos d-flex flex-column fs-6 gap-1">
+                                                <div class="d-flex align-items-center fw-light">
+                <i class="x_wd_icon me-2" data-wd-icon="location" data-wd-icon-outline="true" role="img" aria-label="Address" title="Address" aria-hidden="true"></i>
+                <div>
+    <address class="o_portal_address mb-0">
+        <div class="gap-2" itemscope="itemscope" itemtype="http://schema.org/PostalAddress">
+
+            <div class="d-flex align-items-baseline gap-1">
+                <span class="w-100 lh-sm text-break d-block" itemprop="streetAddress">8000 Marina Blvd #300, Brisbane, CA 94005, United States</span>
+            </div>
+            
+            <div itemprop="telephone"></div>
+        </div>
+        <div>
+
+        </div>
+    </address></div>
+            </div>
+        <div class="d-inline-flex align-items-center">
+                                                    <i class="x_wd_icon me-2" data-wd-icon="people" data-wd-icon-outline="true" aria-hidden="true"></i>
+        <span class="fw-light">Marketing / Content &amp; Learning</span>
+                                                </div>
+                                            </div>
+                                            
+                                            
+                                            
+                                        </div>
+                                    </a>
+                                </div>
+                            </div><div class="col-lg mb32">
+                                <div class="card" data-publish="on">
+                                    <a class="text-decoration-none text-reset p-3" draggable="false" href="http://127.0.0.1:8069/jobs/account-executive-french-813">
+                                        <div class="card-body p-4 text-800">
+            <div class="x_wd_job_header d-flex flex-column flex-lg-row align-items-baseline justify-content-between gap-2 mb-3">
+            <div class="x_wd_job_heading">
+                                                <h3 class="text-900 mb-0">Account Executive, French</h3>
+                                            </div></div>
+            <div class="o_job_infos d-flex flex-column fs-6 gap-1">
+                                                <div class="d-flex align-items-center fw-light">
+                <i class="x_wd_icon me-2" data-wd-icon="location" data-wd-icon-outline="true" role="img" aria-label="Address" title="Address" aria-hidden="true"></i>
+                <div>
+    <address class="o_portal_address mb-0">
+        <div class="gap-2" itemscope="itemscope" itemtype="http://schema.org/PostalAddress">
+
+            <div class="d-flex align-items-baseline gap-1">
+                <span class="w-100 lh-sm text-break d-block" itemprop="streetAddress">8000 Marina Blvd #300, Brisbane, CA 94005, United States</span>
+            </div>
+            
+            <div itemprop="telephone"></div>
+        </div>
+        <div>
+
+        </div>
+    </address></div>
+            </div>
+        <div class="d-inline-flex align-items-center">
+                                                    <i class="x_wd_icon me-2" data-wd-icon="people" data-wd-icon-outline="true" aria-hidden="true"></i>
+        <span class="fw-light">Sales / Direct Sales</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class=" x_wd_job_description mt-4 fw-light" data-editor-message="Insert a Job Description..."><p data-oe-version="1.0" data-last-history-steps="3687611508123543"><span style="font-size: 16px;">Our Sales Team is seeking an enthusiastic Account Executive to take charge of the entire sales cycle and analyze client business operations. Apply now!</span></p></div>
+                                            
+                                        </div>
+                                    </a>
+                                </div>
+                            </div><div class="col-lg mb32">
+                                <div class="card" data-publish="on">
+                                    <a class="text-decoration-none text-reset p-3" draggable="false" href="http://127.0.0.1:8069/jobs/gtm-account-executive-north-america-2276">
+                                        <div class="card-body p-4 text-800">
+            <div class="x_wd_job_header d-flex flex-column flex-lg-row align-items-baseline justify-content-between gap-2 mb-3">
+            <div class="x_wd_job_heading">
+                                                <h3 class="text-900 mb-0">GTM Account Executive, North America</h3>
+                                            </div></div>
+            <div class="o_job_infos d-flex flex-column fs-6 gap-1">
+                                                <div class="d-flex align-items-center fw-light">
+                <i class="x_wd_icon me-2" data-wd-icon="location" data-wd-icon-outline="true" role="img" aria-label="Address" title="Address" aria-hidden="true"></i>
+                <div>
+    <address class="o_portal_address mb-0">
+        <div class="gap-2" itemscope="itemscope" itemtype="http://schema.org/PostalAddress">
+
+            <div class="d-flex align-items-baseline gap-1">
+                <span class="w-100 lh-sm text-break d-block" itemprop="streetAddress">8000 Marina Blvd #300, Brisbane, CA 94005, United States</span>
+            </div>
+            
+            <div itemprop="telephone"></div>
+        </div>
+        <div>
+
+        </div>
+    </address></div>
+            </div>
+        <div class="d-inline-flex align-items-center">
+                                                    <i class="x_wd_icon me-2" data-wd-icon="people" data-wd-icon-outline="true" aria-hidden="true"></i>
+        <span class="fw-light">Sales / Direct Sales</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class=" x_wd_job_description mt-4 fw-light" data-editor-message="Insert a Job Description..."><p data-last-history-steps="4071271266450159"><span style="font-size: 16px;">Our Sales Team is seeking an enthusiastic Account Executive to take charge of the entire sales cycle and analyze client business operations all across North America. Apply now!</span><br></p></div>
+                                            
+                                        </div>
+                                    </a>
+                                </div>
+                            </div><div class="col-lg mb32">
+                                <div class="card" data-publish="on">
+                                    <a class="text-decoration-none text-reset p-3" draggable="false" href="http://127.0.0.1:8069/jobs/account-executive-93">
+                                        <div class="card-body p-4 text-800">
+            <div class="x_wd_job_header d-flex flex-column flex-lg-row align-items-baseline justify-content-between gap-2 mb-3">
+            <div class="x_wd_job_heading">
+                                                <h3 class="text-900 mb-0">Account Executive</h3>
+                                            </div></div>
+            <div class="o_job_infos d-flex flex-column fs-6 gap-1">
+                                                <div class="d-flex align-items-center fw-light">
+                <i class="x_wd_icon me-2" data-wd-icon="location" data-wd-icon-outline="true" role="img" aria-label="Address" title="Address" aria-hidden="true"></i>
+                <div>
+    <address class="o_portal_address mb-0">
+        <div class="gap-2" itemscope="itemscope" itemtype="http://schema.org/PostalAddress">
+
+            <div class="d-flex align-items-baseline gap-1">
+                <span class="w-100 lh-sm text-break d-block" itemprop="streetAddress">8000 Marina Blvd #300, Brisbane, CA 94005, United States</span>
+            </div>
+            
+            <div itemprop="telephone"></div>
+        </div>
+        <div>
+
+        </div>
+    </address></div>
+            </div>
+        <div class="d-inline-flex align-items-center">
+                                                    <i class="x_wd_icon me-2" data-wd-icon="people" data-wd-icon-outline="true" aria-hidden="true"></i>
+        <span class="fw-light">Sales / Direct Sales</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class=" x_wd_job_description mt-4 fw-light" data-editor-message="Insert a Job Description..."><p data-last-history-steps="4071271266450159"><span style="font-size: 16px;">Our Sales Team is seeking an enthusiastic Account Executive to take charge of the entire sales cycle and analyze client business operations all across North America. Apply now!</span><br></p></div>
+                                            
+                                        </div>
+                                    </a>
+                                </div>
+                            </div><div class="col-lg mb32">
+                                <div class="card" data-publish="on">
+                                    <a class="text-decoration-none text-reset p-3" draggable="false" href="http://127.0.0.1:8069/jobs/senior-accountant-798">
+                                        <div class="card-body p-4 text-800">
+            <div class="x_wd_job_header d-flex flex-column flex-lg-row align-items-baseline justify-content-between gap-2 mb-3">
+            <div class="x_wd_job_heading">
+                                                <h3 class="text-900 mb-0">Senior Accountant</h3>
+                                            </div></div>
+            <div class="o_job_infos d-flex flex-column fs-6 gap-1">
+                                                <div class="d-flex align-items-center fw-light">
+                <i class="x_wd_icon me-2" data-wd-icon="location" data-wd-icon-outline="true" role="img" aria-label="Address" title="Address" aria-hidden="true"></i>
+                <div>
+    <address class="o_portal_address mb-0">
+        <div class="gap-2" itemscope="itemscope" itemtype="http://schema.org/PostalAddress">
+
+            <div class="d-flex align-items-baseline gap-1">
+                <span class="w-100 lh-sm text-break d-block" itemprop="streetAddress">8000 Marina Blvd #300, Brisbane, CA 94005, United States</span>
+            </div>
+            
+            <div itemprop="telephone"></div>
+        </div>
+        <div>
+
+        </div>
+    </address></div>
+            </div>
+        <div class="d-inline-flex align-items-center">
+                                                    <i class="x_wd_icon me-2" data-wd-icon="people" data-wd-icon-outline="true" aria-hidden="true"></i>
+        <span class="fw-light">Administration / Finance</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="d-none x_wd_job_description mt-4 fw-light" data-editor-message="Insert a Job Description..."><div data-oe-version="2.0" data-last-history-steps="4274367236606514"><br></div></div>
+                                            
+                                        </div>
+                                    </a>
+                                </div>
+                            </div><div class="col-lg mb32">
+                                <div class="card" data-publish="on">
+                                    <a class="text-decoration-none text-reset p-3" draggable="false" href="http://127.0.0.1:8069/jobs/account-executive-spanish-211">
+                                        <div class="card-body p-4 text-800">
+            <div class="x_wd_job_header d-flex flex-column flex-lg-row align-items-baseline justify-content-between gap-2 mb-3">
+            <div class="x_wd_job_heading">
+                                                <h3 class="text-900 mb-0">Account Executive (Spanish)</h3>
+                                            </div></div>
+            <div class="o_job_infos d-flex flex-column fs-6 gap-1">
+                                                <div class="d-flex align-items-center fw-light">
+                <i class="x_wd_icon me-2" data-wd-icon="location" data-wd-icon-outline="true" role="img" aria-label="Address" title="Address" aria-hidden="true"></i>
+                <div>
+    <address class="o_portal_address mb-0">
+        <div class="gap-2" itemscope="itemscope" itemtype="http://schema.org/PostalAddress">
+
+            <div class="d-flex align-items-baseline gap-1">
+                <span class="w-100 lh-sm text-break d-block" itemprop="streetAddress">8000 Marina Blvd #300, Brisbane, CA 94005, United States</span>
+            </div>
+            
+            <div itemprop="telephone"></div>
+        </div>
+        <div>
+
+        </div>
+    </address></div>
+            </div>
+        <div class="d-inline-flex align-items-center">
+                                                    <i class="x_wd_icon me-2" data-wd-icon="people" data-wd-icon-outline="true" aria-hidden="true"></i>
+        <span class="fw-light">Sales / Direct Sales</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class=" x_wd_job_description mt-4 fw-light" data-editor-message="Insert a Job Description..."><p data-oe-version="1.0" data-last-history-steps="2441924092661614"><span style="font-size: 16px;">Our Sales Team is seeking an enthusiastic Account Executive to take charge of the entire sales cycle and analyze client business operations all across Latin America. Apply now!</span></p></div>
+                                            
+                                        </div>
+                                    </a>
+                                </div>
+                            </div><div class="col-lg mb32">
+                                <div class="card" data-publish="on">
+                                    <a class="text-decoration-none text-reset p-3" draggable="false" href="http://127.0.0.1:8069/jobs/customer-success-manager-direct-213">
+                                        <div class="card-body p-4 text-800">
+            <div class="x_wd_job_header d-flex flex-column flex-lg-row align-items-baseline justify-content-between gap-2 mb-3">
+            <div class="x_wd_job_heading">
+                                                <h3 class="text-900 mb-0">Customer Success Manager, Direct</h3>
+                                            </div></div>
+            <div class="o_job_infos d-flex flex-column fs-6 gap-1">
+                                                <div class="d-flex align-items-center fw-light">
+                <i class="x_wd_icon me-2" data-wd-icon="location" data-wd-icon-outline="true" role="img" aria-label="Address" title="Address" aria-hidden="true"></i>
+                <div>
+    <address class="o_portal_address mb-0">
+        <div class="gap-2" itemscope="itemscope" itemtype="http://schema.org/PostalAddress">
+
+            <div class="d-flex align-items-baseline gap-1">
+                <span class="w-100 lh-sm text-break d-block" itemprop="streetAddress">8000 Marina Blvd #300, Brisbane, CA 94005, United States</span>
+            </div>
+            
+            <div itemprop="telephone"></div>
+        </div>
+        <div>
+
+        </div>
+    </address></div>
+            </div>
+        <div class="d-inline-flex align-items-center">
+                                                    <i class="x_wd_icon me-2" data-wd-icon="people" data-wd-icon-outline="true" aria-hidden="true"></i>
+        <span class="fw-light">Sales / Direct Customer Success</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class=" x_wd_job_description mt-4 fw-light" data-editor-message="Insert a Job Description..."><p data-last-history-steps="2758362598931540"><span style="font-size: 16px;">
+
+Build and maintain relationships with multiple customers! We’ll train you on Odoo’s diverse applications, and you’ll use your business understanding to drive adoption and expand your client base. </span><br></p></div>
+                                            
+                                        </div>
+                                    </a>
+                                </div>
+                            </div><div class="col-lg mb32">
+                                <div class="card" data-publish="on">
+                                    <a class="text-decoration-none text-reset p-3" draggable="false" href="http://127.0.0.1:8069/jobs/customer-success-manager-indirect-2738">
+                                        <div class="card-body p-4 text-800">
+            <div class="x_wd_job_header d-flex flex-column flex-lg-row align-items-baseline justify-content-between gap-2 mb-3">
+            <div class="x_wd_job_heading">
+                                                <h3 class="text-900 mb-0">Customer Success Manager, Indirect</h3>
+                                            </div></div>
+            <div class="o_job_infos d-flex flex-column fs-6 gap-1">
+                                                <div class="d-flex align-items-center fw-light">
+                <i class="x_wd_icon me-2" data-wd-icon="location" data-wd-icon-outline="true" role="img" aria-label="Address" title="Address" aria-hidden="true"></i>
+                <div>
+    <address class="o_portal_address mb-0">
+        <div class="gap-2" itemscope="itemscope" itemtype="http://schema.org/PostalAddress">
+
+            <div class="d-flex align-items-baseline gap-1">
+                <span class="w-100 lh-sm text-break d-block" itemprop="streetAddress">8000 Marina Blvd #300, Brisbane, CA 94005, United States</span>
+            </div>
+            
+            <div itemprop="telephone"></div>
+        </div>
+        <div>
+
+        </div>
+    </address></div>
+            </div>
+        <div class="d-inline-flex align-items-center">
+                                                    <i class="x_wd_icon me-2" data-wd-icon="people" data-wd-icon-outline="true" aria-hidden="true"></i>
+        <span class="fw-light">Sales / Indirect Customer Success</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class=" x_wd_job_description mt-4 fw-light" data-editor-message="Insert a Job Description..."><p data-last-history-steps="2758362598931540"><span style="font-size: 16px;">
+
+Build and maintain relationships with multiple customers! We’ll train you on Odoo’s diverse applications, and you’ll use your business understanding to drive adoption and expand your client base. </span><br></p></div>
+                                            
+                                        </div>
+                                    </a>
+                                </div>
+                            </div><div class="col-lg mb32">
+                                <div class="card" data-publish="on">
+                                    <a class="text-decoration-none text-reset p-3" draggable="false" href="http://127.0.0.1:8069/jobs/partner-account-executive-dutch-2584">
+                                        <div class="card-body p-4 text-800">
+            <div class="x_wd_job_header d-flex flex-column flex-lg-row align-items-baseline justify-content-between gap-2 mb-3">
+            <div class="x_wd_job_heading">
+                                                <h3 class="text-900 mb-0">Partner Account Executive, Dutch</h3>
+                                            </div></div>
+            <div class="o_job_infos d-flex flex-column fs-6 gap-1">
+                                                <div class="d-flex align-items-center fw-light">
+                <i class="x_wd_icon me-2" data-wd-icon="location" data-wd-icon-outline="true" role="img" aria-label="Address" title="Address" aria-hidden="true"></i>
+                <div>
+    <address class="o_portal_address mb-0">
+        <div class="gap-2" itemscope="itemscope" itemtype="http://schema.org/PostalAddress">
+
+            <div class="d-flex align-items-baseline gap-1">
+                <span class="w-100 lh-sm text-break d-block" itemprop="streetAddress">8000 Marina Blvd #300, Brisbane, CA 94005, United States</span>
+            </div>
+            
+            <div itemprop="telephone"></div>
+        </div>
+        <div>
+
+        </div>
+    </address></div>
+            </div>
+        <div class="d-inline-flex align-items-center">
+                                                    <i class="x_wd_icon me-2" data-wd-icon="people" data-wd-icon-outline="true" aria-hidden="true"></i>
+        <span class="fw-light">Sales / Partnership Recruitment</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class=" x_wd_job_description mt-4 fw-light" data-editor-message="Insert a Job Description..."><p data-oe-version="2.0" data-last-history-steps="3172607597946828"><span style="font-size: 16px;">
+
+</span></p><p><span style="font-size: 16px;"><font style="color: rgb(99, 99, 99);">Develop, grow, and maintain our network of implementation partners in North America!</font></span></p></div>
+                                            
+                                        </div>
+                                    </a>
+                                </div>
+                            </div><div class="col-lg mb32">
+                                <div class="card" data-publish="on">
+                                    <a class="text-decoration-none text-reset p-3" draggable="false" href="http://127.0.0.1:8069/jobs/customer-care-associate-indirect-2743">
+                                        <div class="card-body p-4 text-800">
+            <div class="x_wd_job_header d-flex flex-column flex-lg-row align-items-baseline justify-content-between gap-2 mb-3">
+            <div class="x_wd_job_heading">
+                                                <h3 class="text-900 mb-0">Customer Care Associate (Indirect)</h3>
+                                            </div></div>
+            <div class="o_job_infos d-flex flex-column fs-6 gap-1">
+                                                <div class="d-flex align-items-center fw-light">
+                <i class="x_wd_icon me-2" data-wd-icon="location" data-wd-icon-outline="true" role="img" aria-label="Address" title="Address" aria-hidden="true"></i>
+                <div>
+    <address class="o_portal_address mb-0">
+        <div class="gap-2" itemscope="itemscope" itemtype="http://schema.org/PostalAddress">
+
+            <div class="d-flex align-items-baseline gap-1">
+                <span class="w-100 lh-sm text-break d-block" itemprop="streetAddress">8000 Marina Blvd #300, Brisbane, CA 94005, United States</span>
+            </div>
+            
+            <div itemprop="telephone"></div>
+        </div>
+        <div>
+
+        </div>
+    </address></div>
+            </div>
+        <div class="d-inline-flex align-items-center">
+                                                    <i class="x_wd_icon me-2" data-wd-icon="people" data-wd-icon-outline="true" aria-hidden="true"></i>
+        <span class="fw-light">Sales / Direct Customer Success</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class=" x_wd_job_description mt-4 fw-light" data-editor-message="Insert a Job Description..."><p data-last-history-steps="2758362598931540"><span style="font-size: 16px;">
+
+Build and maintain relationships with multiple customers! We’ll train you on Odoo’s diverse applications, and you’ll use your business understanding to drive adoption and expand your client base. </span><br></p></div>
+                                            
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+        <div id="oe_structure_website_hr_recruitment_index_1" class="col-lg-3 oe_structure">
+                <section class="x_wd_jobs_sidebar mt-2 mt-lg-0">
+                    <div class="container">
+                        <div class="row">
+                            
+                            
+                            <div class="col-sm-6 col-lg-12 pb40">
+                                <aside>
+                                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fjobs%2Fjob-events.webp" class="img img-fluid w-100 rounded-2 mb-4" alt="" loading="lazy"/>
+                                    <h3 class="h4">Job Events</h3>
+                                    <p>Discover and discuss the open positions at Odoo.</p>
+                                    <a href="http://127.0.0.1:8069/event?tags=%5B77%5D" class="btn btn-light">Next events</a>
+                                </aside>
+                            </div>
+                            
+                            <div class="col-sm-6 col-lg-12 pb40">
+                                <aside class="position-relative">
+                                    <div class="position-relative mb-4">
+                                        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fjobs%2Finside-odoo.webp" class="img img-fluid w-100 rounded-2" alt="" loading="lazy"/>
+                                        <i class="x_wd_icon x_wd_video_play_icon top-50 start-50" data-wd-icon="play" data-wd-icon-color="o-color-6" data-wd-icon-size="2" aria-hidden="true"></i>
+                                    </div>
+                                    <h3 class="h4">Inside Odoo</h3>
+                                    <p>Who we are. What we do.</p>
+                                    <div class="s_panel_video" data-video-id="FVWsPXQrRPs">
+                                        <button type="button" class="btn btn-light btn_video_play stretched-link" title="Play video" aria-label="Play video">
+                                            Watch video
+                                        </button>
+                                    </div>
+                                </aside>
+                            </div>
+                            <div class="col-12 x_wd_jobs_networks">
+                                <aside>
+                                    <h3 class="h4 mb-4">Follow us</h3>
+                                    <ul class="list-unstyled d-flex flex-column flex-md-row flex-lg-column gap-3 gap-md-5 gap-lg-3">
+                                        <li class="col-auto">
+                                            
+                                            <div class="d-flex align-items-center align-items-sm-start fs-5 gap-3">
+                                                <i class="x_wd_icon x_wd_jobs_networks_img" data-wd-icon="instagram" data-wd-icon-color="o-color-7" data-wd-icon-size="2" alt="Odoo Official Instagram" aria-hidden="true"></i>
+                                                <p class="mb-0"><a href="https://www.instagram.com/odoo.official/" target="_blank" rel="nofollow noopener">@odoo.official</a></p>
+                                            </div>
+                                        </li>
+                                        <li class="col-auto">
+                                            
+                                            <div class="d-flex align-items-center align-items-sm-start fs-5 gap-3">
+                                                <i class="x_wd_icon x_wd_jobs_networks_img" data-wd-icon="tik_tok" data-wd-icon-color="o-color-6" data-wd-icon-size="2" alt="Odoo Official TikTok" aria-hidden="true"></i>
+                                                <p class="mb-0"><a href="https://www.tiktok.com/@odoo" target="_blank" rel="nofollow noopener">@odoo</a></p>
+                                            </div>
+                                        </li>
+                                        <li class="col-auto">
+                                            
+                                            <div class="d-flex align-items-center align-items-sm-start fs-5 gap-3">
+                                                <i class="x_wd_icon x_wd_jobs_networks_img" data-wd-icon="linkedin" data-wd-icon-color="o-color-8" data-wd-icon-size="2" alt="Odoo Official LinkedIn" aria-hidden="true"></i>
+                                                <p class="mb-0"><a href="https://www.linkedin.com/company/odoo" target="_blank" rel="nofollow noopener">#Odoo</a></p>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </aside>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        
+                    <div class="navbar mb-3 w-100">
+        <ul class="mx-auto pagination m-0 ">
+            <li class="page-item disabled">
+                <a class="page-link ">
+                    <span class="oi oi-chevron-left" role="img" aria-label="Previous" title="Previous"></span>
+                </a>
+            </li>
+                <li class="page-item active ">
+                    <a href="http://127.0.0.1:8069/jobs" class="page-link  ">1</a>
+                </li>
+                <li class="page-item  ">
+                    <a href="http://127.0.0.1:8069/jobs/page/2" class="page-link  ">2</a>
+                </li>
+            <li class="page-item ">
+                <a href="http://127.0.0.1:8069/jobs/page/2" class="page-link ">
+                    <span class="oi oi-chevron-right" role="img" aria-label="Next" title="Next"></span>
+                </a>
+            </li>
+        </ul>
+                    </div>
+                </div>
+            </div>
+            <section class="x_wd_jobs_bottom_ctas o_cc o_cc2 o_colored_level py-6 py-lg-7 mt-7 x_wd">
+                <div class="container">
+                    <div class="row">
+                        
+                        <div class="col-lg-6 d-flex flex-wrap gap-3 gap-md-4 mb-3 mb-lg-0">
+                            <div class="o_jobs_contact_img rounded-circle overflow-hidden me-4">
+                                <img class="w-100 h-100 object-fit-cover" src="data:image/jpg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAIBAQEBAQIBAQECAgICAgQDAgICAgUEBAMEBgUGBgYFBgYGBwkIBgcJBwYGCAsICQoKCgoKBggLDAsKDAkKCgr/2wBDAQICAgICAgUDAwUKBwYHCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgr/wAARCACAAGADASIAAhEBAxEB/8QAHAAAAgMBAQEBAAAAAAAAAAAABwkEBggFCgMB/8QAOhAAAQMDAwMDAwIFAwIHAQAAAQIDBAUGEQAHEgghMRNBUQkUIjJhFUJxkaEjM4EWYhckNFKCg7HB/8QAHAEAAQUBAQEAAAAAAAAAAAAABQIDBAYHAAgB/8QAMBEAAQMDAgQEBQQDAAAAAAAAAQIDEQAEIQUxEkFRcQYTImEUkaGx8CNSgdEyM0L/2gAMAwEAAhEDEQA/AM/dAe99MoVq1e1axCRJSw4mVTWXCSlKnPxVlPggHv39zrS152n6tEpFRTbC32fTL7dUbQ2pD7wACW1AAckjJKsZ44T386Xv0a3wi1t2aW/MQl2NJWqJIZdH4r9VJSnP7c+J7fGm57bWfcIsRFGvSElD62g6iNFjB1DKnVJUEM5OEJSjjn9Xn3J1VrsptnOMCrbaS+1wqO1D64rtuimWYdpaxRWA8YUV8BiBkr7nPJSckpIJIIHj3Op06o1KouBFPt+IIENZS5JfQpTKXTwKQ2cjmsFChjun9j2x2XKhcyL+iV+nmY1MYKYrMmO4pp1psJICiU+E8QU4UFAhShjPfVe373DmW3eEeylhdORTqlEDyae2surUpSSCyFfi2leeQzkkIwT30MSONQAGd6IuK4UyT7UR3a7f23UKgbk2dWUzDEnhNXgiJ6/2zoQXFc2y2UtrcyeCvIIzj57VWtLeHrIqVJY3YlSbYlxKP6cF2sMvYd9RxavzVlKeRSpOcADLY7Z7G39NW7+2e31Bqde31Vccyoqqnpx6e02kx6g4tfNDj2Cn1H8gjLmcBIAPgaJ1zdYOylMaZuf/AKTdFeiPIcEasyeTzrbjikKb5KJ4Eg8gOJAA9iRrgoIAiobgUtRJFDakdNsO17cTZVL3JmhgzFqq09L73phYSooDTIQsNj8cqUF/mPgDtwtutnKxZV6W/aLtsio1ebWWw1GrMFUuGj1OSkyC2QArghtWCv8ABJWFeQATRL6wqHJqSZ9Ot2FRX0I+6gMVePIkPvtKSkFbbTaAlkrH4pJzlIzgDuefbPUfdV01mobhX45IjotilSHzFpMNpMOWy4kIQr7hxZKVEhWEDKiRgDyCjjPFk1wCwnarFV9xLuuiq0uxrOki0mI9wKDi40NM1dQQnut5AbAbQAs91qWEjOMHHe0WJY9q2089UqnLp732M5pUmoVF4z57r+XFKU4pB4Nqy4oBKchIH9NBd65butq06NS3KnMbqFbelzYtrxYTjsuXBCM4cUj/AG1ZAUkEcu/YJA1W9uN76+3alSsp2rVRqsRn0lyjxaW4y1ESl5ppPrvLBcceJ5LIKckJI0kE71xRIgYrTEzdOgbQuu2PRadDl1CPS5Eum2tRClv1koeWoYK/y9QpGD/Kkg5PcaG911XcvfarM/8Ahhu7TLNmSgFzn6TS26q80lGTGacz+CC76wynPZTJKT31Qd7twJu1d/x5NHrojrfqcn76pyqb985HaeYUtBDJUXOPJtfHCeCQTy7nvJU1uVuTVaFGte56BbltXXL+4m1igtIivSSPTLcdLTJDj7pCORAHEHuojGNKClGkBCQJrzy7M/cquiKWE8lJksrQMZyUuA40+XZWz6jWZyKOlyfMdn01JkuNOhSoynAkH0wQAohIJxkDAGSANJ9+lRsTT+ofrMsra6rVVcKFMqHqTJKGS4UNtj1COI+SkJz4Gc+2nNXjcFn7Q7gSbOkV6HLjIbkJerTDriI7kotkJHJsK4stkhPE/iop/LwNEdVWS6EjlSNOH6R96se4MrY/Zfbs2lX6PxrLcFb7KqdGUtch7kA066+vtxAH6EZb7KAOSNL56lOqDarba32LjvdD9duCVKddgwIz/pEN4AaeWf5cY4j54nA7nRX3J3wc3Xo1VuP0Zi4Fu+pMqsp1woU8ltpaigJxlKBhIx2T3GMeNLOvKtWnuhXZFVqlfUqUUPSpbrh4toTkcW0D3IBGB+/7HTVpbyqXJxExT1w6UNwggz1omSvqbbsyraqFsU+zaEj7qUXodUktuOyoThVyCkr5BKiPywFJIHI9uw1Skb07s3dXBXK9uHU5kmU4lx1apRbAUD2B4DA8dsdtUGq7eVWlpVUaEyuXCVHZdVJZTzSkLBIB7diPH9Rq4bM29U6kX3JMcJjx0cpAW2QUpHbnkd/Pt75Gibnw7TZKAKHNIfcdCVk1rrp+669/dj5D1bqE5Fxsy2QidSLqnuuIlJSAEkupwtKknHEBQSQMEdtaWsfqesPqb2IqNqWRYdqxLlk3ZBbm21FpakVJUVOXCGylSsoLpCUrCs/qSQnzpe9y35C28tCGtlDC3Zb7jrbp5ILgOAnsR2GPbuM40PbG6g9wtv8Ac2Hu1Y1yu06uU+YJMWcykDDme/JPhST4Unwe+oFvaLeBVEdKn3twyyoAGTz/ADrTyN2L3q9Ou1NtTKoi326HZzsSPR6XG9aWtbrfJSHEtZLaQhAyFKST/L76+G3G4lSbo1Q3UZvOLQqBltT0yu0tpxoSUqBcbaU2kH1FYA9NIWoDycawYz1HjqUt87mUyuy6TKCgitRDKUo8/TShTILaUlQJ5FAzkN5zk+brTNwtwpVEpkmqU2SqNRJgfoURbDaIjKUkrOGAeLYKslSQCfnTKrNYjiOaSl1CkwBREfuGo1/diRNtKwaxuBePppk1y6P4cYMaGhSggNtMZKVZTgB14nmpQIb7Y0cNrdq+rjcfbSm1idZsin1SkU+VT4qa+8IanGfWKvVQGylSXc8kcVJCFJ4++Dqk/T3qMnc25LboN50ufXXaCt1yXUUTlsR2o5Up9lp5A/8AUKbdyUBXsvufxGmMwHoL8ZKpjqQVYUptRHYY/SfnXFCDiKQp1bdebT6PkWgW9f1x7r1FaCujUlMeKl1pSkuPPL7gcSDkISSPPcjWjt1t6JF7swoCaeulMNPIjOolNn7iQvkpTjmM9xkpA9u2cDWeemymK222ap9Go9FQ+/InSVTalHnhDchQdKM8k5UhJCEoSSkdu41dbzvaoXTWGv8Aq2qVytlqOlpDbCm1IitNZUiMyt78lISTx898HuNEnWVO3BUfyKabcDbATU/fmurtPp5v1yn1F0KFrloOesQH1reAx2OFFKVYPnxpeNFk1F2pISylTiirHFKc5/499be37uKgXF09VynQKDWDMepDiXHiUMstlJC8LQ2MKP4f2Ghl9K2wKbdfUGq6rjoUWVRqFTlOVB2cE+g0tw8Ucir8cnvjPwTptx74K0cdUNs/nelsW5v75thJ3x25n6UadqNgLo286W7+rt02P69ToM2CZMOYvCkU95j1WXkp8kc/f/vVrNt1dQaq1R3aRRrMi0ufNSlv7mCtSQQFBXEpJIIUcE5z304zcPqg6S7TtyTDvOtwVrrNOESQmOhlano+DwJHPkUjuUkjHxpV9z9GNzXFuBVaxtBS5lYt6PNK4c1iOVAMd1J/T/N2Ix7Y1W9LvkuOLXciJgjeO32q26ppz5YQi0GB6SMTHX7/AEoA3huDct0OR4Nwvvl6npW0EuY/Acv0gAdgP399RKfMkKWApzvnONXTdWkWdE3NRPNRBSmW0mspjthXpqwOZ4k5UrIVkD3/AHOuLckSxm644bLrMiVGUeTXrw1NFAP8hz7j599XC3fStCYTEiaol4wtpagVAwY3zR86Dp8iXc1Ytt6YtDDsRqUB6pSkKQvic+/6Ve3xraO1+0Nyb0NTKJZdEnS0IhJTCnt9m2VKdIW44teO2FEnH5qHsMaGn0N+lra7fGo39ee48mUtm3YkBpuAw7wD6Xi6tfMjvx/0gMAjOmtWJQLSoFpwoVj2qzSab6SftoTUb0ihPtlPnOPnQ6+eSHyBvipFqohgVTunfZGm9PNlptijVJyZMfUlyp1NxAQuS4E4GAPCR3wP3JPc6IL9cqEVv1XZjnwAFagzIprEsNJlKbbQrBLZwpR/Y6krsulhaUc5Hb8l8JBBV28Ee40PClU6cnNeZG0biv22WHafRbxq8KPLj+jKYhznUIdbzngpIVhSc98Eedba+mnsldvUPuPTrJ3Kq8mJGm29JqVrTf4cpxycY0hKHGipCkngOSvy9uPvq0W/9Ajqyiv1Go3bcVl0uDBiF1uY9WlONvEDPH8W/wAB8qVgD99b6+mX0bbobTUWi7ob+3FTKhNpVtfwixqXTIiEt0enOL9RxRUlKebrpxknJCffvqzXl7b+SQ2oE0MtrdwLlYMVmrqc+nqjYLbtu/N27och22+6KdVFW3DXMkth/kkL9N4hCkjJz3yn2znSxuoLZC2dj90XLCsu/ahVrTcjMuIr5BbZqDikKUhZZH+3gZRwXlSVIVr0a7016wt17nkdOkqmKm1JqAiqOFbWWYmFEMqWT2ypQUAn3AJ9tYB63OgOxLo2jrVyUm2pD9ertRkS1yJCwCp1HHiwADjj2UQrzyUf6aqbmqPW16PNPoUPbfr+GrjZ6ba3+mkIw8k++QeX0pO9XdcckpRTkes0nAK1IAJHx/TW0vpRbVdWe9EC+bV2Q6i6tt9bdNpQdqbsaGiWiVOUCUMoSv8A2jwBK1JIOOPkkajbR/SV3k3RWiazAZt+IT+H8bnq9Q//AFoSVf3xrYu118bf/SIsql7H3XZsqqyqzGkVKZU4zHptzFrPHIUo98YCME5AH767VNatnGfJt/UskcgY9+Yr5p2gXjNx5j54QATvBPtyIpS24tmXHZd8VK17laeTXKZPcaqiZJ5eo6FHLgJGSlX6hn2OvlQIdTqUxuPTWlPSXHgAGmscCO5OR27edbIRtJaP1FNzrx3GtB6BbtYpyG3zSqs0XG5LKlqTkLT3ChgexH5aFtS2er2z98OWzWaPGalMklJhqCm3BggFJHkft5/bROz1dDgDShDgAkfnKh95oS0FTqDxNE4O+P7rS/0LXr4gdTYtC2q5Ibp9ft+W5cSUBK2y2wnk0rCgRyS4vAV5HM6b29H4pRTIrSk+zi3TlZHyT8nS6foCbSyqVUL33lr9LVGSmK3SaQ682UeopbhekFOR3A4tpJ/fGmTzZSHnvvHeIVkZWcAftqNdK43yagxwJCQIiqtdFyRLFZEhy2585KirDdPYStZIGcAEjJ+ND/dDrT242crlKhXtalVjxqpTUzUS0lpTjDZHYLZCuaTk4wfJzjxoxVRFJqEVRqjLa0gfqyMp9/Pt41WLk2q2v3AmN3FWqFSKgpbK2ZK5cZCypBwMBRB4lJAxplCglWdq6JHvU/cCy6F/CmKfdFSl1wJdQlDFTWn0c57ZbbSlC1D5UCdXpEtMSiNlKUoSlvtxTgD+mqJuTIM6v0+mMpdOZXJeBnGPnVR66+p1fSv0wXDvFBoaKnJpMFKolPce9JLq1LSgZVjIA5ZOBntgaUniWrhHOlEwJNUWsbuUqy+rq/mqhU2WRMsOmTfWeeSkIYYekodJJ/SE8kkn2znQQ3H64OkK+qXVqVSLpqL1VjsB0Vb+FVAwGXV4UCVcC00HBhIcUEpOcg986Vj1Q/UT393+uabW51Wbo651LepctNISW1PQ3XErWwtRySklCfj3HudDPaJvquozFQ3b6fl3VFYpUlmLVq1RpLiGUuuJV6TDxzxd5JSrCFBQx7d9TH9IQq3UXyB8sfzT1jqD6LpItgSZG0yfaBv2pxVi72/wVhyoUcfdyuwQwhQy4o+MH5PzqLvP1D7m3hTZFibn7QbfCFJZKE0u67hK3H0nHcONN4bOe/ZWe3nWTuk/eeLSIlut7vvSIi5tMZkJecQUKSpQ4kqHthSVf0xrV24e0PTvvnaKZF7bjetD482VR5CEknHnl5Gs2eZFldcKhIncT9MitfbctrhIdUiTGx5H3wY+VZV2rueq7a7qVChbR2TYEVEt7hXZ1IrEp8w4oVkpSp7soZ8AdyRrrWVde2NxdXVnXNuHedOt+2qZXWHapWaq8Ex0BpRd/IkEfkpIT+5OqjvDt/sZso5Moez16y5zr7h+4celJcIA7AFSQPGdZ03GuwVtLdopdc9AL5lQWAVLGfyOfbOrXpjCbl8PAnaJMz3Mk/xVT1y5NrZqaCQMzAiB0AgDucb16Jdv76pF9WbCq21F4Q6vS5Lriv49GbZXHebye7a2jwJz28e3fvrkVO7rziXSuiOXVAfjtp5PxZUNIwjPZRCv1Dx3HudIW6NetHqQ6Vrqeh7O34zCjVVwNTqZVm0v0905wHFNr7IUPPNBSrtjJ8aYt0EdS/VL1O9XzVv37Xbdq1Jp9tPS6zUaLTG2VNtFPBlKl5UR/qkfiCCf6DsSfs1tOcHGOvOqcwhx+3VcBEpSQCcYJyPfl0rdCK5HehpVSIobmJc5oREf48kZ88VZyke4GdQ5ECfLuFlqHVWkmSkhl5rJCyB3T7A9v2Oot90SsUeppqlHDaExUhHF9PqZSoZLgHuQcnHv3GrnQYVpqtP1ptxxHfuOCpD8dSUISrA7oHlKc+3tnvplSFJAmmgQdqxjG+oPZHSxtG/X91Ksus1dEyTIhU5haA20peFJitOhSvUQDjChnsTkg6Wf16fU/wCpXrMl/wANvOuJpttJf9SDbNJT6cZJHcFw/qdUPOVHHwBoR3zeMm5rilVSekpaccKmoxdPBvkSTjP75P8AU6HNy1N92rnhlKUj8SD7Edv/AM1cLXTmLf1HKvt2oQ/dreVAwK+0OT/EVuSsZWsd0n5Gnpv9GNpbA/ReZ2/olLaVU26TBuWsy2kALkTVuNuuLUfJ4pXwHwlI0jXammmu3fTaJHUFGdUI7IQpXgrdSk5z/XXqE3gtOJVel2vbdNoa5PWY7BaSEZSCI3FP+UjQnxBK7cN9QftRfw4/8HqbVx+1aT8jNIS3qu2mR7djImvqYn0SasNuK/S7EdIPn/tWP7L1SHNwKrKSEt1R4sK7hKHzj/B76JG4+31Hv2jOwZaypaWykuIT+bWexBHuMgj/AI1kXcSmbh7K3Eu3VVJ5DOCuE8n82nm8/qTnxjwR7HVW0X4e7Z8mfUOR6e1bB46sr7Sr43yUy05zHI+/f5GjHUroRFaV91KHHuojn5/roaybyj1q90hlY9NIVlXsfOhvU7zuOur41GqurBOOKfxSf7a0b0ddKk2vTo993/SX3GHlpRRqKWlF2a4o4CigDKk/+1OMqPtjyfdNtpVuXXTnYDmT0FZ9ZWeo+Kb4WtqnG5J2SOalHkB9TgZqVs1043XuYW6y8pUClvOYaeUyVOyTnADaPcZ7Anz7Z09T6avQxanRxskg1Ol+hcNxJak16S8cuICQS1HyB34BRKsduSj8aFXRl9Oar2XOpW+3UD6NNj0lSZVLtIpQClSR/puSlk8Wwk4UGxk5Azjxq8b7/Ux2FsG6G6NcO/8AZlLYiuf6kKO69PkKVyxkhkcc+TjOh9u9f3yit0QOSenfqaf19nQNLbTY6coOKH+x0/8AR/ankEjfG+JJg0e70RGmvGpuzUIZU0pAQsY8KI8D+vbtqjPUtVKlNvUz11x3nvTfEVrC8k45DPYE/wCdZI3P+tv0rWvcCJcZ297pfUn1PUiMw4jK+SuSCEq5qR8YPf50afp+de9p9fN3VqLau0dxUiLbMNl2XVavVGnmnHHFkIaAQBlZCVK+AE6mqYeS0SpOKqgcRxwFZpBFXqiZHoPOLAJWW19+/v3/AL6rV0ufZOtu+oCXBxJI8d8jX5VJ60qkRcErCuaSfka49WrTdTpSW3DhbSvB+NXEERFAgDNdG3Z6o1aKm1jiUlQwvB9j5Gn3fRa61611W9LE7bC/qs5KuGw/TgyZixzcmQloPoOKJ/UoBJQc+eIPvrz80qqLjyUpS8UpWgFeT5IB7/51t36MXV4x0xdW1Kp9zzFM2zf5FCq7v6UtOFSSw9/8XFBJ/ZZ0P1K3D9qSBkZFEbJwofCetd7cCk1u3q/cFw0FhbztKuWYsQ09vuI5cPqMgfOPyT8KT++uXuJtnYG+1lNB/CPvGQ5T6nFSPUa5D4/mB8KSfONEzqEYXZl/31bsZnEhuvz209v5vVWAR/caH1LqNH27pDFSriPRbaKGkQ4w5erLWcrCB8BSif8AnWMlx5DgW2SFhWI37fP7ma9pt29k5ZeVcgKt3GwVBWwnYzyx9hGaE22WyVC2WuyDY8TbiReV81ucmPRv/Jcmi4tXFtthBzyWSRk+xz4Azpk1FvLpl+jfYse/+p+sRLz35rEH1oVn0p1DiaGlQ7Ng9w0B4U8ocldwgcfOdKx1q2D0FbXSt8KbSIFW3WrZfgbYRpzQcTRWwnhKq7iT7gq9FofzKC/YHS4Ze5l7by7qyr13JuadWa1XJqnqjU5z5cdfdVklSif8DwB2HjV60e1XfsC8uU+o8zme3JI7V558cainSL9zRtNci3RiEiJMZCjusjYlR9thnWHWV9Vvqm6zqy5Fuy8nKTQVHEa3aS6pmK0jP8wBy4flSs50CV1BhqmIfZnhxZBDiwnuT79/bVTkR/tS48twjicDA8jOpTckmgGOlZU467yShPchOP8AGdXK3bS2iEjlWSPuKWqSan056TIkJfRFSsOk+iFnA8+T8nTSOl3qUh/TK+lfSr9pMKPK3K3jq82o28xLQCiLFaIjty1p920JT+KfClufAOl19NGyly78btUDbdC2o7FRloElx1fEMRUfm8sk9kgNpV/yRo2/Uj3QpN8dUlU26tLjGtvbemQ7YtmntICUMxY7SeRSkdhycWskjz2OkusouX0Mq2/yPYcv5J+Qr4hammy4OwrGdyLdRJMlKwM9iU6qMyS4Qr03CCQQe+uxUqg4pH2zr4UkpJyodxqrznyXClC+WfOpSq+tnNTWZ7hKFBRJyOPf31enapV6Hb9u1NrmhzMmZGWgEYWHwAQR8Fse+hrFLgIQskYI747/ANdF67aKtrbCyw00oOi1zNI5E80uyZBJA9v0j+2m1cpqU2cyKYXv7IlTdwG7trqmmDXY9NqL7qlAJSuTBZfyc/KlHv8AOs2b+38KduBbcIqQKFAcXUai+tBCi00C4sj9yRgfuoaJv1Ep1VPTXt3fVBfV6lU24teQ44lPHJbSllQ/buhOgh1KUGfJ2nuqpuwgZMS2oT6i6pfNhC57LbyUgYQpPdAOQVAY8DWY2OnITqvrO6lpjtH916O1jxLcq8HJQynKGmFlXWTEdpRnrWbt1N0K9upeku9LgfWXJZP2zPqcksMA/g0kfyhI7Y+SSe51PsmEmjhuvSJTa5KRybjjtk/ufn+mh8xICpAU8opABOcZ7jx/nUmDOdfmIbckLQPUAKcdxrSmmmkoCAMARFedrp5+4cU6tUqJkk7kmiu685PYT6qPTC1AqGewySTj4HfVgpqTTaep8qaSAMoWpQGB8dtVKhSI70cT5UgqaCiOJ/UtQ7f211otZVKUUJZQllA/Qs9gP/6dSEwkYoUqSa2X9Lzp53n3og3/ALnbZW29OYpUWPSJbsdweqymRlxz0kZBUVJQkHHgZHvod9cuw9+7FbvC+K/SnUwq0hBkrWpRWh4J4KS4FAKSTwyAce+mE/QX3m252z6MLgnUykPzaq9V6pU6yw02nKxFYHBpJ8/7bfbPuvWXfqCfVie637CnWGvpPtOhMTWG0s3BIqDkupxVocSsKbWOCEn8eJyD2J0GbcvHNQUptMxg9vwURcTbpskpXuciv//Z" loading="lazy"/>
+                            </div>
+                            <div>
+                                <h2 class="display-3">Any questions?</h2>
+                                <p>
+                                    Feel free to contact
+                                    <b>
+                                        Hunter Stoehr (hst)
+                                    </b>
+                                    <br/>our Talent acquisition officer.
+                                </p>
+                                <p class="d-flex flex-wrap gap-3">
+                                    <a class="d-inline-flex gap-1 align-items-center" href="mailto:hst@odoo.com">
+                                        <i class="x_wd_icon" data-wd-icon="mail" data-wd-icon-outline="true" aria-hidden="true"></i>&nbsp;
+                                        hst@odoo.com
+                                    </a>
+                                    
+                                    <a class="d-inline-flex gap-1 align-items-center" href="tel:16502657645">
+                                        <i class="x_wd_icon" data-wd-icon="phone" data-wd-icon-outline="true"></i>&nbsp;
+                                        16502657645
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-2 py-2">
+                            <div class="x_wd_jobs_cta position-relative d-flex flex-lg-column align-items-center text-center gap-3">
+                                <div class="x_wd_jobs_cta_img d-inline-flex align-items-center justify-content-center rounded-circle bg-white p-3">
+                                    <i class="x_wd_icon" data-wd-icon="textbook" data-wd-icon-color="o-color-6" data-wd-icon-size="4" aria-hidden="true"></i>
+                                </div>
+                                <a href="http://127.0.0.1:8069/r/odoo-culture" target="_blank" class="stretched-link display-6 text-dark">
+                                    Odoo culture&nbsp;
+                                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fgraphics%2Farrow_linear_right_tiny_03.svg" height="16" class="d-inline-block d-lg-none img ms-1" alt="" loading="lazy"/>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-2 py-2">
+                            <div class="x_wd_jobs_cta position-relative d-flex flex-lg-column align-items-center text-center gap-3">
+                                <div class="x_wd_jobs_cta_img d-inline-flex align-items-center justify-content-center rounded-circle bg-white p-3">
+                                    <i class="x_wd_icon" data-wd-icon="user_male" data-wd-icon-color="o-color-7" data-wd-icon-size="4" aria-hidden="true"></i>
+                                </div>
+                                <a href="https://www.linkedin.com/pulse/20140818150823-57131497-how-i-grew-from-1-to-250-employees-in-5-years?trk=prof-post" target="_blank" rel="nofollow noopener" class="text-secondary stretched-link display-6 text-dark">
+                                    Founder's story&nbsp;
+                                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fgraphics%2Farrow_linear_right_tiny_03.svg" height="16" class="d-inline-block d-lg-none img ms-1" alt="" loading="lazy"/>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-2 py-2">
+                            <div class="x_wd_jobs_cta position-relative d-flex flex-lg-column align-items-center text-center gap-3">
+                                <div class="x_wd_jobs_cta_img d-inline-flex align-items-center justify-content-center rounded-circle bg-white p-3">
+                                    <i class="x_wd_icon" data-wd-icon="backpack" data-wd-icon-color="o-color-9" data-wd-icon-size="4" aria-hidden="true"></i>
+                                </div>
+                                <a href="http://127.0.0.1:8069/r/HRGuidebook" target="_blank" class="stretched-link display-6 text-dark">
+                                    Survival Guide&nbsp;
+                                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fgraphics%2Farrow_linear_right_tiny_03.svg" height="16" class="d-inline-block d-lg-none img ms-1" alt="" loading="lazy"/>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <div class="oe_structure" id="oe_structure_hr_recruitment_index_bottom"></div>
+        </div>
+    
+        <div id="o_shared_blocks" class="oe_unremovable"></div>
+                </main><footer id="bottom" data-anchor="true" data-name="Footer" class="o_footer o_colored_level o_cc  o_footer_slideout">
+                    <div id="footer" class="container o_not_editable ">
+                <span class="o_logo d-block mx-auto o_footer_logo my-5" data-wd-logo-variant="inverse" data-wd-logo-size="30"></span>
+                <div class="row">
+                    <div class="col-12 col-lg-7 col-xl-6">
+                        <div class="row">
+                            <div class="col-12 col-md-4 mb-3 mb-md-0">
+                                <div class="row">
+                                    <div class="col-6 col-md-12">
+                                        <span class="o_footer_title">Community</span>
+                                        <ul class="o_footer_links list-unstyled">
+                                            <li><a href="http://127.0.0.1:8069/slides/all/tag/odoo-tutorials-9">Tutorials</a></li>
+                                            <li><a href="http://127.0.0.1:8069/page/docs">Documentation</a></li>
+                                            <li><a href="http://127.0.0.1:8069/forum/help-1">Forum</a></li>
+                                            
+                                        </ul>
+                                    </div>
+                                    <div class="col-6 col-md-12">
+                                        <span class="o_footer_title">Open Source</span>
+                                        <ul class="o_footer_links list-unstyled">
+                                            <li><a href="http://127.0.0.1:8069/page/download">Download</a></li>
+                                            <li class="divider"></li>
+                                            <li><a href="https://github.com/odoo/odoo">Github</a></li>
+                                            <li><a href="https://runbot.odoo.com/">Runbot</a></li>
+                                            <li><a href="https://github.com/odoo/odoo/wiki/Translations">Translations</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <span class="o_footer_title">Services</span>
+                                <ul class="o_footer_links list-unstyled">
+                                    <li><a href="https://www.odoo.sh">Odoo.sh Hosting</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/help">Support</a></li>
+                                    <li><a href="https://upgrade.odoo.com">Upgrade</a></li>
+                                    <li><a href="http://127.0.0.1:8069/page/developers-on-demand">Custom Developments</a></li>
+                                    <li><a href="http://127.0.0.1:8069/education/program">Education</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/accounting-firms">Find an Accountant</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/partners">Find a Partner</a></li>
+                                    <li><a href="http://127.0.0.1:8069/become-a-partner">Become a Partner</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-6 col-md-4 mb-4">
+                                <span class="o_footer_title">About us</span>
+                                <ul class="o_footer_links list-unstyled">
+                                    <li><a href="http://127.0.0.1:8069/page/about-us">Our company</a></li>
+                                    <li><a href="http://127.0.0.1:8069/page/brand-assets">Brand Assets</a></li>
+                                    <li><a href="http://127.0.0.1:8069/contactus">Contact us</a></li>
+                                    <li><a href="http://127.0.0.1:8069/jobs">Jobs</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/events">Events</a></li>
+                                    <li><a href="https://podcast.odoo.com">Podcast</a></li>
+                                    <li><a href="http://127.0.0.1:8069/blog">Blog</a></li>
+                                    <li><a href="http://127.0.0.1:8069/blog/6">Customers</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/legal">Legal</a> <span class="small text-muted">•</span> <a href="http://127.0.0.1:8069/privacy">Privacy</a></li>
+                                    <li><a href="http://127.0.0.1:8069/security">Security</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-5 col-xl-5 offset-xl-1">
+                        <div class="d-flex align-items-center justify-content-between">
+        <div class="js_language_selector o_language_selector dropdown d-print-none">
+            <button type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="border-0 dropdown-toggle btn btn-sm btn-outline-secondary">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fus.png%3Fheight%3D25" alt="" loading="lazy"/>
+                <span class="">English</span>
+            </button>
+            <div role="menu" class="dropdown-menu ">
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ar/jobs" data-url_code="ar" title=" الْعَرَبيّة">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fres.lang%2F23%2Fflag_image%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> الْعَرَبيّة</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ca_ES/jobs" data-url_code="ca_ES" title=" Català">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fres.lang%2F30%2Fflag_image%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Català</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/zh_CN/jobs" data-url_code="zh_CN" title=" 简体中文">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fcn.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 简体中文</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/zh_TW/jobs" data-url_code="zh_TW" title=" 繁體中文 (台灣)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ftw.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 繁體中文 (台灣)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/cs_CZ/jobs" data-url_code="cs_CZ" title=" Čeština">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fcz.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Čeština</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/da_DK/jobs" data-url_code="da_DK" title=" Dansk">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fdk.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Dansk</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/nl_NL/jobs" data-url_code="nl_NL" title=" Nederlands">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fnl.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Nederlands</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang active" role="menuitem" href="http://127.0.0.1:8069/jobs" data-url_code="en_US" title="English">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fus.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class="">English</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/fi_FI/jobs" data-url_code="fi_FI" title=" Suomi">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ffi.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Suomi</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/fr_FR/jobs" data-url_code="fr_FR" title=" Français">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ffr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Français</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/de_DE/jobs" data-url_code="de_DE" title=" Deutsch">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fde.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Deutsch</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/hi_IN/jobs" data-url_code="hi_IN" title=" हिंदी">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fin.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> हिंदी</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/id_ID/jobs" data-url_code="id_ID" title=" Bahasa Indonesia">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fid.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Bahasa Indonesia</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/it_IT/jobs" data-url_code="it_IT" title=" Italiano">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fit.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Italiano</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ja_JP/jobs" data-url_code="ja_JP" title=" 日本語">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fjp.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 日本語</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ko_KR/jobs" data-url_code="ko_KR" title=" 한국어 (KR)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fkr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 한국어 (KR)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/lt_LT/jobs" data-url_code="lt_LT" title=" Lietuvių kalba">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Flt.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Lietuvių kalba</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/pl_PL/jobs" data-url_code="pl_PL" title=" Język polski">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fpl.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Język polski</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/pt_BR/jobs" data-url_code="pt_BR" title=" Português (BR)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fbr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Português (BR)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/pt_PT/jobs" data-url_code="pt_PT" title=" Português">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fpt.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Português</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ro_RO/jobs" data-url_code="ro_RO" title=" română">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fro.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> română</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ru_RU/jobs" data-url_code="ru_RU" title=" русский язык">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fru.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> русский язык</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/sk_SK/jobs" data-url_code="sk_SK" title=" Slovenský jazyk">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fsk.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Slovenský jazyk</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/sl_SI/jobs" data-url_code="sl_SI" title=" Slovenščina">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fsi.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Slovenščina</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/es/jobs" data-url_code="es" title=" Español (América Latina)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2F419.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Español (América Latina)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/es_ES/jobs" data-url_code="es_ES" title=" Español">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fes.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Español</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/sv_SE/jobs" data-url_code="sv_SE" title=" Svenska">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fse.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Svenska</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/th_TH/jobs" data-url_code="th_TH" title=" ภาษาไทย">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fth.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> ภาษาไทย</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/tr_TR/jobs" data-url_code="tr_TR" title=" Türkçe">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ftr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Türkçe</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/uk_UA/jobs" data-url_code="uk_UA" title=" українська">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fua.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> українська</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/vi_VN/jobs" data-url_code="vi_VN" title=" Tiếng Việt">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fvn.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Tiếng Việt</span>
+                    </a>
+            </div>
+        </div>
+                        </div>
+                        <hr class="mt-3 mb-4"/>
+                        <p class="small text-muted">Odoo is a suite of open source business apps that cover all your company needs: CRM, eCommerce, accounting, inventory, point of sale, project management, etc.</p>
+                        <p class="small text-muted mb-4">Odoo's unique value proposition is to be at the same time very easy to use and fully integrated.</p>
+                        <div class="o_footer_social_media mb-4">
+                            <a target="_blank" href="https://www.facebook.com/odoo" class="me-3"><i class="fa fa-fw fa-facebook"></i></a>
+                            <a target="_blank" href="https://twitter.com/Odoo" class="me-3"><i class="fa fa-fw fa-twitter"></i></a>
+                            <a target="_blank" href="https://www.linkedin.com/company/odoo" class="me-3"><i class="fa fa-fw fa-linkedin"></i></a>
+                            <a target="_blank" href="https://github.com/odoo/odoo" class="me-3"><i class="fa fa-fw fa-github"></i></a>
+                            <a target="_blank" href="https://www.instagram.com/odoo.official" class="me-3"><i class="fa fa-fw fa-instagram"></i></a>
+                            <a target="_blank" href="https://www.tiktok.com/@odoo" class="me-3"><i class="fa fa-fw fa-tiktok"></i></a>
+                            <a target="_blank" class="me-3" href="tel:+1(650)691-3277"><i class="fa fa-fw fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <div class="o_footer_copyright o_not_editable">
+                <div class="container py-3 text-center">
+                    <a class="small" href="http://127.0.0.1:8069/app/website">Website made with <span class="o_logo" data-wd-logo-variant="inverse" data-wd-logo-size="15"></span></a>
+                </div>
+            </div>
+    </footer>
+
+
+        </div>
+  
+        
+        
+        
+    
+        
+        
+        
+        
+        
+        
+        
+        
+         
+        
+        
+         
+
+
+         
+      
+      
+          
+            <div id="o_live_modal" class="modal fade" tabindex="-1" role="dialog" contentEditable="false">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 class="mt-1"><b>Odoo Experience</b> on YouTube</h3>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><span title="Close" class="fa fa-times"></span></button>
+                            <p class="text-black">
+                                <b>1.</b> Use the live chat to ask your questions.<br/>
+                                <b>2.</b> The operator answers within a few minutes.
+                            </p>
+                        </div>
+                        <div class="modal-body bg-200">
+                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2F2016%2Flive-support%2Finfo.gif" class="img img-fluid" alt="Live support on Youtube" loading="lazy"/>
+                        </div>
+                        <div class="modal-footer">
+                            <a class="btn btn-primary btn-lg" target="_blank" href="http://127.0.0.1:8069/event/odoo-experience-2026-9099/track">Watch now<i class="fa fa-1x fa-long-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+        </body>
+</html>

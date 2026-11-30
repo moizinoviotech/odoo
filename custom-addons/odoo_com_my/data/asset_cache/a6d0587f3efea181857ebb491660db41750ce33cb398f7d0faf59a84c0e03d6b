@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+
+  <!-- Base -->
+  <ellipse cx="32" cy="56" rx="10" ry="4" fill="#C1DBF6"></ellipse>
+
+  <!-- Network connections -->
+  <path d="M32 22v8" stroke="#C1DBF6" stroke-width="2" stroke-linecap="round"></path>
+  <path d="M22 36l6-6" stroke="#C1DBF6" stroke-width="2" stroke-linecap="round"></path>
+  <path d="M42 36l-6-6" stroke="#C1DBF6" stroke-width="2" stroke-linecap="round"></path>
+
+  <!-- Central hub -->
+  <circle cx="32" cy="20" r="6" fill="white"></circle>
+  <circle cx="32" cy="20" r="5" fill="#374874"></circle>
+
+  <!-- Network nodes -->
+  <circle cx="20" cy="40" r="5" fill="white"></circle>
+  <circle cx="20" cy="40" r="4" fill="#374874"></circle>
+
+  <circle cx="44" cy="40" r="5" fill="white"></circle>
+  <circle cx="44" cy="40" r="4" fill="#374874"></circle>
+
+  <!-- Revenue badge -->
+  <circle cx="32" cy="40" r="6.5" fill="#FBDBD0"></circle>
+  <path d="M32 36.5v7" stroke="#374874" stroke-width="1.4" stroke-linecap="round"></path>
+  <path d="M34 38c0-1.1-1-2-2-2s-2 .9-2 2 1 2 2 2 2 .9 2 2-1 2-2 2-2-.9-2-2" fill="none" stroke="#374874" stroke-width="1.4" stroke-linecap="round"></path>
+
+</svg>
