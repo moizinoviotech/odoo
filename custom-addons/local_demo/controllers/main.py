@@ -591,15 +591,33 @@ class LocalDemo(http.Controller):
 
         _logger.info("local_demo: dropping trial database %s on request", dbname)
         try:
-            conn = odoo.sql_db.db_connect("postgres")
-            with conn.cursor() as cr:
-                cr.execute(
+            # DROP DATABASE cannot run inside the transaction Odoo's sql_db
+            # cursors use, so take a raw autocommit connection (same as
+            # _clone_from_template).
+            import psycopg2
+            from odoo.tools import config as _pgconf
+
+            conn = psycopg2.connect(
+                host=_pgconf["db_host"] or "127.0.0.1",
+                port=_pgconf["db_port"] or 5432,
+                user=_pgconf["db_user"] or "odoo",
+                password=_pgconf["db_password"] or "1234",
+                dbname="postgres",
+            )
+            conn.autocommit = True
+            cur = conn.cursor()
+            try:
+                cur.execute(
                     "SELECT pg_terminate_backend(pid, 0) FROM pg_stat_activity "
                     "WHERE datname = %s",
                     (dbname,),
                 )
-                cr.execute(f'DROP DATABASE IF EXISTS "{dbname}"')
-                cr.commit()
+            except Exception:
+                # No permission to signal backends (non-superuser); the
+                # DROP below still works once the sessions time out.
+                pass
+            cur.execute(f'DROP DATABASE IF EXISTS "{dbname}"')
+            conn.close()
         except Exception:
             _logger.exception("local_demo: failed to drop %s", dbname)
         _TRIAL_BUILDS.pop(dbname, None)

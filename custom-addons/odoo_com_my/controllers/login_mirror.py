@@ -80,17 +80,17 @@ class OdooComLoginMirror(http.Controller):
     @http.route("/web/signup", type="http", auth="public", methods=["GET"], website=True, sitemap=False, multilang=False)
     def signup_get_mirror(self, **kwargs):
         """odoo.com signup layout (saved page), POST handled by auth_signup."""
-        from odoo.addons.web.controllers.home import Home
+        from odoo.addons.auth_signup.controllers.main import AuthSignupHome
 
         if kwargs.get("native"):
-            return Home().web_signup(**kwargs)
+            return AuthSignupHome().web_auth_signup(**kwargs)
         try:
             body = _SIGNUP_TEMPLATE.read_bytes()
             body = rewrite_html(body, request.httprequest.url_root)
             body = inject_local_csrf(body, request.csrf_token())
             body = strip_navbar(body)
         except Exception:
-            return Home().web_signup(**kwargs)
+            return AuthSignupHome().web_auth_signup(**kwargs)
         return request.make_response(
             body,
             headers=[

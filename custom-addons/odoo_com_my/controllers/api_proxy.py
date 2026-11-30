@@ -78,20 +78,28 @@ class OdooComApiProxy(http.Controller):
         )
 
     def _proxy_post(self):
-        path = request.httprequest.path
-        query = request.httprequest.query_string.decode()
-        payload = request.httprequest.get_data() or None
-        content_type = request.httprequest.content_type
+        # Nothing on this local clone should talk to odoo.com for writes: those
+        # calls (AI, credits, trial RPCs, live chat, etc.) answer with errors
+        # such as "You do not have enough credits to submit this request".
+        # Answer locally in the shape odoo.com's JSON-RPC endpoints expect.
+        payload = request.httprequest.get_data() or b""
+        body = '{"jsonrpc": "2.0", "id": null, "result": {}}'
         try:
-            body, ctype, status = proxy_http("POST", path, query, payload, content_type)
+            import json
+            data = json.loads(payload or b"{}")
+            if isinstance(data, dict):
+                body = json.dumps({
+                    "jsonrpc": "2.0",
+                    "id": data.get("id"),
+                    "result": {},
+                })
         except Exception:
-            return request.not_found()
+            pass
         return request.make_response(
             body,
-            status=status,
             headers=[
-                ("Content-Type", ctype),
-                ("X-Odoo-Mirror", "odoo.com-api"),
+                ("Content-Type", "application/json"),
+                ("X-Odoo-Mirror", "local-api"),
             ],
         )
 
