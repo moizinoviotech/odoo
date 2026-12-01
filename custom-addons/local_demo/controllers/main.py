@@ -1,6 +1,8 @@
+import hashlib
 import logging
 import re
 import threading
+from pathlib import Path
 from urllib.parse import urlencode
 
 import odoo
@@ -496,6 +498,142 @@ class LocalDemoSession(Session):
     def logout(self, redirect="/"):
         clear_session(request.session, keep_db=True)
         return request.redirect(redirect or "/", 303)
+
+
+class LocalDemoLoginMirror(http.Controller):
+    """odoo.com login layout for every database on this demo site.
+
+    Serves the same saved odoo.com login page as the main site's mirror
+    (GET only). The credential POST is the standard Session controller's
+    web_login, so authentication still happens against this very database.
+    """
+
+    @http.route("/web/login", type="http", auth="public", methods=["GET"], website=True, sitemap=False, multilang=False)
+    def login_get_mirror(self, redirect=None, native=False, **kwargs):
+        from odoo.addons.web.controllers.home import Home
+
+        if native:
+            return Home().web_login(**kwargs)
+        if not request.db:
+            # Fresh browser on <trial>.localhost: the host matches two
+            # databases in the dbfilter, so routing picked none. Bind the
+            # session to the trial and retry; the redirect lands on a
+            # request that knows its database.
+            host = request.httprequest.host.partition(":")[0]
+            dbname = host.partition(".")[0]
+            if dbname and dbname != host and _db_exists(dbname):
+                request.session.db = dbname
+                return request.redirect(request.httprequest.full_path, code=303)
+            return request.not_found()
+        if request.env.user and not request.env.user._is_public():
+            return request.redirect(redirect or "/odoo")
+        try:
+            body = _ODOO_COM_LOGIN_PAGE.read_bytes()
+        except OSError:
+            return Home().web_login(**kwargs)
+        body = _inject_login_csrf(body, request.csrf_token())
+        body = _prepare_login_page(body, redirect or "")
+        body = _strip_login_header(body)
+        return request.make_response(
+            body,
+            headers=[
+                ("Content-Type", "text/html; charset=utf-8"),
+                ("X-Odoo-Mirror", "odoo.com-login"),
+                ("Cache-Control", "no-store"),
+            ],
+        )
+
+
+# The demo site reuses the mirror's saved odoo.com login page, so a trial
+# database's sign-in looks exactly like the main site's (and like odoo.com).
+_ODOO_COM_LOGIN_PAGE = (
+    Path(__file__).resolve().parent.parent.parent
+    / "odoo_com_my" / "data" / "mirror_cache"
+    / hashlib.sha256(b"/web/login").hexdigest()
+)
+
+_NAV_HIDE_CSS = "<style>header,nav,.o_main_nav,.navbar,.o_header{display:none!important}</style>"
+
+_LOGIN_BUTTON_GUARD = """<script>
+(function () {
+  function enable() {
+    var form = document.querySelector("form.oe_login_form");
+    if (!form) return;
+    form.classList.remove("d-none", "o_odoo_enterprise_sign");
+    form.removeAttribute("data-captcha");
+    var btn = form.querySelector('button[type="submit"]');
+    if (!btn) return;
+    btn.disabled = false;
+    btn.removeAttribute("disabled");
+    btn.classList.remove("disabled", "o_btn_loading");
+  }
+  enable();
+  document.addEventListener("DOMContentLoaded", enable);
+  window.addEventListener("load", enable);
+  setTimeout(enable, 50);
+  setTimeout(enable, 500);
+})();
+</script>
+"""
+
+
+def _inject_login_csrf(body: bytes, token: str) -> bytes:
+    """Replace odoo.com's cached CSRF token with this visitor's session token."""
+    if not token or b"csrf_token" not in body:
+        return body
+    text = body.decode("utf-8", errors="replace")
+
+    def repl_input(match):
+        tag = match.group(0)
+        if not re.search(r"""name=["']csrf_token["']""", tag):
+            return tag
+        if re.search(r"""value=["']""", tag):
+            return re.sub(
+                r"""(value=["'])[^"']*(["'])""",
+                rf"\g<1>{token}\2",
+                tag,
+                count=1,
+            )
+        return tag
+
+    text = re.sub(r"<input\b[^>]*>", repl_input, text, flags=re.IGNORECASE)
+    text = re.sub(r'(csrf_token\s*:\s*")[^"]*(")', rf"\g<1>{token}\2", text)
+    return text.encode("utf-8")
+
+
+def _prepare_login_page(body: bytes, redirect: str = "") -> bytes:
+    """Keep the odoo.com login layout and let Sign in post to this server."""
+    text = body.decode("utf-8", errors="replace")
+    text = text.replace(
+        'class="oe_login_form d-none o_odoo_enterprise_sign"',
+        'class="oe_login_form"',
+        1,
+    )
+    text = text.replace(' data-captcha="login"', "", 1)
+    text = text.replace('<owl-component name="web.user_switch"></owl-component>', "", 1)
+    text = text.replace('"quick_login": true', '"quick_login": false', 1)
+    text = text.replace('"is_public": false', '"is_public": true', 1)
+    if redirect.startswith("/") and not redirect.startswith("//"):
+        safe = redirect.replace('"', "")
+        text = text.replace(
+            '<input type="hidden" name="redirect"/>',
+            f'<input type="hidden" name="redirect" value="{safe}"/>',
+            1,
+        )
+    text = text.replace("</body>", _LOGIN_BUTTON_GUARD + "</body>", 1)
+    return text.encode("utf-8")
+
+
+def _strip_login_header(body: bytes) -> bytes:
+    """Drop odoo.com's site header from the auth page."""
+    text = body.decode("utf-8", errors="replace")
+    text = re.sub(r"<header\b[^>]*>.*?</header>", "", text, flags=re.S | re.I)
+    text = re.sub(r"<nav\b[^>]*>.*?</nav>", "", text, flags=re.S | re.I)
+    if "</head>" in text:
+        text = text.replace("</head>", _NAV_HIDE_CSS + "</head>", 1)
+    else:
+        text = _NAV_HIDE_CSS + text
+    return text.encode("utf-8")
 
 
 class LocalDemo(http.Controller):
