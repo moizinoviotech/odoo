@@ -50,6 +50,60 @@ def strip_navbar(body):
     return text.encode("utf-8") if is_bytes else text
 
 
+# The saved odoo.com auth pages embed Cloudflare Turnstile / reCAPTCHA:
+# their remote scripts cannot load on a local, offline mirror and the
+# widgets block form submission. Strip every trace of them; the demo has
+# no bots to keep out.
+_CAPTCHA_REMOTE_SCRIPT_RE = re.compile(
+    r'<script[^>]+src="https://challenges\.cloudflare\.com/[^"]*"[^>]*>\s*</script>',
+    re.I,
+)
+_CAPTCHA_WIDGET_RE = re.compile(
+    r'<div[^>]+class="[^"]*(?:cf-turnstile|g-recaptcha)[^"]*"[^>]*>\s*</div>',
+    re.I,
+)
+_CAPTCHA_INPUT_RE = re.compile(r'<input[^>]+name="turnstile_captcha"[^>]*>', re.I)
+
+
+def strip_captcha(body):
+    is_bytes = isinstance(body, bytes)
+    text = body.decode("utf-8", errors="replace") if is_bytes else body
+    text = _CAPTCHA_REMOTE_SCRIPT_RE.sub("", text)
+    text = _CAPTCHA_WIDGET_RE.sub("", text)
+    text = _CAPTCHA_INPUT_RE.sub("", text)
+    text = re.sub(r' data-captcha="(signup|login)"', "", text)
+    return text.encode("utf-8") if is_bytes else text
+
+
+# odoo.com's signup page has a single password box; its scripts copy the
+# value into the confirm_password field auth_signup validates. Mirror that
+# locally: a hidden field plus a submit-time copy.
+_SIGNUP_CONFIRM_INPUT = '<input type="hidden" name="confirm_password"/>'
+
+_SIGNUP_BUTTON_GUARD = """<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var form = document.querySelector('form.oe_signup_form') || document.querySelector('form');
+  if (!form) return;
+  form.setAttribute('action', '/web/signup');
+  form.removeAttribute('data-captcha');
+  var btn = form.querySelector('button[type="submit"]');
+  if (!btn) return;
+  // odoo.com's own click handler calls Cloudflare Turnstile, which cannot
+  // run on this local mirror; a fresh button drops that dead handler.
+  var fresh = btn.cloneNode(true);
+  btn.parentNode.replaceChild(fresh, btn);
+  fresh.addEventListener('click', function (ev) {
+    ev.preventDefault();
+    var pw = form.querySelector('input[name="password"]');
+    var cpw = form.querySelector('input[name="confirm_password"]');
+    if (pw && cpw) { cpw.value = pw.value; }
+    form.submit();
+  });
+});
+</script>
+"""
+
+
 class OdooComSession(Session):
     """Log out even when the page still has odoo.com's saved CSRF token."""
 
@@ -98,6 +152,7 @@ class OdooComLoginMirror(Home):
             body = inject_local_csrf(body, request.csrf_token())
             body = reflect_local_login(body, False)
             body = prepare_login_page(body, redirect)
+            body = strip_captcha(body)
             body = strip_navbar(body)
             if error:
                 body = _inject_login_error(body)
@@ -123,7 +178,17 @@ class OdooComLoginMirror(Home):
             body = _SIGNUP_TEMPLATE.read_bytes()
             body = rewrite_html(body, request.httprequest.url_root)
             body = inject_local_csrf(body, request.csrf_token())
+            body = strip_captcha(body)
             body = strip_navbar(body)
+            text = body.decode("utf-8", errors="replace")
+            text = re.sub(
+                r'(<input\b[^>]*name="password"[^>]*>)',
+                r"\1" + _SIGNUP_CONFIRM_INPUT,
+                text,
+                count=1,
+            )
+            text = text.replace("</body>", _SIGNUP_BUTTON_GUARD + "</body>", 1)
+            body = text.encode("utf-8")
         except Exception:
             return AuthSignupHome().web_auth_signup(**kwargs)
         return request.make_response(
