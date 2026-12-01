@@ -127,51 +127,124 @@ _LOCAL_ADDRS = ("127.0.0.1", "::1")
 _TRIAL_BUILDS = {}
 
 _PROGRESS_PAGE = """<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Odoo</title>
 <style>
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-         background: #f8f9fa; color: #212529; display: flex; align-items: center; justify-content: center; height: 100vh; }
-  .card { text-align: center; max-width: 480px; padding: 2rem; }
-  .logo { font-size: 2rem; font-weight: 700; color: #714B67; letter-spacing: -1px; margin-bottom: 2rem; }
-  .spinner { width: 42px; height: 42px; margin: 0 auto 1.5rem; border: 4px solid rgba(113,75,103,.2);
-             border-top-color: #714B67; border-radius: 50%; animation: spin 1s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  h1 { font-size: 1.4rem; font-weight: 500; margin: 0 0 .5rem; }
-  p { color: #6c757d; margin: 0; }
-  .err { color: #dc3545; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(1200px 700px at 20% -10%, rgba(162, 70, 137, .55), transparent 60%),
+      radial-gradient(1000px 600px at 110% 110%, rgba(210, 63, 100, .35), transparent 55%),
+      linear-gradient(160deg, #2a1a27 0%, #221722 45%, #1a1218 100%);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .wrap { text-align: center; padding: 2rem; max-width: 560px; width: 100%; }
+  /* Odoo dots logo, like odoo.com's trial progress animation */
+  .logo { display: flex; gap: 18px; justify-content: center; margin-bottom: 3.2rem; }
+  .logo span {
+    width: 26px; height: 26px; border-radius: 7px;
+    animation: bounce 1.15s cubic-bezier(.45,.05,.55,.95) infinite;
+    box-shadow: 0 6px 18px rgba(0,0,0,.35);
+  }
+  .logo span:nth-child(1) { background: #a24689; animation-delay: 0s; }
+  .logo span:nth-child(2) { background: #d13f64; animation-delay: .12s; }
+  .logo span:nth-child(3) { background: #f1662f; animation-delay: .24s; }
+  .logo span:nth-child(4) { background: #f8a633; animation-delay: .36s; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    35%      { transform: translateY(-22px) scale(1.04); }
+    70%      { transform: translateY(3px) scale(.97); }
+  }
+  h1 { font-size: 1.55rem; font-weight: 600; margin: 0 0 .6rem; letter-spacing: .2px; min-height: 2.2rem; transition: opacity .35s ease; }
+  p.sub { color: rgba(255,255,255,.62); margin: 0 0 2.4rem; font-size: .95rem; }
+  .bar {
+    height: 6px; width: 300px; max-width: 78vw; margin: 0 auto;
+    background: rgba(255,255,255,.14); border-radius: 999px; overflow: hidden;
+    position: relative;
+  }
+  .bar::after {
+    content: ""; position: absolute; inset: 0; width: 40%; border-radius: 999px;
+    background: linear-gradient(90deg, #a24689, #d13f64, #f1662f);
+    animation: slide 1.4s ease-in-out infinite;
+  }
+  @keyframes slide {
+    0%   { left: -40%; }
+    100% { left: 100%; }
+  }
+  .fade { opacity: 0; }
+  .err { color: #ff8f8f; }
+  .retry {
+    display: inline-block; margin-top: 1.4rem; color: #fff;
+    background: #714B67; padding: .55rem 1.4rem; border-radius: 6px;
+    text-decoration: none; font-weight: 600; font-size: .9rem;
+  }
+  .retry:hover { background: #83597d; }
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="logo">odoo</div>
-    <div class="spinner" id="spinner"></div>
-    <h1 id="title">Your database is being created</h1>
-    <p id="msg">We are setting up your apps. This will only take a few seconds&hellip;</p>
+  <div class="wrap" id="wrap">
+    <div class="logo" id="logo">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <h1 id="title">Creating your database&hellip;</h1>
+    <p class="sub" id="sub">This will only take a few seconds</p>
+    <div class="bar" id="bar"></div>
   </div>
 <script>
   var statusUrl = __STATUS_URL__;
   var enterUrl = __ENTER_URL__;
-  var ticks = 0;
+  var title = document.getElementById("title");
+  var steps = [
+    "Creating your database\\u2026",
+    "Installing your apps\\u2026",
+    "Setting up your workspace\\u2026",
+    "Almost there\\u2026"
+  ];
+  var step = 0;
+  var stepTimer = setInterval(function () {
+    step = (step + 1) % steps.length;
+    title.classList.add("fade");
+    setTimeout(function () {
+      title.textContent = steps[step];
+      title.classList.remove("fade");
+    }, 350);
+  }, 2600);
   async function poll() {
     try {
       var resp = await fetch(statusUrl, {headers: {"Accept": "application/json"}});
       var data = await resp.json();
-      if (data.status === "ready") { window.location = enterUrl; return; }
+      if (data.status === "ready") {
+        clearInterval(stepTimer);
+        title.textContent = "Your database is ready!";
+        document.getElementById("sub").textContent = "Taking you there now\\u2026";
+        setTimeout(function () { window.location = enterUrl; }, 500);
+        return;
+      }
       if (data.status === "error") {
-        document.getElementById("spinner").style.display = "none";
-        document.getElementById("title").textContent = "Something went wrong";
-        var msg = document.getElementById("msg");
-        msg.textContent = data.error || "The database could not be created.";
-        msg.className = "err";
+        clearInterval(stepTimer);
+        document.getElementById("logo").style.display = "none";
+        document.getElementById("bar").style.display = "none";
+        title.textContent = "Something went wrong";
+        var sub = document.getElementById("sub");
+        sub.textContent = data.error || "The database could not be created.";
+        sub.className = "sub err";
+        var a = document.createElement("a");
+        a.className = "retry";
+        a.href = "#";
+        a.textContent = "Try again";
+        a.onclick = function () { window.location.reload(); return false; };
+        document.getElementById("wrap").appendChild(a);
         return;
       }
     } catch (e) { /* keep polling */ }
-    ticks += 1;
-    if (ticks === 8) { document.getElementById("title").textContent = "Installing your apps"; }
     setTimeout(poll, 800);
   }
   poll();
