@@ -12,6 +12,7 @@ from odoo import SUPERUSER_ID, api, http
 from odoo.http import request
 from odoo.http.session import logout as clear_session
 
+from odoo.addons.web.controllers.home import Home
 from odoo.addons.web.controllers.session import Session
 from odoo.addons.website.controllers.main import Website
 
@@ -573,48 +574,47 @@ class LocalDemoSession(Session):
         return request.redirect(redirect or "/", 303)
 
 
-class LocalDemoLoginMirror(http.Controller):
+class LocalDemoLogin(Home):
     """odoo.com login layout for every database on this demo site.
 
-    Serves the same saved odoo.com login page as the main site's mirror
-    (GET only). The credential POST is the standard Session controller's
-    web_login, so authentication still happens against this very database.
+    Overrides web_login (GET and POST): the sign-in page is the same saved
+    odoo.com page the main mirror uses, and a failed attempt is re-rendered
+    with that same layout plus an error banner — instead of falling back to
+    the plain backend login template.
     """
 
-    @http.route("/web/login", type="http", auth="public", methods=["GET"], website=True, sitemap=False, multilang=False)
-    def login_get_mirror(self, redirect=None, native=False, **kwargs):
-        from odoo.addons.web.controllers.home import Home
-
-        if native:
-            return Home().web_login(**kwargs)
+    # Keep website=True/auth="public": the website module extends web_login
+    # with exactly these, and overriding auth here would break its
+    # pre-dispatch (public env user is required).
+    @http.route(website=True, auth="public", sitemap=False)
+    def web_login(self, redirect=None, **kw):
+        if kw.get("native") or request.httprequest.args.get("native"):
+            return super().web_login(redirect=redirect, **kw)
         if not request.db:
             # Fresh browser on <trial>.localhost: the host matches two
             # databases in the dbfilter, so routing picked none. Bind the
             # session to the trial and retry; the redirect lands on a
-            # request that knows its database.
+            # request that knows its database (this grants no access).
             host = request.httprequest.host.partition(":")[0]
             dbname = host.partition(".")[0]
             if dbname and dbname != host and _db_exists(dbname):
                 request.session.db = dbname
                 return request.redirect(request.httprequest.full_path, code=303)
-            return request.not_found()
-        if request.env.user and not request.env.user._is_public():
-            return request.redirect(redirect or "/odoo")
-        try:
-            body = _ODOO_COM_LOGIN_PAGE.read_bytes()
-        except OSError:
-            return Home().web_login(**kwargs)
-        body = _inject_login_csrf(body, request.csrf_token())
-        body = _prepare_login_page(body, redirect or "")
-        body = _strip_login_header(body)
-        return request.make_response(
-            body,
-            headers=[
-                ("Content-Type", "text/html; charset=utf-8"),
-                ("X-Odoo-Mirror", "odoo.com-login"),
-                ("Cache-Control", "no-store"),
-            ],
-        )
+            return super().web_login(redirect=redirect, **kw)
+        if request.session.uid:
+            return super().web_login(redirect=redirect, **kw)
+        if request.httprequest.method == "GET":
+            styled = _styled_login_response(redirect or "")
+            return styled if styled is not None else super().web_login(redirect=redirect, **kw)
+        # POST: authenticate with the standard logic. A failed attempt comes
+        # back as the plain 'web.login' template — swap it for the styled
+        # page carrying an error banner.
+        response = super().web_login(redirect=redirect, **kw)
+        if getattr(response, "template", None) == "web.login":
+            styled = _styled_login_response(redirect or "", error=True)
+            if styled is not None:
+                return styled
+        return response
 
 
 # The demo site reuses the mirror's saved odoo.com login page, so a trial
@@ -707,6 +707,49 @@ def _strip_login_header(body: bytes) -> bytes:
     else:
         text = _NAV_HIDE_CSS + text
     return text.encode("utf-8")
+
+
+_LOGIN_ERROR_ALERT = (
+    '<div class="alert alert-danger clearfix text-center" role="alert" '
+    'style="margin: 0 auto 16px; max-width: 400px;">'
+    "Wrong login or password. Please try again.</div>"
+)
+
+
+def _inject_login_error(body: bytes) -> bytes:
+    """Show a failed sign-in on the styled page, the way odoo.com does."""
+    text = body.decode("utf-8", errors="replace")
+    return re.sub(
+        r'(<form\b[^>]*class="oe_login_form"[^>]*>)',
+        r"\1" + _LOGIN_ERROR_ALERT,
+        text,
+        count=1,
+    ).encode("utf-8")
+
+
+def _styled_login_response(redirect="", error=False):
+    """The saved odoo.com login page, ready to sign in on this database.
+
+    Returns None when the captured page is unavailable (fall back to the
+    standard template in that case).
+    """
+    try:
+        body = _ODOO_COM_LOGIN_PAGE.read_bytes()
+    except OSError:
+        return None
+    body = _inject_login_csrf(body, request.csrf_token())
+    body = _prepare_login_page(body, redirect or "")
+    if error:
+        body = _inject_login_error(body)
+    body = _strip_login_header(body)
+    return request.make_response(
+        body,
+        headers=[
+            ("Content-Type", "text/html; charset=utf-8"),
+            ("X-Odoo-Mirror", "odoo.com-login"),
+            ("Cache-Control", "no-store"),
+        ],
+    )
 
 
 class LocalDemo(http.Controller):
