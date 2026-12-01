@@ -59,6 +59,13 @@ def demo_ready_response():
         value = (form.get(src_key) or "").strip()
         if value:
             params[dst_key] = value
+    # odoo.com ties a trial to the signed-in account: whoever is logged in
+    # here owns the trial, whatever the form's email field says.
+    user = request.env.user
+    if user and not user._is_public():
+        owner = (user.email or user.login or "").strip().lower()
+        if owner:
+            params["email"] = owner
     domain = (form.get("db_name") or "").strip().lower()
     if domain:
         params["domain"] = domain
@@ -323,6 +330,13 @@ class OdooComTrial(http.Controller):
             value = (kw.get(src_key) or "").strip()
             if value:
                 params[dst_key] = value
+        # A signed-in visitor owns the trial (odoo.com ties trials to the
+        # account, not to whatever the form's email field says).
+        user = request.env.user
+        if user and not user._is_public():
+            owner = (user.email or user.login or "").strip().lower()
+            if owner:
+                params["email"] = owner
         params["domain"] = final
         return {"redirect": f"{demo_url}?{urlencode(params)}"}
 
