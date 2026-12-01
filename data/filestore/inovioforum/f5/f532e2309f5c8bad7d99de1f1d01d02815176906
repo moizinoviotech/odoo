@@ -1,0 +1,889 @@
+
+/* /website/static/src/interactions/animation.edit.js */
+odoo.define('@website/interactions/animation.edit',['@website/interactions/animation','@web/core/registry'],function(require){'use strict';let __exports={};const{Animation}=require("@website/interactions/animation");const{registry}=require("@web/core/registry");const AnimationEdit=(I)=>class extends I{destroy(){this.el.classList.remove("o_animate_preview");}};registry.category("public.interactions.edit").add("website.animation",{Interaction:Animation,mixin:AnimationEdit,});return __exports;});;
+
+/* /website/static/src/interactions/carousel/carousel.edit.js */
+odoo.define('@website/interactions/carousel/carousel.edit',['@web/public/interaction','@web/core/registry'],function(require){'use strict';let __exports={};const{Interaction}=require("@web/public/interaction");const{registry}=require("@web/core/registry");const CarouselEdit=__exports.CarouselEdit=class CarouselEdit extends Interaction{static selector="section > .carousel";dynamicContent={".carousel-control-prev, .carousel-control-next, .carousel-indicators, .o_carousel_pause":{"t-on-click":this.onControlClick,},".carousel-control-prev, .carousel-control-next":{"t-att-data-bs-slide":()=>undefined,},".carousel-indicators > *":{"t-att-data-bs-slide-to":()=>undefined,},};async onControlClick(ev){this.el.querySelector(".carousel-item.active").click();const controlEl=ev.currentTarget;let direction;if(controlEl.classList.contains("carousel-control-prev")){direction="prev";}else if(controlEl.classList.contains("carousel-control-next")){direction="next";}else{const indicatorEl=ev.target;if(!indicatorEl.matches(".carousel-indicators > *")||indicatorEl.classList.contains("active")){return;}
+direction=[...controlEl.children].indexOf(indicatorEl);}
+const applySpec={editingElement:this.el,params:{direction:direction}};if(this.services["website_edit"].applyAction){this.services["website_edit"].applyAction("slideCarousel",applySpec);}}
+destroy(){const editTranslations=this.services.website_edit.isEditingTranslations();if(!editTranslations){const indicatorEls=this.el.querySelectorAll(".carousel-indicators > *");indicatorEls.forEach((indicatorEl,i)=>indicatorEl.setAttribute("data-bs-slide-to",i));}}}
+registry.category("public.interactions.edit").add("website.carousel_edit",{Interaction:CarouselEdit,});return __exports;});;
+
+/* /website/static/src/interactions/carousel/carousel_bootstrap_upgrade_fix.edit.js */
+odoo.define('@website/interactions/carousel/carousel_bootstrap_upgrade_fix.edit',['@website/interactions/carousel/carousel_bootstrap_upgrade_fix','@web/core/registry','@website/core/website_edit_service'],function(require){'use strict';let __exports={};const{CarouselBootstrapUpgradeFix}=require("@website/interactions/carousel/carousel_bootstrap_upgrade_fix");const{registry}=require("@web/core/registry");const{withHistory}=require("@website/core/website_edit_service");const CarouselBootstrapUpgradeFixEdit=(I)=>class extends I{carouselOptions={ride:false,pause:true,keyboard:false};setup(){super.setup();this.dynamicContent=withHistory(this.dynamicContent);}};registry.category("public.interactions.edit").add("website.carousel_bootstrap_upgrade_fix",{Interaction:CarouselBootstrapUpgradeFix,mixin:CarouselBootstrapUpgradeFixEdit,});return __exports;});;
+
+/* /website/static/src/interactions/carousel/carousel_slider.edit.js */
+odoo.define('@website/interactions/carousel/carousel_slider.edit',['@website/interactions/carousel/carousel_slider','@web/core/registry','@web/public/utils'],function(require){'use strict';let __exports={};const{CarouselSlider}=require("@website/interactions/carousel/carousel_slider");const{registry}=require("@web/core/registry");const{patchDynamicContentEntry}=require("@web/public/utils");const CarouselSliderEdit=(I)=>class extends I{dynamicContent={...this.dynamicContent,_root:{...this.dynamicContent._root,"t-on-content_changed":this.onContentChanged,"t-on-focusin":()=>{},"t-on-focusout":()=>{},},".o_carousel_pause":{"t-on-click":()=>{},},};carouselOptions={ride:false,pause:true,keyboard:false};showClickableSlideLinks=false;setup(){patchDynamicContentEntry(this.dynamicContent,"_root","t-att-data-bs-ride",undefined);super.setup();}
+start(){super.start();const resizeObserver=new ResizeObserver(this.debounced(()=>{this.computeMaxHeight();},250));resizeObserver.observe(this.el);this.registerCleanup(()=>resizeObserver.unobserve(this.el));}
+onContentChanged(){this.computeMaxHeight();}};registry.category("public.interactions.edit").add("website.carousel_slider",{Interaction:CarouselSlider,mixin:CarouselSliderEdit,});return __exports;});;
+
+/* /website/static/src/interactions/dropdown.edit.js */
+odoo.define('@website/interactions/dropdown.edit',['@web/public/interaction','@web/core/registry'],function(require){'use strict';let __exports={};const{Interaction}=require("@web/public/interaction");const{registry}=require("@web/core/registry");const DropdownEdit=__exports.DropdownEdit=class DropdownEdit extends Interaction{static selector="[data-bs-toggle=dropdown]";dynamicContent={_root:{"t-att-data-bs-auto-close":()=>"outside","t-on-hidden.bs.dropdown":()=>{const selection=this.el.ownerDocument.getSelection();if(this.el.parentElement?.querySelector(".dropdown-menu")?.contains(selection.anchorNode)){selection.empty();}},},};}
+registry.category("public.interactions.edit").add("website.dropdown_edit",{Interaction:DropdownEdit,});return __exports;});;
+
+/* /website/static/src/interactions/dropdown/hoverable_dropdown.edit.js */
+odoo.define('@website/interactions/dropdown/hoverable_dropdown.edit',['@website/interactions/dropdown/hoverable_dropdown','@web/core/registry'],function(require){'use strict';let __exports={};const{HoverableDropdown}=require("@website/interactions/dropdown/hoverable_dropdown");const{registry}=require("@web/core/registry");const HoverableDropdownEdit=(I)=>class extends I{onMouseEnter(ev){if(this.el.querySelector(".dropdown-toggle.show")){return;}else{super.onMouseEnter(ev);}}
+onMouseLeave(){}};registry.category("public.interactions.edit").add("website.hoverable_dropdown",{Interaction:HoverableDropdown,mixin:HoverableDropdownEdit,});return __exports;});;
+
+/* /website/static/src/interactions/dropdown/mega_menu_dropdown.edit.js */
+odoo.define('@website/interactions/dropdown/mega_menu_dropdown.edit',['@web/core/registry','@website/interactions/dropdown/mega_menu_dropdown'],function(require){'use strict';let __exports={};const{registry}=require("@web/core/registry");const{MegaMenuDropdown}=require("@website/interactions/dropdown/mega_menu_dropdown");const MegaMenuDropdownEdit=(I)=>class extends I{dynamicContent={...this.dynamicContent,".o_mega_menu_toggle":{...this.dynamicContent[".o_mega_menu_toggle"],"t-on-click":(ev)=>{const toggleEl=ev.currentTarget;const megaMenuEl=toggleEl.parentElement.querySelector(".o_mega_menu");if(!megaMenuEl||!megaMenuEl.classList.contains("show")){this.websiteEditService.callShared("builderOptions","deactivateContainers");}else{this.websiteEditService.callShared("builderOptions","updateContainers",megaMenuEl);}},},};setup(){super.setup();this.websiteEditService=this.services.website_edit;this.registerCleanup(()=>{const megaMenuToggleEls=this.el.querySelectorAll(".o_mega_menu_toggle.show");for(const megaMenuToggleEl of megaMenuToggleEls){this.bootstrap.getOrCreateInstance(window.Dropdown,megaMenuToggleEl).hide();}});}
+setHoverBridgeHeight(){}};registry.category("public.interactions.edit").add("website.mega_menu_dropdown",{Interaction:MegaMenuDropdown,mixin:MegaMenuDropdownEdit,});return __exports;});;
+
+/* /website/static/src/interactions/full_screen_height.edit.js */
+odoo.define('@website/interactions/full_screen_height.edit',['@web/core/registry','@website/interactions/full_screen_height'],function(require){'use strict';let __exports={};const{registry}=require("@web/core/registry");const{FullScreenHeight}=require("@website/interactions/full_screen_height");const FullScreenHeightEdit=(I)=>class extends I{shouldStop(){return true;}};registry.category("public.interactions.edit").add("website.full_screen_height",{Interaction:FullScreenHeight,mixin:FullScreenHeightEdit,});return __exports;});;
+
+/* /website/static/src/interactions/header/base_header.edit.js */
+odoo.define('@website/interactions/header/base_header.edit',['@website/interactions/header/base_header','@web/core/registry'],function(require){'use strict';let __exports={};const{BaseHeader}=require("@website/interactions/header/base_header");const{registry}=require("@web/core/registry");const BaseHeaderEdit=(I)=>class extends I{adjustPosition(){}};registry.category("public.interactions.edit").add("website.base_header",{Interaction:BaseHeader,mixin:BaseHeaderEdit,isAbstract:true,});return __exports;});;
+
+/* /website/static/src/interactions/http_error_demo_card.edit.js */
+odoo.define('@website/interactions/http_error_demo_card.edit',['@web/public/interaction','@web/core/registry'],function(require){'use strict';let __exports={};const{Interaction}=require("@web/public/interaction");const{registry}=require("@web/core/registry");class HttpErrorDemoCard extends Interaction{static selector="#o_error_block";start(){this.removeChildren(this.el);this.renderAt("website.http_error_demo_card_template",{},this.el);}}
+registry.category("public.interactions.edit").add("website.http_error_demo_card",{Interaction:HttpErrorDemoCard,});return __exports;});;
+
+/* /website/static/src/interactions/image_gallery.edit.js */
+odoo.define('@website/interactions/image_gallery.edit',['@web/public/interaction','@web/core/registry'],function(require){'use strict';let __exports={};const{Interaction}=require("@web/public/interaction");const{registry}=require("@web/core/registry");const ImageGalleryEdit=__exports.ImageGalleryEdit=class ImageGalleryEdit extends Interaction{static selector=".s_image_gallery";static selectorNotHas="img, a.o_link_readonly, span.oi.object-fit-cover, div.media_iframe_video";dynamicContent={".o_empty_gallery_alert":{"t-on-click":this.onAddImage.bind(this),},};start(){this.renderAt("website.empty_image_gallery_alert",{},this.el);}
+onAddImage(){const applySpec={editingElement:this.el};this.services["website_edit"].applyAction("addImage",applySpec);}}
+registry.category("public.interactions.edit").add("website.image_gallery_edit",{Interaction:ImageGalleryEdit,});return __exports;});;
+
+/* /website/static/src/interactions/image_shape_hover_effect.edit.js */
+odoo.define('@website/interactions/image_shape_hover_effect.edit',['@web/core/registry','@website/interactions/image_shape_hover_effect'],function(require){'use strict';let __exports={};const{registry}=require("@web/core/registry");const{ImageShapeHoverEffect}=require("@website/interactions/image_shape_hover_effect");const ImageShapeHoverEffectEdit=(I)=>class extends I{destroy(){if(this.el.src===this.hoveringImgSrc){this.el.src=this.originalImgSrc;}
+this.disconnectSourceObserver();}
+mouseLeave(){this.lastMouseEvent=this.lastMouseEvent.then(()=>new Promise((resolve)=>{if(!this.originalImgSrc||!this.svgInEl||!this.el.dataset.hoverEffect){resolve();return;}
+if(!this.svgOutEl){this.svgOutEl=this.svgInEl.cloneNode(true);const animateTransformEls=this.svgOutEl.querySelectorAll("#hoverEffects animateTransform, #hoverEffects animate");animateTransformEls.forEach((animateTransformEl)=>{let valuesValue=animateTransformEl.getAttribute("values");valuesValue=valuesValue.split(";").reverse().join(";");animateTransformEl.setAttribute("values",valuesValue);});}
+this.setImgSrc(this.svgOutEl,()=>{setTimeout(()=>{if(this.isDestroyed){resolve();return;}
+this.disconnectSourceObserver();this.el.src=this.originalImgSrc;this.connectSourceObserver();this.el.onload=()=>{resolve();};},this.getAnimationMaxDuration(this.svgOutEl));});}));}
+getAnimationMaxDuration(svg){let maxDuration=0;const animateEls=svg.querySelectorAll("#hoverEffects animateTransform, #hoverEffects animate");animateEls.forEach((animateEl)=>{const dur=animateEl.getAttribute("dur");if(dur){const duration=parseFloat(dur)*(dur.endsWith("ms")?1:1000);maxDuration=Math.max(maxDuration,duration);}});return maxDuration;}};registry.category("public.interactions.edit").add("website.image_shape_hover_effect",{Interaction:ImageShapeHoverEffect,mixin:ImageShapeHoverEffectEdit,});return __exports;});;
+
+/* /website/static/src/interactions/popup/no_backdrop_popup.edit.js */
+odoo.define('@website/interactions/popup/no_backdrop_popup.edit',['@website/interactions/popup/no_backdrop_popup','@web/core/registry'],function(require){'use strict';let __exports={};const{NoBackdropPopup}=require("@website/interactions/popup/no_backdrop_popup");const{registry}=require("@web/core/registry");const NoBackdropPopupEdit=__exports.NoBackdropPopupEdit=(I)=>class extends I{start(){super.start();if(this.el.classList.contains("show")){this.addModalNoBackdropEvents();}}
+addModalNoBackdropEvents(){if(this.resizeObserver){this.removeResizeListener();this.resizeObserver.disconnect();}
+super.addModalNoBackdropEvents();}};registry.category("public.interactions.edit").add("website.no_backdrop_popup",{Interaction:NoBackdropPopup,mixin:NoBackdropPopupEdit,});return __exports;});;
+
+/* /website/static/src/interactions/popup/shared_popup.edit.js */
+odoo.define('@website/interactions/popup/shared_popup.edit',['@website/interactions/popup/shared_popup','@web/core/registry'],function(require){'use strict';let __exports={};const{SharedPopup}=require("@website/interactions/popup/shared_popup");const{registry}=require("@web/core/registry");const SharedPopupEdit=__exports.SharedPopupEdit=(I)=>class extends I{setup(){this.popupShown=this.el.dataset.invisible!=="1";}};registry.category("public.interactions.edit").add("website.shared_popup",{Interaction:SharedPopup,mixin:SharedPopupEdit,});return __exports;});;
+
+/* /website/static/src/interactions/portal_cards.edit.js */
+odoo.define('@website/interactions/portal_cards.edit',['@web/public/interaction','@web/core/registry'],function(require){'use strict';let __exports={};const{Interaction}=require("@web/public/interaction");const{registry}=require("@web/core/registry");const PortalCardsEdit=__exports.PortalCardsEdit=class PortalCardsEdit extends Interaction{static selector=".o_portal_cards";setup(){for(const placeholderEl of this.el.querySelectorAll("[data-placeholder_count]")){const cardEl=placeholderEl.closest(".o_portal_index_card");if(cardEl.dataset.showInPortal!=="false"){cardEl.classList.remove("d-none");}}}}
+registry.category("public.interactions.edit").add("website.portal_cards",{Interaction:PortalCardsEdit,});return __exports;});;
+
+/* /website/static/src/interactions/video/media_video.edit.js */
+odoo.define('@website/interactions/video/media_video.edit',['@website/interactions/video/media_video','@web/core/registry'],function(require){'use strict';let __exports={};const{MediaVideo}=require("@website/interactions/video/media_video");const{registry}=require("@web/core/registry");const MediaVideoEdit=__exports.MediaVideoEdit=(I)=>class extends I{destroy(){this.el?.replaceChildren();}};registry.category("public.interactions.edit").add("website.media_video",{Interaction:MediaVideo,mixin:MediaVideoEdit,});return __exports;});;
+
+/* /website/static/src/interactions/zoomed_background_shape.edit.js */
+odoo.define('@website/interactions/zoomed_background_shape.edit',['@website/interactions/zoomed_background_shape','@web/core/registry'],function(require){'use strict';let __exports={};const{ZoomedBackgroundShape}=require("@website/interactions/zoomed_background_shape");const{registry}=require("@web/core/registry");const ZoomedBackgroundShapeEdit=(I)=>class extends I{shouldStop(){return true;}};registry.category("public.interactions.edit").add("website.zoomed_background_shape",{Interaction:ZoomedBackgroundShape,mixin:ZoomedBackgroundShapeEdit,});return __exports;});;
+
+/* /website/static/src/js/send_mail_form.edit.js */
+odoo.define('@website/js/send_mail_form.edit',['@web/core/l10n/translation','@web/core/registry'],function(require){'use strict';let __exports={};const{appTranslateFn,translationIsReady}=require("@web/core/l10n/translation");const _t=(str,...args)=>appTranslateFn(str,"website",...args);const{registry}=require("@web/core/registry");translationIsReady.then(()=>{registry.category("website.form_editor_actions").add("send_mail",{formFields:[{type:"char",custom:true,required:true,fillWith:"name",name:"name",string:_t("Your Name"),},{type:"tel",custom:true,fillWith:"phone",name:"phone",string:_t("Phone Number"),},{type:"email",modelRequired:true,fillWith:"email",name:"email_from",string:_t("Your Email"),},{type:"char",custom:true,fillWith:"parent_name",name:"company",string:_t("Your Company"),},{type:"char",modelRequired:true,name:"subject",string:_t("Subject"),},{type:"text",custom:true,required:true,name:"description",string:_t("Your Question"),},],});});return __exports;});;
+
+/* /website/static/src/snippets/s_animated_number/animated_number.edit.js */
+odoo.define('@website/snippets/s_animated_number/animated_number.edit',['@web/core/registry','@website/snippets/s_animated_number/animated_number'],function(require){'use strict';let __exports={};const{registry}=require("@web/core/registry");const{AnimatedNumber}=require("@website/snippets/s_animated_number/animated_number");const AnimatedNumberEdit=__exports.AnimatedNumberEdit=(I)=>class extends I{start(){super.start();this.addListener(this.el,"click",()=>(this.forcedStop=true),{once:true});}
+setNumberValue(value){this.protectSyncAfterAsync(()=>super.setNumberValue(value))();}
+getConfigurationSnapshot(){const style=getComputedStyle(this.el);return JSON.stringify({startValue:this.el.dataset.startValue,endValue:this.el.dataset.endValue,animationDelay:style.animationDelay,animationDuration:style.animationDuration,});}};registry.category("public.interactions.edit").add("website.animated_number",{Interaction:AnimatedNumber,mixin:AnimatedNumberEdit,});return __exports;});;
+
+/* /website/static/src/snippets/s_announcement_scroll/announcement_scroll.edit.js */
+odoo.define('@website/snippets/s_announcement_scroll/announcement_scroll.edit',['@web/core/registry','@website/snippets/s_announcement_scroll/announcement_scroll'],function(require){'use strict';let __exports={};const{registry}=require("@web/core/registry");const{AnnouncementScroll}=require("@website/snippets/s_announcement_scroll/announcement_scroll");const AnnouncementScrollEdit=__exports.AnnouncementScrollEdit=(I)=>class extends I{shouldStop(){return true;}
+isImpactedBy(el){return(this.el.contains(el)&&el.matches(`.s_announcement_scroll_marquee_container,
+                    .s_announcement_scroll_marquee_item:first-child,
+                    .s_announcement_scroll_marquee_item:first-child > [data-oe-translation-source-sha]`));}};registry.category("public.interactions.edit").add("website.announcement_scroll",{Interaction:AnnouncementScroll,mixin:AnnouncementScrollEdit,});return __exports;});;
+
+/* /website/static/src/snippets/s_chart/chart.edit.js */
+odoo.define('@website/snippets/s_chart/chart.edit',['@website/snippets/s_chart/chart','@web/core/registry'],function(require){'use strict';let __exports={};const{Chart}=require("@website/snippets/s_chart/chart");const{registry}=require("@web/core/registry");const ChartEdit=(I)=>class extends I{setup(){super.setup();this.noAnimation=true;}
+start(){super.start();this.websiteEditService=this.services.website_edit;this.websiteEditService.callShared("builderOverlay","refreshOverlays");}
+getConfigurationSnapshot(){let snapshot=super.getConfigurationSnapshot();snapshot=JSON.parse(snapshot||"{}");snapshot.bgColor=getComputedStyle(this.el).backgroundColor;snapshot=JSON.stringify(snapshot);return snapshot;}};registry.category("public.interactions.edit").add("website.chart",{Interaction:Chart,mixin:ChartEdit,});return __exports;});;
+
+/* /website/static/src/snippets/s_countdown/countdown.edit.js */
+odoo.define('@website/snippets/s_countdown/countdown.edit',['@html_editor/utils/dom_traversal','@web/core/hotkeys/hotkey_utils','@web/core/registry','@website/snippets/s_countdown/countdown'],function(require){'use strict';let __exports={};const{closestElement}=require("@html_editor/utils/dom_traversal");const{getActiveHotkey}=require("@web/core/hotkeys/hotkey_utils");const{registry}=require("@web/core/registry");const{Countdown}=require("@website/snippets/s_countdown/countdown");const DELETION_HOTKEYS=new Set(["control+backspace","control+delete","control+shift+backspace","control+shift+delete",]);const COUNTDOWN_READONLY_SELECTOR=".o_count_item_nbs, .o_count_separator";const CountdownEdit=(I)=>class extends I{dynamicContent={...this.dynamicContent,_root:{"t-on-keydown":(ev)=>{const hotkey=getActiveHotkey(ev);if(DELETION_HOTKEYS.has(hotkey)||!(hotkey.startsWith("control")||hotkey.startsWith("arrow"))){this.preventEvent(ev);}},"t-on-paste":this.preventEvent,"t-on-cut":this.preventEvent,"t-on-dragstart":this.preventEvent,},};setup(){super.setup();this.websiteEditService=this.services.website_edit;this.websiteEditService.callShared("builderOverlay","refreshOverlays");}
+get shouldHideCountdown(){return false;}
+handleEndCountdownAction(){}
+shouldUpdateValue(el){const targetedNodes=this.websiteEditService?.callShared("selection","getTargetedNodes")||[];return!targetedNodes.some((node)=>el.contains(node));}
+getConfigurationSnapshot(){let snapshot=super.getConfigurationSnapshot();if(this.el.querySelector(".o_template_circle")){snapshot=JSON.parse(snapshot)||{};snapshot.style={...snapshot.style,color:this.textColor};snapshot=JSON.stringify(snapshot);}
+return snapshot;}
+preventEvent(ev){const targetedNodes=this.websiteEditService.callShared("selection","getTargetedNodes");if(targetedNodes.some((node)=>closestElement(node,COUNTDOWN_READONLY_SELECTOR))){ev.preventDefault();ev.stopPropagation();}}};registry.category("public.interactions.edit").add("website.countdown",{Interaction:Countdown,mixin:CountdownEdit,});registry.category("public.interactions.preview").add("website.countdown",{Interaction:Countdown,});return __exports;});;
+
+/* /website/static/src/snippets/s_dynamic_snippet/dynamic_snippet.edit.js */
+odoo.define('@website/snippets/s_dynamic_snippet/dynamic_snippet.edit',['@website/snippets/s_dynamic_snippet/dynamic_snippet','@web/core/registry'],function(require){'use strict';let __exports={};const{DynamicSnippet}=require("@website/snippets/s_dynamic_snippet/dynamic_snippet");const{registry}=require("@web/core/registry");const DynamicSnippetEdit=(I)=>class extends I{setup(){super.setup();this.withSample=true;}
+callToAction(){}};registry.category("public.interactions.edit").add("website.dynamic_snippet",{Interaction:DynamicSnippet,mixin:DynamicSnippetEdit,});return __exports;});;
+
+/* /website/static/src/snippets/s_dynamic_snippet_carousel/dynamic_snippet_carousel.edit.js */
+odoo.define('@website/snippets/s_dynamic_snippet_carousel/dynamic_snippet_carousel.edit',['@website/snippets/s_dynamic_snippet_carousel/dynamic_snippet_carousel','@web/core/registry'],function(require){'use strict';let __exports={};const{DynamicSnippetCarousel}=require("@website/snippets/s_dynamic_snippet_carousel/dynamic_snippet_carousel");const{registry}=require("@web/core/registry");const DynamicSnippetCarouselEdit=(I)=>class extends I{getConfigurationSnapshot(){let snapshot=super.getConfigurationSnapshot();if(this.el.classList.contains("o_carousel_multi_items")){snapshot=JSON.parse(snapshot||"{}");snapshot.multi_items=true;snapshot=JSON.stringify(snapshot);}
+return snapshot;}};registry.category("public.interactions.edit").add("website.dynamic_snippet_carousel",{Interaction:DynamicSnippetCarousel,mixin:DynamicSnippetCarouselEdit,});return __exports;});;
+
+/* /website/static/src/snippets/s_embed_code/embed_code.edit.js */
+odoo.define('@website/snippets/s_embed_code/embed_code.edit',['@website/snippets/s_embed_code/embed_code','@web/core/registry','@web/core/l10n/translation'],function(require){'use strict';let __exports={};const{EmbedCode}=require("@website/snippets/s_embed_code/embed_code");const{registry}=require("@web/core/registry");const{appTranslateFn}=require("@web/core/l10n/translation");const _t=(str,...args)=>appTranslateFn(str,"website",...args);const EmbedCodeEdit=(I)=>class extends I{start(){if(this.embedCodeEl.offsetHeight===0){const placeholderEl=document.createElement("div");placeholderEl.classList.add("s_embed_code_placeholder","alert","alert-info","pt16","pb16");placeholderEl.textContent=_t("Your Embed Code snippet doesn't have anything to display. Click on Edit to modify it.");this.embedCodeEl.appendChild(placeholderEl);}}
+destroy(){}};registry.category("public.interactions.edit").add("website.embed_code",{Interaction:EmbedCode,mixin:EmbedCodeEdit,});return __exports;});;
+
+/* /website/static/src/snippets/s_facebook_page/facebook_page.edit.js */
+odoo.define('@website/snippets/s_facebook_page/facebook_page.edit',['@website/snippets/s_facebook_page/facebook_page','@web/core/registry'],function(require){'use strict';let __exports={};const{FacebookPage}=require("@website/snippets/s_facebook_page/facebook_page");const{registry}=require("@web/core/registry");const FacebookPageEdit=(I)=>class extends I{dynamicContent={iframe:{"t-att-style":()=>({"pointer-events":"none"}),},};};registry.category("public.interactions.edit").add("website.facebook_page",{Interaction:FacebookPage,mixin:FacebookPageEdit,});return __exports;});;
+
+/* /website/static/src/snippets/s_floating_blocks/floating_blocks.edit.js */
+odoo.define('@website/snippets/s_floating_blocks/floating_blocks.edit',['@web/core/registry','@website/snippets/s_floating_blocks/floating_blocks'],function(require){'use strict';let __exports={};const{registry}=require("@web/core/registry");const{FloatingBlocks}=require("@website/snippets/s_floating_blocks/floating_blocks");const FloatingBlocksEdit=(I)=>class extends I{isImpactedBy(el){return(this.el.contains(el)&&el.matches(".s_floating_blocks_block, .s_floating_blocks_wrapper"));}
+shouldStop(){return true;}};registry.category("public.interactions.edit").add("website.floating_blocks",{Interaction:FloatingBlocks,mixin:FloatingBlocksEdit,});return __exports;});;
+
+/* /website/static/src/snippets/s_google_map/google_map.edit.js */
+odoo.define('@website/snippets/s_google_map/google_map.edit',['@website/snippets/s_google_map/google_map','@web/core/registry'],function(require){'use strict';let __exports={};const{GoogleMap}=require("@website/snippets/s_google_map/google_map");const{registry}=require("@web/core/registry");const GoogleMapEdit=(I)=>class extends I{setup(){super.setup();this.canSpecifyKey=true;this.websiteEditService=this.services.website_edit;this.googleMapsService=this.services.google_maps;}
+async willStart(){const isLoaded=(typeof google==="object"&&typeof google.maps==="object"&&!this.websiteEditService.callShared("googleMapsOption","shouldRefetchApiKey"))||(await this.loadGoogleMaps(false));if(isLoaded){this.canStart=await this.websiteEditService.callShared("googleMapsOption","initializeGoogleMaps",[this.el,google.maps]);if(this.canStart){await google.maps.importLibrary("maps");await google.maps.importLibrary("marker");}}else{this.websiteEditService.callShared("googleMapsOption","failedToInitializeGoogleMaps",[this.el]);}}
+async loadGoogleMaps(forceReconfigure=false){const apiKey=await this.googleMapsService.getGMapsAPIKey(true);const apiKeyValidation=await this.googleMapsService.validateGMapsApiKey(apiKey);const shouldReconfigure=forceReconfigure||!apiKeyValidation.isValid;let didReconfigure=false;if(shouldReconfigure){didReconfigure=await this.websiteEditService.callShared("googleMapsOption","configureGMapsAPI",apiKey);if(!didReconfigure){this.websiteEditService.callShared("remove","removeElement",this.el);}}
+if(!shouldReconfigure||didReconfigure){const shouldRefetch=this.websiteEditService.callShared("googleMapsOption","shouldRefetchApiKey");return!!(await this.loadGoogleMapsAPIFromService(shouldRefetch||didReconfigure));}else{return false;}}
+async loadGoogleMapsAPIFromService(shouldRefetch){const apiKey=await this.googleMapsService.loadGMapsAPI(true,shouldRefetch);this.websiteEditService.callShared("googleMapsOption","shouldNotRefetchApiKey");return!!apiKey;}};registry.category("public.interactions.edit").add("website.google_map",{Interaction:GoogleMap,mixin:GoogleMapEdit,});return __exports;});;
+
+/* /website/static/src/snippets/s_image_gallery/gallery_slider.edit.js */
+odoo.define('@website/snippets/s_image_gallery/gallery_slider.edit',['@website/snippets/s_image_gallery/gallery_slider','@web/core/registry'],function(require){'use strict';let __exports={};const{GallerySlider}=require("@website/snippets/s_image_gallery/gallery_slider");const{registry}=require("@web/core/registry");const GallerySliderEdit=(I)=>class extends I{setup(){super.setup();this.hideOnClickIndicator=false;}};registry.category("public.interactions.edit").add("website.gallery_slider",{Interaction:GallerySlider,mixin:GallerySliderEdit,});return __exports;});;
+
+/* /website/static/src/snippets/s_image_gallery/gallery_slider_001.edit.js */
+odoo.define('@website/snippets/s_image_gallery/gallery_slider_001.edit',['@web/core/registry','@website/snippets/s_image_gallery/gallery_slider_001'],function(require){'use strict';let __exports={};const{registry}=require("@web/core/registry");const{GallerySlider001}=require("@website/snippets/s_image_gallery/gallery_slider_001");const GallerySlider001Edit=(I)=>class extends I{dynamicContent={...this.dynamicContent,".carousel":{"t-on-slide.bs.carousel":()=>{},},};};registry.category("public.interactions.edit").add("website.gallery_slider_001",{Interaction:GallerySlider001,mixin:GallerySlider001Edit,});return __exports;});;
+
+/* /website/static/src/snippets/s_instagram_page/instagram_page.edit.js */
+odoo.define('@website/snippets/s_instagram_page/instagram_page.edit',['@web/core/registry','@website/snippets/s_instagram_page/instagram_page'],function(require){'use strict';let __exports={};const{registry}=require("@web/core/registry");const{InstagramPage}=require("@website/snippets/s_instagram_page/instagram_page");const InstagramPageEdit=(I)=>class extends I{setup(){super.setup();this.dynamicContent["iframe"]={"t-att-style":()=>({"pointer-events":"none"}),};}
+getConfigurationSnapshot(){return this.el.dataset.instagramPage;}};registry.category("public.interactions.edit").add("website.instagram_page",{Interaction:InstagramPage,mixin:InstagramPageEdit,});return __exports;});;
+
+/* /website/static/src/snippets/s_searchbar/search_bar_btn.edit.js */
+odoo.define('@website/snippets/s_searchbar/search_bar_btn.edit',['@web/public/interaction','@web/core/registry'],function(require){'use strict';let __exports={};const{Interaction}=require("@web/public/interaction");const{registry}=require("@web/core/registry");const SearchBarBtnEdit=__exports.SearchBarBtnEdit=class SearchBarBtnEdit extends Interaction{static selector=".o_searchbar_form .oe_search_button";dynamicContent={_root:{"t-on-click":this.onClick,},};onClick(ev){ev.preventDefault();}}
+registry.category("public.interactions.edit").add("website.search_bar_btn",{Interaction:SearchBarBtnEdit,});return __exports;});;
+
+/* /website/static/src/snippets/s_table_of_content/table_of_content.edit.js */
+odoo.define('@website/snippets/s_table_of_content/table_of_content.edit',['@web/core/registry','@website/snippets/s_table_of_content/table_of_content'],function(require){'use strict';let __exports={};const{registry}=require("@web/core/registry");const{TableOfContent}=require("@website/snippets/s_table_of_content/table_of_content");const TableOfContentEdit=__exports.TableOfContentEdit=(I)=>class extends I{getConfigurationSnapshot(){let snapshot=super.getConfigurationSnapshot();if(this.el.classList.contains("s_table_of_content_horizontal_navbar")){snapshot=JSON.parse(snapshot||"{}");snapshot.horizontalNavbar=true;snapshot=JSON.stringify(snapshot);}
+return snapshot;}};registry.category("public.interactions.edit").add("website.table_of_content",{Interaction:TableOfContent,mixin:TableOfContentEdit,});return __exports;});;
+
+/* /website/static/src/snippets/s_website_form/add_other_option.edit.js */
+odoo.define('@website/snippets/s_website_form/add_other_option.edit',['@web/core/registry','@website/snippets/s_website_form/add_other_option'],function(require){'use strict';let __exports={};const{registry}=require("@web/core/registry");const{AddOtherOption}=require("@website/snippets/s_website_form/add_other_option");const AddOtherOptionEdit=(I)=>class extends I{dynamicContent={".o_other_input":{"t-att-class":()=>({"d-none":false}),},};shouldStop(){return true;}
+start(){super.start();this.services.website_edit.callShared("builderOverlay","refreshOverlays");}};registry.category("public.interactions.edit").add("website.form.add_other_option",{Interaction:AddOtherOption,mixin:AddOtherOptionEdit,});return __exports;});;
+
+/* /website/static/src/snippets/s_website_form/form.edit.js */
+odoo.define('@website/snippets/s_website_form/form.edit',['@web/public/interaction','@web/core/registry','@website/snippets/s_website_form/form','@web/core/utils/patch','@web/core/l10n/dates'],function(require){'use strict';let __exports={};const{Interaction}=require("@web/public/interaction");const{registry}=require("@web/core/registry");const{Form}=require("@website/snippets/s_website_form/form");const{patch}=require("@web/core/utils/patch");const{formatDate,formatDateTime}=require("@web/core/l10n/dates");const{DateTime}=luxon;const FormEdit=__exports.FormEdit=class FormEdit extends Interaction{static selector=".s_website_form form, form.s_website_form";start(){for(const el of this.el.querySelectorAll(".s_website_form_input.datetimepicker-input")){const value=el.getAttribute("value");if(value){const format=el.closest(".s_website_form_field").dataset.type==="date"?formatDate:formatDateTime;el.value=format(DateTime.fromSeconds(parseInt(value)));}}}
+_getDataForFields(){if(!this.dataForValues){return[];}
+return Object.keys(this.dataForValues).map((name)=>this.el.querySelector(`[name="${CSS.escape(name)}"]`)).filter((dataForValuesFieldEl)=>dataForValuesFieldEl&&dataForValuesFieldEl.name!=="email_to");}}
+registry.category("public.interactions.edit").add("website.form",{Interaction:FormEdit,});patch(Form.prototype,{setup(){super.setup();this.editTranslations=this.services.website_edit.isEditingTranslations();},prefillValues(){if(this.editTranslations){return;}
+super.prefillValues();},});return __exports;});;
+
+/* /website/static/src/snippets/s_whatsapp/whatsapp.edit.js */
+odoo.define('@website/snippets/s_whatsapp/whatsapp.edit',['@web/core/registry','@website/snippets/s_whatsapp/whatsapp'],function(require){'use strict';let __exports={};const{registry}=require("@web/core/registry");const{Whatsapp}=require("@website/snippets/s_whatsapp/whatsapp");const WhatsappEdit=__exports.WhatsappEdit=(I)=>class extends I{getConfigurationSnapshot(){let snapshot=super.getConfigurationSnapshot();snapshot=JSON.parse(snapshot||"{}");snapshot.agentName=this.getTranslatableValue("agent_name");snapshot.agentDescription=this.getTranslatableValue("agent_description");snapshot.agentMessage=this.getTranslatableValue("agent_message");snapshot.agentAvatarSrc=this.el.dataset.agentAvatarSrc;return JSON.stringify(snapshot);}
+isImpactedBy(el){return this.el.contains(el)&&el.matches(".s_whatsapp_translation_inputs *");}
+start(){super.start();const shouldShow=this.el.dataset.shouldShowChatbox==="true";this.mountChatbox({show:shouldShow});this.registerCleanup(()=>{if(!this.services["public.interactions"].isRefreshing){delete this.el.dataset.shouldShowChatbox;}});}
+toggleChat(){const chatbox=this.mountChatbox();const shouldShow=chatbox.classList.contains("d-none");this.el.dataset.shouldShowChatbox=String(shouldShow);chatbox.classList.toggle("d-none",!shouldShow);}};registry.category("public.interactions.edit").add("website.whatsapp",{Interaction:Whatsapp,mixin:WhatsappEdit,});return __exports;});;
+
+/* /website/static/src/core/website_edit_service.js */
+odoo.define('@website/core/website_edit_service',['@web/core/registry','@web/public/colibri','@web/public/interaction','@web/core/utils/patch','@website/js/content/auto_hide_menu','@web/core/utils/objects','@web/core/utils/cache','@web/core/network/rpc'],function(require){'use strict';let __exports={};const{registry}=require("@web/core/registry");const{Colibri}=require("@web/public/colibri");const{Interaction}=require("@web/public/interaction");const{patch}=require("@web/core/utils/patch");const{setupIgnoreDOMMutations}=require("@website/js/content/auto_hide_menu");const{omit}=require("@web/core/utils/objects");const{Cache}=require("@web/core/utils/cache");const{rpc}=require("@web/core/network/rpc");__exports.buildEditableInteractions=buildEditableInteractions;function buildEditableInteractions(builders){const result=[];const mixinPerInteraction=new Map();for(const makeEditable of builders){mixinPerInteraction.set(makeEditable.Interaction,makeEditable.mixin||((C)=>C));}
+for(const makeEditable of builders){if(makeEditable.isAbstract){continue;}
+let I=makeEditable.Interaction;const mixins=[];while(I.name!=="Interaction"){const mixin=mixinPerInteraction.get(I);if(mixin){mixins.push(mixin);}else{console.log(`No mixin defined for: ${I.name}`);}
+I=I.__proto__;}
+let EI=makeEditable.Interaction;while(mixins.length){EI=mixins.pop()(EI);}
+if(!EI.name){const name=makeEditable.Interaction.name+"__mixin";EI={[name]:class extends EI{}}[name];}
+result.push(EI);}
+return result;}
+const websiteEditService=__exports.websiteEditService={dependencies:["public.interactions"],start(env,{["public.interactions"]:publicInteractions}){let editableInteractions=null;let previewInteractions=null;const patches=[];const domObserverCallbacks={};const shared={};const _rpcCall=async(params)=>rpc(params.url,params);const cache=new Cache(_rpcCall,JSON.stringify);const clearRpcCache=()=>cache.invalidate();const rpcCache=async(params)=>cache.read(params);const update=(target,mode)=>{stopDisconnectedInteractions();publicInteractions.stopInteractions(target);if(mode==="edit"){if(!editableInteractions){const builders=registry.category("public.interactions.edit").getAll();editableInteractions=buildEditableInteractions(builders);}
+publicInteractions.editMode=true;publicInteractions.activate(editableInteractions);}else if(mode==="preview"){if(!previewInteractions){const builders=registry.category("public.interactions.preview").getAll();previewInteractions=buildEditableInteractions(builders);}
+publicInteractions.activate(previewInteractions,target);}else{publicInteractions.startInteractions(target);}};const refresh=(target)=>{publicInteractions.isRefreshing=true;try{update(target,"edit");}finally{publicInteractions.isRefreshing=false;}};const stop=(target)=>{publicInteractions.stopInteractions(target);};const stopInteraction=(name)=>{publicInteractions.stopInteractionByName(name);};const stopDisconnectedInteractions=()=>{for(const interaction of publicInteractions.interactions){if(!interaction.el.isConnected){stop(interaction.el);}}};const isEditingTranslations=()=>!!publicInteractions.el.closest("html").dataset.edit_translations;const installPatches=()=>{if(patches.length){return;}
+patches.push(patch(Colibri.prototype,{setupInteraction(){domObserverCallbacks.ignore(()=>{super.setupInteraction();});this.interaction.setupConfigurationSnapshot();},destroyInteraction(){domObserverCallbacks.ignore(()=>{super.destroyInteraction();});},protectSyncAfterAsync(interaction,name,fn){fn=super.protectSyncAfterAsync(interaction,name,fn);return(...args)=>domObserverCallbacks.ignore(()=>fn(...args));},addListener(target,event,fn,options){const boundFn=fn.bind(this.interaction);if(event.startsWith("slide.bs.carousel")){fn=(...args)=>{const ev=args[0];ev.preventDefault=()=>{};ev.stopPropagation=()=>{};return boundFn(...args);};}else{fn=boundFn;}
+let stealth=true;const parts=event.split(".");if(parts.includes("keepInHistory")||options?.keepInHistory){stealth=false;event=parts.filter((part)=>part!=="keepInHistory").join(".");delete options?.keepInHistory;}
+let stealthFn=fn;if(domObserverCallbacks.ignore&&!fn.isHandler&&stealth){stealthFn=(...args)=>domObserverCallbacks.ignore(()=>fn(...args));}
+return super.addListener(target,event,stealthFn,options);},applyAttr(...args){domObserverCallbacks.ignore(()=>super.applyAttr(...args));},applyTOut(...args){domObserverCallbacks.ignore(()=>super.applyTOut(...args));},startInteraction(...args){domObserverCallbacks.ignore(()=>super.startInteraction(...args));},}),patch(Interaction.prototype,{setupConfigurationSnapshot(){this.configurationSnapshot=this.getConfigurationSnapshot();},getConfigurationSnapshot(){const dataset=omit(this.el.dataset,"visibility");const style={};for(const property of this.el.style){if(property.startsWith("animation")){if(property==="animation-play-state"){continue;}
+style[property]=this.el.style[property];}}
+if(Object.keys(dataset).length||style.length){return JSON.stringify({dataset,style});}
+return NaN;},shouldStop(){if(!this.el.isConnected){return true;}
+const I=this.constructor;let isMatch=this.el.matches(I.selector);if(I.selectorHas){if(!Array.isArray(I.selectorHas)){I.selectorHas=[I.selectorHas];}
+isMatch&&=I.selectorHas.every((sel)=>!!this.el.querySelector(`:scope ${sel}`));}
+if(I.selectorNotHas){if(!Array.isArray(I.selectorNotHas)){I.selectorNotHas=[I.selectorNotHas];}
+isMatch&&=!I.selectorNotHas.some((sel)=>this.el.querySelector(`:scope ${sel}`));}
+if(!isMatch){return true;}
+const snapshot=this.getConfigurationSnapshot();if(snapshot===this.configurationSnapshot){return false;}
+this.configurationSnapshot=snapshot;return true;},isImpactedBy(el){return false;},insert(...args){const el=args[0];super.insert(...args);el.setAttribute("contenteditable","false");},}),patch(publicInteractions.constructor.prototype,{shouldStop(el,interaction){if(this.isRefreshing){const mustBeRefreshed=super.shouldStop(el,interaction)||interaction.interaction.isImpactedBy(el);return mustBeRefreshed&&interaction.interaction.shouldStop();}
+return super.shouldStop(el,interaction);},stopInteractionByName(name){const IToStop=registry.category("public.interactions").get(name);const interactions=[];for(const interaction of this.interactions){if(interaction.interaction.constructor===IToStop){interaction.destroy();this.activeInteractions.delete(interaction.el,IToStop);}else{interactions.push(interaction);}}
+this.interactions=interactions;},}));};const uninstallPatches=()=>{for(const removePatch of patches){removePatch();}
+patches.length=0;setupIgnoreDOMMutations(null);};const applyAction=(actionId,spec)=>{shared.builderActions.applyAction(actionId,spec);};const callShared=(pluginName,methodName,args=[])=>{if(!Array.isArray(args)){args=[args];}
+if(shared[pluginName]){if(shared[pluginName][methodName]){return shared[pluginName][methodName](...args);}else{console.error(`Method "${methodName}" not found on plugin "${pluginName}".`);}}else{console.error(`Plugin "${pluginName}" not found.`);}};const websiteEditService={isEditingTranslations,update,refresh,stop,stopInteraction,installPatches,uninstallPatches,applyAction,callShared,rpcCache,clearRpcCache,};const handleEditPage=(ev)=>{stop(ev.detail.iframeDocument);};const handlePluginLoaded=(ev)=>{ev.currentTarget.dispatchEvent(new CustomEvent("transfer_website_edit_service",{detail:{websiteEditService,},}));Object.assign(shared,ev.shared);domObserverCallbacks.ignore=shared.domObserver.ignore;setupIgnoreDOMMutations(shared.domObserver.ignore);};window.parent.document.addEventListener("edit_page",handleEditPage);window.parent.document.addEventListener("edit_interaction_plugin_loaded",handlePluginLoaded);window.addEventListener("beforeunload",()=>{window.parent.document.removeEventListener("edit_page",handleEditPage);window.parent.document.removeEventListener("edit_interaction_plugin_loaded",handlePluginLoaded);});return websiteEditService;},};registry.category("services").add("website_edit",websiteEditService);patch(Colibri.prototype,{addListener(target,event,fn,options){const boundFn=fn.bind(this.interaction);if(event.startsWith("slide.bs.carousel")){fn=(...args)=>{const ev=args[0];ev.preventDefault=()=>{};ev.stopPropagation=()=>{};return boundFn(...args);};}else{fn=boundFn;}
+const parts=event.split(".");if(parts.includes("keepInHistory")||options?.keepInHistory){event=parts.filter((part)=>part!=="keepInHistory").join(".");delete options?.keepInHistory;}
+return super.addListener(target,event,fn,options);},});__exports.withHistory=withHistory;function withHistory(dynamicContent){const result={};for(const[selector,content]of Object.entries(dynamicContent)){result[selector]={};for(const[key,value]of Object.entries(content)){result[selector][key.startsWith("t-on-")?`${key}.keepInHistory`:key]=value;}}
+return result;}
+return __exports;});;
+
+/* /website_payment/static/src/snippets/s_supported_payment_methods/supported_payment_methods.edit.js */
+odoo.define('@website_payment/snippets/s_supported_payment_methods/supported_payment_methods.edit',['@website_payment/snippets/s_supported_payment_methods/supported_payment_methods','@web/core/registry','@web/core/browser/browser'],function(require){'use strict';let __exports={};const{SupportedPaymentMethods}=require("@website_payment/snippets/s_supported_payment_methods/supported_payment_methods");const{registry}=require('@web/core/registry');const{browser}=require('@web/core/browser/browser');const SupportedPaymentMethodsEdit=I=>class extends I{dynamicContent={'.o_wpay_view_providers_btn':{'t-on-click':this.onClickViewProviders.bind(this)},};setup(){super.setup();this.templateKey='website_payment.s_supported_payment_methods.no_payment_methods_alert';}
+async onClickViewProviders(){browser.open('/odoo/action-payment.action_payment_provider','_blank');}};registry.category('public.interactions.edit').add('website.supported_payment_methods',{Interaction:SupportedPaymentMethods,mixin:SupportedPaymentMethodsEdit,});return __exports;});;
+
+/* /website_sale/static/src/website_builder/website_sale_form_editor.edit.js */
+odoo.define('@website_sale/website_builder/website_sale_form_editor.edit',['@web/core/l10n/translation','@web/core/registry'],function(require){'use strict';let __exports={};const{appTranslateFn,translationIsReady}=require("@web/core/l10n/translation");const _t=(str,...args)=>appTranslateFn(str,"website_sale",...args);const{registry}=require("@web/core/registry");translationIsReady.then(()=>{registry.category("website.form_editor_actions").add("create_customer",{formFields:[{type:"char",modelRequired:true,name:"name",fillWith:"name",string:_t("Your Name"),},{type:"email",required:true,fillWith:"email",name:"email",string:_t("Your Email"),},{type:"tel",fillWith:"phone",name:"phone",string:_t("Phone Number"),},{type:"char",custom:true,name:"parent_name",fillWith:"commercial_company_name",string:_t("Company Name"),},],});registry.category("website.form_editor_actions").add("request_withdrawal",{formFields:[{type:"email",modelRequired:true,fillWith:"email",name:"email",string:_t("Your Email"),},{type:"char",modelRequired:true,name:"order_reference",string:_t("Order Number"),},],});});return __exports;});;
+
+/* /website_profile/static/src/interactions/profile_editor.edit.js */
+odoo.define('@website_profile/interactions/profile_editor.edit',['@website_profile/interactions/profile_editor','@web/core/registry'],function(require){'use strict';let __exports={};const{ProfileEditor}=require("@website_profile/interactions/profile_editor");const{registry}=require("@web/core/registry");const ProfileEditorEdit=I=>class extends I{setup(){}
+async willStart(){}};registry.category("public.interactions.edit").add("website_profile.website_profile_editor",{Interaction:ProfileEditor,mixin:ProfileEditorEdit,});return __exports;});;
+
+/* /website_hr_recruitment/static/src/js/website_hr_recruitment_editor.edit.js */
+odoo.define('@website_hr_recruitment/js/website_hr_recruitment_editor.edit',['@web/core/l10n/translation','@web/core/registry'],function(require){'use strict';let __exports={};const{appTranslateFn,translationIsReady}=require("@web/core/l10n/translation");const _t=(str,...args)=>appTranslateFn(str,"website_hr_recruitment",...args);const{registry}=require('@web/core/registry');translationIsReady.then(()=>{registry.category("website.form_editor_actions").add('apply_job',{formFields:[{type:'char',modelRequired:true,name:'partner_name',fillWith:'name',string:_t('Your Name'),},{type:'email',required:true,fillWith:'email',name:'email_from',string:_t('Your Email'),},{type:'char',required:true,fillWith:'phone',name:'partner_phone',string:_t('Phone Number'),},{type:'char',name:'linkedin_profile',string:_t('LinkedIn Profile'),},{type:'text',name:'applicant_notes',string:_t('Short Introduction'),},{type:'binary',custom:true,name:'Resume',}],});});return __exports;});;
+
+/* /website_crm/static/src/js/website_crm_editor.edit.js */
+odoo.define('@website_crm/js/website_crm_editor.edit',['@web/core/l10n/translation','@web/core/registry'],function(require){'use strict';let __exports={};const{appTranslateFn,translationIsReady}=require("@web/core/l10n/translation");const _t=(str,...args)=>appTranslateFn(str,"website_crm",...args);const{registry}=require('@web/core/registry');translationIsReady.then(()=>{registry.category("website.form_editor_actions").add('create_lead',{formFields:[{type:'char',required:true,name:'contact_name',fillWith:'name',string:_t('Your Name'),},{type:'tel',name:'phone',fillWith:'phone',string:_t('Phone Number'),},{type:'email',required:true,fillWith:'email',name:'email_from',string:_t('Your Email'),},{type:'char',name:'partner_name',string:_t('Your Company'),},{type:'char',modelRequired:true,name:'name',string:_t('Subject'),},{type:'text',required:true,name:'description',string:_t('Your Question'),}],});});return __exports;});;
+
+/* /website_mass_mailing/static/src/js/mass_mailing_form_editor.edit.js */
+odoo.define('@website_mass_mailing/js/mass_mailing_form_editor.edit',['@web/core/l10n/translation','@web/core/registry'],function(require){'use strict';let __exports={};const{appTranslateFn,translationIsReady}=require("@web/core/l10n/translation");const _t=(str,...args)=>appTranslateFn(str,"website_mass_mailing",...args);const{registry}=require('@web/core/registry');translationIsReady.then(()=>{registry.category("website.form_editor_actions").add('create_mailing_contact',{formFields:[{name:'name',required:true,fillWith:"name",string:_t('Your Name'),type:'char',},{name:'email',modelRequired:true,fillWith:"email",string:_t('Your Email'),type:'email',},{name:'list_ids',relation:'mailing.list',modelRequired:true,string:_t('Subscribe to'),type:'many2many',}],});});return __exports;});;
+
+/* /website_project/static/src/js/website_project_editor.edit.js */
+odoo.define('@website_project/js/website_project_editor.edit',['@web/core/l10n/translation','@web/core/registry'],function(require){'use strict';let __exports={};const{appTranslateFn,translationIsReady}=require("@web/core/l10n/translation");const _t=(str,...args)=>appTranslateFn(str,"website_project",...args);const{registry}=require("@web/core/registry");translationIsReady.then(()=>{registry.category("website.form_editor_actions").add("create_task",{formFields:[{type:"char",required:true,fillWith:"name",name:"partner_name",string:_t("Full Name"),},{type:"tel",fillWith:"phone",name:"partner_phone",string:_t("Phone Number"),},{type:"email",custom:true,required:true,fillWith:"email",name:"email_from",string:_t("Email Address"),},{type:"char",fillWith:"parent_name",name:"partner_company_name",string:_t("Company Name"),},{type:"char",modelRequired:true,name:"name",string:_t("Message Subject"),},{type:"text",required:true,name:"description",string:_t("Ask Your Question"),},{type:"binary",custom:true,name:_t("Attach File"),},],});});return __exports;});
+
+                    /*******************************************
+                    *  Templates                               *
+                    *******************************************/
+
+                    odoo.define("website.assets_inside_builder_iframe.bundle.xml", ["@web/core/templates"], function(require) {
+                        "use strict";
+                        const { checkPrimaryTemplateParents, registerTemplate, registerTemplateExtension } = require("@web/core/templates");
+                        /* website.assets_inside_builder_iframe */
+                        registerTemplate("google_recaptcha.recaptcha_legal_terms", `/google_recaptcha/static/src/xml/recaptcha.xml`, `<t t-name="google_recaptcha.recaptcha_legal_terms" xml:space="preserve">
+    <small class="o_recaptcha_legal_terms">
+        Protected by reCAPTCHA,
+        <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy</a>
+        &amp;
+        <a href="https://policies.google.com/terms" target="_blank">Terms of Service</a>
+        apply.
+    </small>
+</t>
+
+`);
+registerTemplate("website.s_carousel_cards.imageWrapper", `/website/static/src/builder/plugins/carousel_cards.edit.xml`, `<t t-name="website.s_carousel_cards.imageWrapper" xml:space="preserve">
+    <figure class="o_card_img_wrapper mb-0">
+        <img class="o_card_img h-100" src="/web/image/website.s_carousel_cards_default_image_1" alt=""/>
+    </figure>
+</t>
+
+`);
+registerTemplate("website.s_floating_blocks.new_card", `/website/static/src/builder/plugins/floating_blocks/floating_blocks.edit.xml`, `<t t-name="website.s_floating_blocks.new_card" xml:space="preserve">
+    <section data-name="Card" class="s_floating_blocks_block s_col_no_resize position-sticky d-flex py-5 o_cc o_cc1">
+        <div class="container-fluid align-self-end">
+            <div class="s_floating_blocks_block_grid row mx-0 o_grid_mode" data-row-count="8">
+                <div class="o_grid_item g-height-4 g-col-lg-8 col-lg-8 order-lg-0" style="z-index: 1; grid-area: 1 / 1 / 5 / 9;">
+                    <p class="lead">A great subtitle</p>
+                    <h2 class="display-4-fs">Card Title</h2>
+                </div>
+
+                <div class="o_grid_item g-height-2 g-col-lg-4 col-lg-4" style="z-index: 2; --grid-item-padding-y: 0px; --grid-item-padding-x: 0px; grid-area: 7 / 1 / 9 / 5;">
+                    <a href="#" title="" role="button" class="btn btn-lg btn-secondary">Button</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</t>
+
+`);
+registerTemplate("website.s_website_form_end_message", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.s_website_form_end_message" xml:space="preserve">
+        <div class="s_website_form_end_message d-none">
+            <div class="oe_structure">
+                <section class="s_text_block o_colored_level rounded px-5 text-center" data-snippet="s_text_block">
+                    <i class="oi oi-2x oi-filled mb-3 rounded-circle text-bg-success" data-icon="send" role="img" aria-hidden="true" title="Success"/>
+                    <h1 class="fw-bolder">Thank you for your feedback!</h1>
+                    <p class="lead mb-0">Our team will message you back as soon as possible.</p>
+                    <p class="lead">In the meantime we invite you to visit our <a class="o_translate_inline" href="/">website</a>.</p>
+                </section>
+            </div>
+        </div>
+    </t>
+
+    `);
+registerTemplate("website.s_website_form_recaptcha_legal", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.s_website_form_recaptcha_legal" xml:space="preserve">
+        <div class="col-12 s_website_form_recaptcha" data-name="Recaptcha Legal" style="text-align: right;">
+            <t t-call="google_recaptcha.recaptcha_legal_terms"/>
+        </div>
+    </t>
+
+
+
+    `);
+registerTemplate("website.form_field", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field" xml:space="preserve">
+        <div t-attf-class="s_website_form_field mb-3 #{this.field.formatInfo.col or 'col-12'} #{this.field.formatInfo.offset} #{this.field.custom and 's_website_form_custom' or ''} #{(this.field.required and 's_website_form_required' or '') or (this.field.modelRequired and 's_website_form_model_required' or '')} #{this.field.hidden and 's_website_form_field_hidden' or ''} #{this.field.dnone and 's_website_form_dnone' or ''} #{fieldTypeClasses or ''}" t-att-data-type="this.field.type" data-name="Field">
+            <div t-if="this.field.formatInfo.labelPosition !== 'none' and this.field.formatInfo.labelPosition !== 'top'" class="row s_col_no_resize s_col_no_bgcolor">
+                <label t-attf-class="#{!this.field.isCheck and 'col-form-label' or ''} col-sm-auto s_website_form_label #{this.field.formatInfo.labelPosition === 'right' and 'text-end' or ''} #{this.field.formatInfo.labelInvisible and 'invisible' or ''}" t-attf-style="width: #{this.field.formatInfo.labelWidth or '200px'}" t-att-for="this.field.id">
+                     <t t-call="website.form_label_content"/>
+                </label>
+                <div class="col-sm">
+                    <t t-out="0"/>
+                    <t t-call="website.form_field_description"/>
+                </div>
+            </div>
+            <t t-else="">
+                <label t-attf-class="s_website_form_label #{this.field.formatInfo.labelPosition === 'none' and 'd-none' or ''}" t-attf-style="width: #{this.field.formatInfo.labelWidth or '200px'}" t-att-for="this.field.id">
+                     <t t-call="website.form_label_content"/>
+                </label>
+                <t t-out="0"/>
+                <t t-call="website.form_field_description"/>
+            </t>
+        </div>
+    </t>
+
+    `);
+registerTemplate("website.form_label_content", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_label_content" xml:space="preserve">
+
+        <span class="s_website_form_label_content"/>
+        <t t-if="this.field.required or this.field.modelRequired">
+            <span class="s_website_form_mark" t-if="this.field.formatInfo.requiredMark" t-out="' ' + this.field.formatInfo.mark"/>
+        </t>
+        <t t-else="">
+            <span class="s_website_form_mark" t-if="this.field.formatInfo.optionalMark" t-out="' ' + this.field.formatInfo.mark"/>
+        </t>
+    </t>
+
+    `);
+registerTemplate("website.form_field_description", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_description" xml:space="preserve">
+
+
+
+        <span t-if="default_description" class="s_website_form_field_description small form-text text-muted" contenteditable="true" t-att-data-description-mark="descriptionRequiredMark">
+            <t t-call="{{default_description}}"/>
+        </span>
+    </t>
+
+    `);
+registerTemplate("website.form_field_default_description", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_default_description" xml:space="preserve">
+        Describe your field here.
+    </t>
+
+    `);
+registerTemplate("website.form_field_default_description_boolean", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_default_description_boolean" xml:space="preserve">
+        I agree to the <a class="o_translate_inline" href="#bottom" target="_blank">Terms &amp; Conditions</a>
+    </t>
+
+    `);
+registerTemplate("website.form_field_default_description_email_to", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_default_description_email_to" xml:space="preserve">
+        Separate email addresses with a comma.
+    </t>
+
+
+    `);
+registerTemplate("website.form_field_hidden", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_hidden" xml:space="preserve">
+        <t t-call="website.form_field">
+            <input type="hidden" class="form-control s_website_form_input" t-att-name="field.name" t-attf-value="#{field.value}" t-att-id="field.id"/>
+        </t>
+    </t>
+
+
+    `);
+registerTemplate("website.form_field_char", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_char" xml:space="preserve">
+        <t t-call="website.form_field">
+            <input t-att-type="field.inputType || 'text'" class="form-control s_website_form_input" t-att-name="field.name" t-att-required="field.required || field.modelRequired || None" t-attf-value="#{field.value}" t-att-data-fill-with="field.fillWith" t-att-placeholder="field.placeholder" t-att-id="field.id" t-att-minlength="field.minLength" t-att-maxlength="field.maxLength"/>
+        </t>
+    </t>
+
+
+    `);
+registerTemplate("website.form_field_email", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_email" xml:space="preserve">
+        <t t-call="website.form_field_char"/>
+    </t>
+
+
+    `);
+registerTemplate("website.form_field_tel", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_tel" xml:space="preserve">
+        <t t-call="website.form_field_char"/>
+    </t>
+
+
+    `);
+registerTemplate("website.form_field_url", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_url" xml:space="preserve">
+        <t t-call="website.form_field_char"/>
+    </t>
+
+
+    `);
+registerTemplate("website.form_field_text", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_text" xml:space="preserve">
+        <t t-call="website.form_field">
+            <textarea class="form-control s_website_form_input" t-att-name="field.name" t-att-required="field.required || field.modelRequired || None" t-att-placeholder="field.placeholder" t-att-id="field.id" t-att-rows="field.rows || 3" t-out="field.value" t-att-maxlength="field.maxLength" t-att-minlength="field.minLength"/>
+        </t>
+    </t>
+
+
+    `);
+registerTemplate("website.form_field_html", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_html" xml:space="preserve">
+
+        <t t-call="website.form_field_text"/>
+    </t>
+
+
+    `);
+registerTemplate("website.form_field_integer", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_integer" xml:space="preserve">
+        <t t-call="website.form_field">
+            <input type="number" class="form-control s_website_form_input" t-att-name="field.name" step="1" t-att-required="field.required || field.modelRequired || None" t-attf-value="#{field.value}" t-att-placeholder="field.placeholder" t-att-id="field.id"/>
+        </t>
+    </t>
+
+
+    `);
+registerTemplate("website.form_field_float", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_float" xml:space="preserve">
+        <t t-call="website.form_field">
+            <input type="number" class="form-control s_website_form_input" t-att-name="field.name" step="any" t-att-required="field.required || field.modelRequired || None" t-attf-value="#{field.value}" t-att-placeholder="field.placeholder" t-att-id="field.id"/>
+        </t>
+    </t>
+
+
+    `);
+registerTemplate("website.form_field_date", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_date" xml:space="preserve">
+        <t t-call="website.form_field">
+            <div class="s_website_form_date input-group date">
+                <input type="text" class="form-control datetimepicker-input s_website_form_input" t-att-name="field.name" t-att-required="field.required || field.modelRequired || None" t-attf-value="#{field.value}" t-att-placeholder="field.placeholder" t-att-id="field.id"/>
+                <div class="input-group-text o_input_group_date_icon"><i class="oi oi-filled" data-icon="calendar_today"/></div>
+            </div>
+        </t>
+    </t>
+
+
+    `);
+registerTemplate("website.form_field_datetime", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_datetime" xml:space="preserve">
+        <t t-call="website.form_field">
+            <div class="s_website_form_datetime input-group date">
+                <input type="text" class="form-control datetimepicker-input s_website_form_input" t-att-name="field.name" t-att-required="field.required || field.modelRequired || None" t-attf-value="#{field.value}" t-att-placeholder="field.placeholder" t-att-id="field.id"/>
+                <div class="input-group-text o_input_group_date_icon"><i class="oi oi-filled" data-icon="calendar_today"/></div>
+            </div>
+        </t>
+    </t>
+
+
+    `);
+registerTemplate("website.form_field_boolean", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_boolean" xml:space="preserve">
+        <t t-set="fieldTypeClasses" t-value="['top', 'center', 'wrap'].includes(field.formatInfo.textPosition) and 's_website_form_description_' + field.formatInfo.textPosition"/>
+        <t t-set="descriptionRequiredMark" t-value="' ' + field.formatInfo.mark"/>
+        <t t-call="website.form_field">
+            <div class="form-check">
+                <input type="checkbox" value="Yes" class="s_website_form_input form-check-input" t-att-name="field.name" t-att="{checked: field.value and 'checked' or None}" t-att-required="field.required || field.modelRequired || None" t-att-id="field.id"/>
+            </div>
+        </t>
+    </t>
+
+
+    `);
+registerTemplate("website.form_field_selection", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_selection" xml:space="preserve">
+        <t t-call="website.form_field">
+            <t t-if="!field.records">
+                <input class="s_website_form_input" t-att-name="field.name" t-att-value="undefined" t-att-required="field.required || field.modelRequired || None" placeholder="No matching record!" disabled=""/>
+            </t>
+            <div class="row s_col_no_resize s_col_no_bgcolor s_website_form_multiple" t-att-data-name="field.name" t-att-data-display="field.formatInfo.multiPosition">
+                <t t-foreach="field.records" t-as="record" t-key="record_index">
+                    <t t-call="website.form_radio"/>
+                </t>
+            </div>
+        </t>
+    </t>
+
+
+    `);
+registerTemplate("website.form_radio", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_radio" xml:space="preserve">
+        <t t-set="recordId" t-value="this.field.id + record_index"/>
+        <div t-attf-class="radio col-12 #{this.field.formatInfo.multiPosition === 'horizontal' and 'col-lg-4 col-md-6' or ''}">
+            <div class="form-check">
+                <input type="radio" class="s_website_form_input form-check-input" t-att-id="recordId" t-att-name="this.field.name" t-att="{checked: record.selected and 'checked' or None}" t-att-value="record.id" t-att-required="this.field.required || this.field.modelRequired || None"/>
+                <label class="form-check-label s_website_form_check_label" t-att-for="recordId">
+                    <t t-out="record.display_name"/>
+                </label>
+            </div>
+        </div>
+    </t>
+
+
+    `);
+registerTemplate("website.form_field_many2one", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_many2one" xml:space="preserve">
+
+        <t t-if="field.relation === 'ir.attachment'">
+            <t t-call="website.form_field_binary"/>
+        </t>
+
+        <t t-if="field.relation !== 'ir.attachment'">
+            <t t-call="website.form_field">
+                <t t-if="!field.records || field.records.length === 0">
+                    <input class="form-control s_website_form_input" t-att-name="field.name" t-att-value="undefined" t-att-required="field.required || field.modelRequired || None" placeholder="No matching record!" disabled=""/>
+                </t>
+                <select t-else="" class="form-select s_website_form_input" t-att-name="field.name" t-att-required="field.required || field.modelRequired || None" t-att-id="field.id" t-att-data-fill-with="field.fillWith" t-attf-data-link-state-to-country="{{ field.name == 'state_id' and (field.linkStateToCountry ? 'true' : 'false') }}">
+                    <option t-if="field.allowEmpty" t-out="field.placeholder" class="s_website_form_empty_option" value="" selected="selected"/>
+                    <t t-foreach="field.records" t-as="record" t-key="record_index">
+                        <option t-out="record.display_name" t-att-id="field.id + record_index" t-att-value="record.id" t-att="{                                 selected: record.selected and 'selected' or None,                                 'data-country-id': field.name == 'state_id' and (record.country_id and record.country_id[0]) or None                             }"/>
+                    </t>
+                </select>
+            </t>
+        </t>
+    </t>
+
+
+    `);
+registerTemplate("website.form_field_one2many", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_one2many" xml:space="preserve">
+
+        <t t-if="field.relation === 'ir.attachment'">
+            <t t-call="website.form_field_binary" multiple="1"/>
+        </t>
+
+        <t t-if="field.relation !== 'ir.attachment'">
+            <t t-call="website.form_field">
+                <t t-if="!field.records || field.records.length === 0">
+                    <input class="form-control s_website_form_input" t-att-name="field.name" t-att-value="undefined" t-att-required="field.required || field.modelRequired || None" placeholder="No matching record!" disabled=""/>
+                </t>
+                <t t-else="">
+	                <div class="row s_col_no_resize s_col_no_bgcolor s_website_form_multiple" t-att-data-name="field.name" t-att-data-display="field.formatInfo.multiPosition">
+	                    <t t-foreach="field.records" t-as="record" t-key="record_index">
+	                        <t t-call="website.form_checkbox"/>
+	                    </t>
+	                </div>
+                </t>
+            </t>
+        </t>
+    </t>
+
+
+    `);
+registerTemplate("website.form_checkbox", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_checkbox" xml:space="preserve">
+        <t t-set="recordId" t-value="this.field.id + record_index"/>
+        <div t-attf-class="checkbox col-12 #{this.field.formatInfo.multiPosition === 'horizontal' and 'col-lg-4 col-md-6' or ''}">
+            <div class="form-check">
+                <input type="checkbox" class="s_website_form_input form-check-input" t-att-id="recordId" t-att-name="this.field.name" t-att="{checked: record.selected and 'checked' or None}" t-att-value="record.id" t-att-required="this.field.required || this.field.modelRequired || None"/>
+                <label class="form-check-label s_website_form_check_label" t-att-for="recordId">
+                    <t t-out="record.display_name"/>
+                </label>
+            </div>
+        </div>
+    </t>
+
+
+    `);
+registerTemplate("website.form_field_many2many", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_many2many" xml:space="preserve">
+        <t t-call="website.form_field_one2many"/>
+    </t>
+
+
+    `);
+registerTemplate("website.form_field_binary", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_binary" xml:space="preserve">
+        <t t-call="website.form_field">
+            <input type="file" class="form-control s_website_form_input" t-att-name="field.name" t-att-required="field.required || field.modelRequired || None" t-att="field.maxFilesNumber &gt; 1 and {'multiple': ''} or {}" t-att-id="field.id" t-att-data-max-files-number="field.maxFilesNumber or '1'" t-att-data-max-file-size="field.maxFileSize or '64'" t-att-accept="field.accept"/>
+        </t>
+    </t>
+
+
+    `);
+registerTemplate("website.form_field_monetary", `/website/static/src/builder/plugins/form/form.edit.xml`, `<t t-name="website.form_field_monetary" xml:space="preserve">
+        <t t-call="website.form_field_float"/>
+    </t>
+`);
+registerTemplate("website.age_confirmation.yes_or_no", `/website/static/src/builder/plugins/options/age_verification_popup.edit.xml`, `<t t-name="website.age_confirmation.yes_or_no" xml:space="preserve">
+
+    <div class="d-flex align-items-center gap-2 col-lg-12 pt16 pb16 oe_unremovable oe_unmovable">
+        <a href="#" class="o_age_verification_btn o_age_verification_yes_btn btn btn-primary flex-fill oe_unremovable">Yes</a>
+        <a href="#" class="o_age_verification_btn o_age_verification_no_btn btn btn-secondary flex-fill oe_unremovable">No</a>
+    </div>
+</t>
+
+`);
+registerTemplate("website.age_confirmation.birth_year", `/website/static/src/builder/plugins/options/age_verification_popup.edit.xml`, `<t t-name="website.age_confirmation.birth_year" xml:space="preserve">
+    <div class="d-flex align-items-center gap-2 col-lg-12 pt16 pb16 oe_unremovable oe_unmovable">
+        <input type="number" class="form-control oe_unremovable" name="age_verification_birth_year" step="1" min="1900" placeholder="Enter your birth year" aria-label="Enter your birth year"/>
+        <a href="#" class="o_age_verification_btn o_age_verification_year_btn btn btn-primary oe_unremovable">Verify</a>
+    </div>
+</t>
+
+`);
+registerTemplate("website.age_confirmation.birth_date", `/website/static/src/builder/plugins/options/age_verification_popup.edit.xml`, `<t t-name="website.age_confirmation.birth_date" xml:space="preserve">
+    <div class="col-lg-12 pt16 pb16 text-center oe_unremovable oe_unmovable">
+        <div class="input-group oe_unremovable">
+            <input type="text" class="form-control" name="age_verification_birth_date" placeholder="Enter your birth date" aria-label="Select your birth date"/>
+            <div class="input-group-text o_input_group_date_icon"><i class="oi oi-filled" data-icon="calendar_today"/></div>
+        </div>
+        <p><a href="#" class="o_age_verification_btn o_age_verification_date_btn btn btn-primary mt-2 oe_unremovable">Verify</a></p>
+    </div>
+</t>
+
+`);
+registerTemplate("website.s_card.imageWrapper", `/website/static/src/builder/plugins/options/card_image.edit.xml`, `<t t-name="website.s_card.imageWrapper" xml:space="preserve">
+    <figure class="o_card_img_wrapper ratio ratio-16x9 mb-0">
+        <img class="o_card_img card-img-top object-fit-cover" src="/web/image/website.s_card_default_image_1"/>
+    </figure>
+</t>
+
+`);
+registerTemplate("website.cookies_bar.text_title", `/website/static/src/builder/plugins/options/cookies_bar.edit.xml`, `<t t-name="website.cookies_bar.text_title" xml:space="preserve">
+        <h3 class="o_cookies_bar_text_title">
+            Respecting your privacy is our priority.
+        </h3>
+    </t>
+    `);
+registerTemplate("website.cookies_bar.text_primary", `/website/static/src/builder/plugins/options/cookies_bar.edit.xml`, `<t t-name="website.cookies_bar.text_primary" xml:space="preserve">
+        <p class="o_cookies_bar_text_primary">
+            Allow the use of cookies from this website on this browser?
+        </p>
+    </t>
+    `);
+registerTemplate("website.cookies_bar.text_secondary", `/website/static/src/builder/plugins/options/cookies_bar.edit.xml`, `<t t-name="website.cookies_bar.text_secondary" xml:space="preserve">
+        <p class="o_cookies_bar_text_secondary">
+            We use cookies to provide improved experience on this website. You can learn more about our cookies and how we use them in our
+            <a href="/website/cookie-policy" class="o_cookies_bar_text_policy o_translate_inline">Cookie Policy</a>.
+        </p>
+    </t>
+    `);
+registerTemplate("website.cookies_bar.text_button_all", `/website/static/src/builder/plugins/options/cookies_bar.edit.xml`, `<t t-name="website.cookies_bar.text_button_all" xml:space="preserve">
+        <a href="#" id="cookies-consent-all" role="button" data-name="Accept all cookies" class="js_close_popup o_cookies_bar_accept_all o_cookies_bar_text_button btn btn-outline-primary rounded-circle mb-2 px-2 py-1 me-1 oe_unremovable">Allow all cookies</a>
+    </t>
+    `);
+registerTemplate("website.cookies_bar.text_button_essential", `/website/static/src/builder/plugins/options/cookies_bar.edit.xml`, `<t t-name="website.cookies_bar.text_button_essential" xml:space="preserve">
+        <a href="#" id="cookies-consent-essential" role="button" data-name="Refuse optional cookies" class="js_close_popup o_cookies_bar_accept_essential o_cookies_bar_text_button_essential btn btn-outline-primary rounded-circle mb-2 px-2 py-1 me-1 oe_unremovable">Only allow essential cookies</a>
+    </t>
+    `);
+registerTemplate("website.cookies_bar.close_button", `/website/static/src/builder/plugins/options/cookies_bar.edit.xml`, `<t t-name="website.cookies_bar.close_button" xml:space="preserve">
+        <button type="button" class="s_popup_close o_cookies_bar_close border-0 p-0 o_we_no_overlay o_not_editable shadow-none" aria-label="Close">×</button>
+    </t>
+    `);
+registerTemplate("website.cookies_bar.discrete", `/website/static/src/builder/plugins/options/cookies_bar.edit.xml`, `<t t-name="website.cookies_bar.discrete" xml:space="preserve">
+
+        <section class="o_colored_level o_cc o_cc1 pe-5 oe_unremovable">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 pt16">
+                        <p>
+                            <span>We use cookies to provide you a better user experience on this website. </span>
+                            <a href="/website/cookie-policy" class="o_cookies_bar_text_policy small o_translate_inline">Cookie Policy</a>
+                        </p>
+                    </div>
+                    <div class="col-lg-4 text-end pt16 pb16 oe_unremovable">
+                        <a href="#" id="cookies-consent-essential" role="button" data-name="Refuse optional cookies" class="js_close_popup btn btn-outline-primary rounded-circle btn-sm px-2 me-1 mb-2 oe_unremovable">Only essentials</a>
+                        <a href="#" id="cookies-consent-all" role="button" data-name="Accept all cookies" class="js_close_popup btn btn-outline-primary rounded-circle btn-sm me-1 mb-2 oe_unremovable">I agree</a>
+                    </div>
+                </div>
+            </div>
+            <t t-call="website.cookies_bar.close_button"/>
+        </section>
+    </t>
+    `);
+registerTemplate("website.cookies_bar.classic", `/website/static/src/builder/plugins/options/cookies_bar.edit.xml`, `<t t-name="website.cookies_bar.classic" xml:space="preserve">
+        <section class="o_colored_level o_cc o_cc1 pt32 pb16 oe_unremovable">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <t t-call="website.cookies_bar.text_title"/>
+                        <t t-call="website.cookies_bar.text_primary"/>
+                        <t t-call="website.cookies_bar.text_secondary"/>
+                    </div>
+                    <div class="col-lg-3 d-flex align-items-center oe_unremovable">
+                        <div class="row">
+                            <div class="col-lg-12 d-flex align-items-center oe_unremovable">
+                                <t t-call="website.cookies_bar.text_button_all"/>
+                            </div>
+                            <div class="col-lg-12 d-flex align-items-center oe_unremovable">
+                                <t t-call="website.cookies_bar.text_button_essential"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <t t-call="website.cookies_bar.close_button"/>
+        </section>
+    </t>
+    `);
+registerTemplate("website.cookies_bar.popup", `/website/static/src/builder/plugins/options/cookies_bar.edit.xml`, `<t t-name="website.cookies_bar.popup" xml:space="preserve">
+        <section class="o_colored_level o_cc o_cc1 p-5 oe_unremovable">
+            <div class="container text-center">
+                <div class="row">
+                    <div class="col-lg-12 oe_unremovable">
+                        <img t-attf-src="/web/image/website/#{websiteId}/logo/250x250" class="img img-fluid mb-4" alt="Website Logo"/>
+                        <t t-call="website.cookies_bar.text_title"/>
+                        <t t-call="website.cookies_bar.text_primary"/>
+                        <t t-call="website.cookies_bar.text_secondary"/>
+                        <t t-call="website.cookies_bar.text_button_all"/>
+                        <t t-call="website.cookies_bar.text_button_essential"/>
+                    </div>
+                </div>
+            </div>
+            <t t-call="website.cookies_bar.close_button"/>
+        </section>
+    </t>
+`);
+registerTemplate("website.s_countdown.end_message", `/website/static/src/builder/plugins/options/countdown.edit.xml`, `<t t-name="website.s_countdown.end_message" xml:space="preserve">
+    <div class="s_countdown_end_message d-none">
+        <div class="oe_structure">
+            <section class="s_picture pt64 pb64" data-snippet="s_picture">
+                <div class="container">
+                    <h2 style="text-align: center;">Happy Odoo Anniversary!</h2>
+                    <p style="text-align: center;">As promised, we will offer 4 free tickets to our next summit.<br/>Visit our Facebook page to know if you are one of the lucky winners.</p>
+                    <div class="row s_nb_column_fixed">
+                        <div class="col-lg-12" style="text-align: center;">
+                            <figure class="figure w-100">
+                                <img src="/web/image/website.library_image_18" class="figure-img img-fluid rounded" alt="Countdown is over - Firework"/>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</t>
+
+`);
+registerTemplate("website.s_countdown.title", `/website/static/src/builder/plugins/options/countdown.edit.xml`, `<t t-name="website.s_countdown.title" xml:space="preserve">
+    <div class="s_countdown_title oe_unremovable">
+        <h2 style="text-align: center">
+            <span class="h3-fs">
+                <font class="text-o-color-1">Sale begins in:</font>
+            </span>
+        </h2>
+    </div>
+</t>
+
+`);
+registerTemplate("website.s_image_gallery_slideshow", `/website/static/src/builder/plugins/options/image_gallery.edit.xml`, `<t t-name="website.s_image_gallery_slideshow" xml:space="preserve">
+    <div t-attf-id="#{this.id}" t-attf-class="carousel slide #{this.colorContrast || ''} #{this.hasPauseBtn ? 'o_carousel_pause_btn_hidden' : ''}" t-att-data-bs-ride="this.ride" t-attf-data-bs-interval="#{this.interval}" style="margin: 0 12px;" aria-roledescription="carousel">
+
+        <div class="o_carousel_controllers">
+            <button class="o_carousel_pause o_snippet_not_selectable o_not_editable o_btn_reset z-2" t-attf-aria-controls="slideshow_sample" title="Pause slides">
+                <span class="o_carousel_pause_icon oi oi-filled" data-icon="pause" aria-hidden="true"/>
+                <span class="visually-hidden">Pause slides</span>
+            </button>
+            <button class="carousel-control-prev o_we_no_overlay o_not_editable" contenteditable="false" t-attf-data-bs-target="##{this.id}" t-attf-aria-controls="#{this.id}_inner" data-bs-slide="prev" aria-label="Previous slide" title="Previous slide">
+                <span class="carousel-control-prev-icon" aria-hidden="true"/>
+                <span class="visually-hidden">Previous slide</span>
+            </button>
+            <div class="carousel-indicators s_image_gallery_indicators_bars" role="tablist">
+                <t t-foreach="this.images" t-as="image" t-key="image_index">
+                    <button type="button" class="o_not_editable d-flex overflow-hidden" t-att-class="{ active: image_index == this.index }" t-attf-data-bs-target="##{this.id}" t-att-data-bs-slide-to="image_index" role="tab" t-attf-aria-controls="{{this.id}}_{{image_index}}" t-att-aria-selected="image_index === this.index ? 'true' : 'false'">
+                        <span class="visually-hidden" t-out="this.getIndicatorLabel(image_index + 1, this.images.length)"/>
+                        <img class="object-fit-cover w-100 h-100" t-att-src="image.getAttribute('src')" aria-hidden="true"/>
+                    </button>
+                </t>
+            </div>
+            <button class="carousel-control-next o_we_no_overlay o_not_editable" contenteditable="false" t-attf-data-bs-target="##{this.id}" t-attf-aria-controls="#{this.id}_inner" data-bs-slide="next" aria-label="Next slide" title="Next slide">
+                <span class="carousel-control-next-icon" aria-hidden="true"/>
+                <span class="visually-hidden">Next slide</span>
+            </button>
+        </div>
+        <div class="carousel-inner" t-attf-id="#{this.id}_inner" t-att-aria-live="this.ride === 'false' ? 'polite' : 'off'">
+            <t t-foreach="this.images" t-as="image" t-key="image_index">
+                <div t-attf-id="{{this.id}}_{{image_index}}" t-attf-class="carousel-item #{image_index == this.index and 'active' or ''}" role="tabpanel" aria-roledescription="slide">
+                    <t t-if="!this.copyAttributes">
+                        <img class="img img-fluid d-block" t-att-src="image.getAttribute('src')" t-att-alt="image.alt" data-name="Image"/>
+                    </t>
+                    <t t-else="">
+                        <t t-set="imageAttributes" t-value="Object.fromEntries([...image.attributes].map(attr =&gt; [attr.name, attr.value]))"/>
+                        <img t-att="imageAttributes"/>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </div>
+</t>
+
+`);
+registerTemplate("website.MapsDescription", `/website/static/src/builder/plugins/options/map_description.edit.xml`, `<t t-name="website.MapsDescription" xml:space="preserve">
+    <p class="description oe_unremovable">
+        Visit us: Our office is located in the northeast of Brussels. TEL (555) 432 2365
+    </p>
+</t>
+`);
+registerTemplate("website.s_media_list.imageWrapper", `/website/static/src/builder/plugins/options/media_list_item.edit.xml`, `<t t-name="website.s_media_list.imageWrapper" xml:space="preserve">
+    <div class="col-lg-4 align-self-stretch s_media_list_img_wrapper">
+        <img src="/web/image/website.s_media_list_default_image_1" class="s_media_list_img h-100 w-100" alt=""/>
+    </div>
+</t>
+
+`);
+registerTemplate("website.s_timeline_row_additional", `/website/static/src/builder/plugins/options/timeline.edit.xml`, `<t t-name="website.s_timeline_row_additional" xml:space="preserve">
+    <div class="s_timeline_row position-relative d-flex gap-md-5 flex-column flex-md-row pb-4" data-name="Milestone">
+
+        <t t-if="this.position != 'right'">
+            <div class="s_timeline_content w-100 ps-4 ps-md-0">
+                <div class="s_timeline_card s_card card my-0 ms-auto text-md-end" style="border-width: 0px !important;" data-vxml="001" data-snippet="s_card" data-name="Milestone Event">
+                    <div class="card-body">
+                        <small class="text-muted">07/04/2026</small>
+                        <h3 class="h4-fs card-title">Next Feature</h3>
+                        <p class="card-text">A timeline is a graphical representation on which important events are marked.</p>
+                    </div>
+                </div>
+            </div>
+        </t>
+        <t t-else="">
+            <div class="s_timeline_content w-0 w-md-100 h-0"/>
+        </t>
+
+        <t t-if="this.position != 'left'">
+            <div class="s_timeline_content w-100 ps-4 ps-md-0">
+                <div class="s_timeline_card s_card card my-0 ms-auto" style="border-width: 0px !important;" data-vxml="001" data-snippet="s_card" data-name="Milestone Event">
+                    <div class="card-body">
+                        <small class="text-muted">07/04/2026</small>
+                        <h3 class="h4-fs card-title">Latest Feature</h3>
+                        <p class="card-text">A timeline is a graphical representation on which important events are marked.</p>
+                    </div>
+                </div>
+            </div>
+        </t>
+        <t t-else="">
+            <div class="s_timeline_content w-0 w-md-100 h-0"/>
+        </t>
+    </div>
+</t>
+
+`);
+registerTemplate("website.http_error_demo_card_template", `/website/static/src/interactions/http_error_demo_card.edit.xml`, `<t t-name="website.http_error_demo_card_template" xml:space="preserve">
+    <div class="o_demo_card mb32 mt32 o_not_editable">
+        <p>
+            <strong>Error message:</strong>
+        </p>
+        <pre>This will provide technical details about the error encountered by the user.</pre>
+    </div>
+</t>
+
+`);
+registerTemplate("website.empty_image_gallery_alert", `/website/static/src/interactions/image_gallery.edit.xml`, `<t t-name="website.empty_image_gallery_alert" xml:space="preserve">
+    <div class="container">
+	    <div class="alert alert-info o_empty_gallery_alert text-center o_not_editable" contentEditable="false">
+	        <i class="oi" data-icon="add_circle"/>
+	        <span class="o_add_images"> Add Images</span>
+	    </div>
+    </div>
+</t>
+
+`);
+registerTemplate("website_sale.donation.descriptionTranslationInputs", `/website_sale/static/src/website_builder/donation/donation.edit.xml`, `<t t-name="website_sale.donation.descriptionTranslationInputs" xml:space="preserve">
+    <t t-foreach="descriptions" t-as="description" t-key="description_index">
+        <input type="hidden" class="o_translatable_input_hidden d-block mb-1 w-100" name="donation_descriptions" t-att-value="description"/>
+    </t>
+</t>
+
+`);
+registerTemplate("website_sale.donation.prefilledButtons", `/website_sale/static/src/website_builder/donation/donation.edit.xml`, `<t t-name="website_sale.donation.prefilledButtons" xml:space="preserve">
+    <div class="s_donation_prefilled_buttons mb-2">
+        <t t-foreach="prefilled_buttons" t-as="prefilled_button_value" t-key="prefilled_button_value_index">
+            <button class="s_donation_btn btn btn-outline-primary btn-lg mb-2 me-1 o_not_editable" type="button" contenteditable="false" t-att-data-donation-value="prefilled_button_value" t-out="prefilled_button_value"/>
+        </t>
+        <span t-if="custom_input" class="s_donation_btn s_donation_custom_btn btn btn-outline-primary btn-lg mb-2 me-1">
+            <input id="s_donation_amount_input" type="number" t-att-min="minimum_amount" class="" placeholder="Custom Amount" aria-label="Amount"/>
+        </span>
+    </div>
+</t>
+`);
+registerTemplate("website_sale.donation.prefilledButtonsDescriptions", `/website_sale/static/src/website_builder/donation/donation.edit.xml`, `<t t-name="website_sale.donation.prefilledButtonsDescriptions" xml:space="preserve">
+    <div class="s_donation_prefilled_buttons my-4">
+        <t t-foreach="prefilled_buttons" t-as="prefilled_button" t-key="prefilled_button_value_index">
+            <div class="s_donation_btn_description d-sm-flex align-items-center my-3 o_not_editable o_translate_mode_hidden" contenteditable="false">
+                <button class="s_donation_btn btn btn-outline-primary btn-lg me-3" type="button" t-att-data-donation-value="prefilled_button.value" t-out="prefilled_button.value"/>
+                <p class="s_donation_description mt-2 my-sm-auto text-muted fst-italic" t-out="prefilled_button.description"/>
+            </div>
+        </t>
+        <div t-if="custom_input" class="d-sm-flex align-items-center my-3">
+            <span class="s_donation_btn s_donation_custom_btn btn btn-outline-primary btn-lg">
+                <input id="s_donation_amount_input" type="number" t-att-min="minimum_amount" placeholder="Custom Amount" aria-label="Amount"/>
+            </span>
+        </div>
+    </div>
+</t>
+`);
+registerTemplate("website_sale.donation.slider", `/website_sale/static/src/website_builder/donation/donation.edit.xml`, `<t t-name="website_sale.donation.slider" xml:space="preserve">
+    <div class="s_donation_range_slider_wrap mb-2 position-relative">
+        <label for="s_donation_range_slider">Choose Your Amount</label>
+        <input type="range" class="form-range" t-att-min="minimum_amount" t-att-max="maximum_amount" t-att-step="slider_step" id="s_donation_range_slider" contenteditable="false"/>
+        <output class="s_range_bubble" contenteditable="false">25</output>
+    </div>
+</t>
+
+`);
+registerTemplate("website_payment.s_supported_payment_methods.no_payment_methods_alert", `/website_payment/static/src/snippets/s_supported_payment_methods/000.edit.xml`, `<t t-name="website_payment.s_supported_payment_methods.no_payment_methods_alert" xml:space="preserve">
+        <t t-if="payment_methods.length" t-call="website_payment.s_supported_payment_methods.icons"/>
+        <t t-else="">
+            <div class="alert alert-warning my-0">
+                <div class="container">
+                    <div class="row gx-1 align-items-center">
+                        <span class="col-auto me-auto">No published payment methods</span>
+
+                        <a class="o_wpay_view_providers_btn col-auto btn btn-primary" href="/odoo/action-payment.action_payment_provider" target="_blank">
+                            View providers
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </t>
+
+`);
+                    });
