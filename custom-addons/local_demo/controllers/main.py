@@ -8,7 +8,7 @@ import odoo.modules.db
 import odoo.modules.registry
 from odoo import SUPERUSER_ID, api, http
 from odoo.http import request
-from odoo.http.session import authenticate, logout as clear_session, save_session
+from odoo.http.session import logout as clear_session
 
 from odoo.addons.web.controllers.session import Session
 from odoo.addons.website.controllers.main import Website
@@ -444,21 +444,17 @@ def _landing_url(env, selected):
 
 
 def _login_and_redirect(dbname, apps):
-    """Authenticate the visitor as the trial admin on the given database
-    and send them to the right first screen."""
+    """Send the visitor to the trial database's login page, then on to the
+    right first screen after a successful login. Entering a trial requires
+    the admin credentials like any other database — no silent login."""
     registry = odoo.modules.registry.Registry(dbname)
     with registry.cursor() as cr:
-        env = api.Environment(cr, None, {})
-        credential = {"login": "admin", "password": "admin", "type": "password"}
-        authenticate(request.session, env, credential)
-        save_session(request, env)
-        request.session.db = dbname
-        # Rebind the env to the authenticated user: uid=None has no
-        # res.users record, which breaks access-checked reads below.
-        env = api.Environment(cr, request.session.uid, env.context)
+        env = api.Environment(cr, SUPERUSER_ID, {})
         selected = [a.strip() for a in (apps or "").split(",") if a.strip()]
         landing = _landing_url(env, selected)
-    return request.redirect(landing)
+    from urllib.parse import quote
+
+    return request.redirect(f"/web/login?redirect={quote(landing, safe='')}")
 
 
 _TAKEN_PAGE = """<!DOCTYPE html>
@@ -508,8 +504,9 @@ class LocalDemo(http.Controller):
     /demo/go    entry from the trial page: creates a fresh database for
                 the picked domain (like odoo.com's SaaS) while showing a
                 progress page, then hands over to /demo/enter.
-    /demo/enter logs the visitor into the trial database and opens the
-                website configurator or the selected app's home screen.
+    /demo/enter sends the visitor to the trial database's login page
+                (admin / admin), landing on the configurator or the
+                selected app's home screen after login.
     /demo/start legacy direct entry into the shared demo database.
     """
 
@@ -572,6 +569,11 @@ class LocalDemo(http.Controller):
         dbname = domain
         if not _db_exists(dbname):
             return request.redirect(f"/demo/go?{request.httprequest.query_string.decode()}")
+        # Bind the anonymous session to this database so the login page and
+        # everything after it routes here (two DBs match the trial host's
+        # dbfilter, so monodb cannot pick one). This grants no access:
+        # logging in still requires the admin credentials.
+        request.session.db = dbname
         return _login_and_redirect(dbname, apps)
 
     @http.route("/demo/drop", type="http", auth="none", csrf=False, sitemap=False)
@@ -665,7 +667,7 @@ class LocalDemo(http.Controller):
             else:
                 expires = "-"
                 kind = "system" if dbname in _RESERVED_DB_NAMES or dbname == LEGACY_DB else "other"
-            link = f"http://{dbname}.localhost:8070" if kind == "trial" else ""
+            link = f"http://{dbname}.localhost:8070/demo/enter?domain={dbname}" if kind == "trial" else ""
             rows.append(
                 f"<tr><td>{escape(dbname)}</td><td>{kind}</td>"
                 f"<td>{escape(created) or '-'}</td><td>{expires}</td>"

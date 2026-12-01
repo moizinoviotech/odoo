@@ -67,7 +67,7 @@ start-demo.cmd         :: demo site  -> http://127.0.0.1:8070/odoo
 
 1. Open `http://127.0.0.1:8069/trial`, pick apps, submit.
 2. A fresh database is created on `http://<your-domain>.localhost:8070`
-   (progress page, then it logs you in as admin).
+   (progress page, then the login page — trials log in with admin / admin).
 3. Manage all trials at `http://127.0.0.1:8069/my/databases`
    (Connect / Delete per database).
 4. Overview of every trial DB with expiry dates:
