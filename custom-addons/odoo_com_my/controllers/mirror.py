@@ -238,6 +238,18 @@ class OdooComMirror(http.Controller):
         if "text/html" in ctype:
             if is_trial_path(path):
                 body = localize_trial_page(body.decode("utf-8", errors="replace")).encode("utf-8")
+            # Advisor pages: the captured appointment calendar has no live
+            # slots, so offer upcoming meeting times that link to the local
+            # booking form (see advisor.py).
+            if path.startswith("/appointment/") and "/info" not in path:
+                from odoo.addons.odoo_com_my.controllers.advisor import (
+                    advisor_slots_section,
+                )
+
+                slug = path.rstrip("/").rsplit("/", 1)[-1]
+                text = body.decode("utf-8", errors="replace")
+                text = text.replace("</body>", advisor_slots_section(slug) + "</body>", 1)
+                body = text.encode("utf-8")
             user = request.env.user
             logged_in = bool(user) and not user._is_public()
             body = reflect_local_login(body, logged_in)
