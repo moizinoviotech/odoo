@@ -541,12 +541,6 @@ class OdooComPortalMirror(CustomerPortal):
         except (OSError, ValueError):
             pass
         user = request.env.user
-        identity = {
-            (user.email or "").strip().lower(),
-            (user.login or "").strip().lower(),
-        }
-        identity.discard("")
-
         try:
             import psycopg2
 
@@ -565,11 +559,9 @@ class OdooComPortalMirror(CustomerPortal):
             existing = set(ports)
         rows = []
         for dbname in sorted(existing - hidden):
-            if dbname not in ports:
-                entry = registry.get(dbname)
-                owner = (entry.get("email", "") if isinstance(entry, dict) else "").strip().lower()
-                if owner and owner not in identity:
-                    continue
+            # This is a single-user local machine: every database belongs
+            # to the visitor, so trials are visible regardless of which
+            # email created them (unlike the multi-tenant odoo.com page).
             if dbname in ports:
                 label = f"127.0.0.1:{ports[dbname]}"
             else:

@@ -217,13 +217,14 @@ _PROGRESS_PAGE = """<!DOCTYPE html>
   @keyframes o_pyro_gravity{to{transform: translateY(200px); opacity: 0;}}
   @keyframes o_pyro_flowing{0%, 19.9%{margin-top: 10%; margin-left: 40%;}20%, 39.9%{margin-top: 40%; margin-left: 30%;}40%, 59.9%{margin-top: 20%; margin-left: 70%;}60%, 79.9%{margin-top: 30%; margin-left: 20%;}80%, 99.9%{margin-top: 30%; margin-left: 80%;}}
   @keyframes blink{50%{border-color:transparent;}}
-  .content { text-align: center; max-width: 760px; width: 100%; padding: 24px; position: relative; z-index: 2; }
-  .o_messages { position: relative; height: 90px; }
-  .o_start_trial_message { position: absolute; left: 0; right: 0; top: 10px; opacity: 0; font-size: 1.6rem; font-weight: 600; line-height: 1.4; }
+  .content { text-align: center; max-width: 900px; width: 100%; padding: 24px; position: relative; z-index: 2; }
+  .o_messages { position: relative; height: 130px; }
+  .o_start_trial_message { position: absolute; left: 0; right: 0; top: 20px; opacity: 0; font-size: 2.6rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.5px; }
   .o_typewrite_wrap { border-right-color: currentColor !important; }
-  #error { position: relative; z-index: 2; text-align: center; max-width: 520px; padding: 24px; }
-  #error p { font-size: 1.05rem; line-height: 1.6; white-space: pre-line; }
-  .retry { display: inline-block; margin-top: 1rem; color: #fff; background: #714B67; padding: .55rem 1.6rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: .9rem; }
+  .o_start_trial_final_message { display: none; }
+  #error { position: relative; z-index: 2; text-align: center; max-width: 560px; padding: 24px; }
+  #error p { font-size: 1.15rem; line-height: 1.6; white-space: pre-line; }
+  .retry { display: inline-block; margin-top: 1rem; color: #fff; background: #714B67; padding: .6rem 1.8rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: .95rem; }
   .retry:hover { background: #5d3a52; }
 </style>
 </head>
@@ -231,11 +232,11 @@ _PROGRESS_PAGE = """<!DOCTYPE html>
   <div class="content">
     <div class="o_messages">
       <div class="o_start_trial_message" data-delay="400" data-duration="2000">Creating your database&hellip;</div>
-      <div class="o_start_trial_message" data-delay="500" data-duration="3200" data-has-typewrite="1">Installing <span class="o_typewrite" data-apps="__APPS_JSON__"><span class="o_typewrite_wrap"><span class="o_typewrite_content"></span></span></span></div>
+      <div class="o_start_trial_message" data-delay="500" data-duration="3600" data-has-typewrite="1">Installing <span class="o_typewrite" data-apps="__APPS_JSON__"><span class="o_typewrite_wrap"><span class="o_typewrite_content"></span></span></span></div>
       <div class="o_start_trial_message" data-delay="400" data-duration="2000">Setting up your workspace&hellip;</div>
       <div class="o_start_trial_message" data-delay="400" data-duration="2000">Almost there&hellip;</div>
     </div>
-    <div class="o_start_trial_final_message" style="display:none">Your database is ready!</div>
+    <div class="o_start_trial_final_message">Your database is ready!</div>
   </div>
   <div class="o_pyro" style="opacity:0;display:none"></div>
   <div id="error" style="display:none">
@@ -243,8 +244,9 @@ _PROGRESS_PAGE = """<!DOCTYPE html>
     <a class="retry" href="#" onclick="window.location.reload();return false;">Try again</a>
   </div>
 <script>
-  // Faithful port of odoo.com's TrialLoadingScreen interaction and
-  // trial_redirect polling (openerp_enterprise/start_trial).
+  // Faithful port of odoo.com's TrialLoadingScreen interaction
+  // (openerp_enterprise/start_trial/loading_screen.js) and its
+  // trial_redirect.js polling, mapped onto /demo/status.
   var statusUrl = __STATUS_URL__;
   var enterUrl = __ENTER_URL__;
   var body = document.body;
@@ -331,12 +333,8 @@ _PROGRESS_PAGE = """<!DOCTYPE html>
       }, duration);
     }, delay);
   }
-  function trialBuilt() {
-    if (isCompleted) { return; }
-    isCompleted = true;
-    fadeBg();
-  }
-  // ---- trial_redirect polling, mapped on /demo/status ----
+  function onTrialBuilt() { isCompleted = true; }
+  // ---- trial_redirect.js polling (min 5s on screen, exp backoff) ----
   var started = new Date().getTime();
   var MIN_MS = 5000;
   var retryCount = -1;
@@ -348,7 +346,7 @@ _PROGRESS_PAGE = """<!DOCTYPE html>
   }
   function redirect(url) {
     var delay = MIN_MS - (new Date().getTime() - started);
-    trialBuilt();
+    onTrialBuilt();
     pyroAnimate(4000);
     setTimeout(function () { window.location.href = url; }, Math.max(delay, 0));
   }
