@@ -12,18 +12,30 @@ from odoo.addons.odoo_com_my.mirror.fetcher import (
     reflect_local_login,
     rewrite_html,
 )
-from odoo.addons.web.controllers.home import Home
+from odoo.addons.auth_signup.controllers.main import AuthSignupHome
 from odoo.addons.web.controllers.session import Session
 
 
 _SIGNUP_TEMPLATE = Path(__file__).resolve().parent.parent / "data" / "signup_page.html"
 _NAV_HIDE_CSS = "<style>header,nav,.o_main_nav,.navbar,.o_header{display:none!important}</style>"
 
-_LOGIN_ERROR_ALERT = (
-    '<div class="alert alert-danger clearfix text-center" role="alert" '
-    'style="margin: 0 auto 16px; max-width: 400px;">'
-    "Wrong login or password. Please try again.</div>"
-)
+def _signup_error_alert(message):
+    escaped = (
+        str(message)
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
+    return (
+        '<div class="alert alert-danger clearfix text-center" role="alert" '
+        'style="margin: 0 auto 16px; max-width: 400px;">'
+        + escaped
+        + "</div>"
+    )
+
+
+_LOGIN_ERROR_ALERT = _signup_error_alert("Wrong login or password. Please try again.")
 
 
 def _inject_login_error(body):
@@ -121,12 +133,13 @@ class OdooComSession(Session):
         return request.redirect(redirect or "/", 303)
 
 
-class OdooComLoginMirror(Home):
-    """odoo.com login layout, also after a failed sign-in attempt.
+class OdooComLoginMirror(AuthSignupHome):
+    """odoo.com login AND signup layouts, also after failed attempts.
 
-    Overrides web_login (GET and POST): the sign-in page is odoo.com's own,
-    posted back to this server; a wrong password re-renders that same page
-    with an error banner instead of Odoo's plain backend template.
+    Overrides web_login and web_auth_signup: the auth pages are odoo.com's
+    own, posted back to this server; failures (wrong password, already
+    registered email, mismatched passwords, ...) re-render those same pages
+    with an error banner instead of Odoo's plain backend templates.
     """
 
     @http.route(website=True, auth="public", sitemap=False, multilang=False)
@@ -167,13 +180,22 @@ class OdooComLoginMirror(Home):
             ],
         )
 
-    @http.route("/web/signup", type="http", auth="public", methods=["GET"], website=True, sitemap=False, multilang=False)
-    def signup_get_mirror(self, **kwargs):
-        """odoo.com signup layout (saved page), POST handled by auth_signup."""
-        from odoo.addons.auth_signup.controllers.main import AuthSignupHome
-
+    @http.route(website=True, auth="public", sitemap=False, multilang=False)
+    def web_auth_signup(self, redirect=None, **kwargs):
         if kwargs.get("native"):
-            return AuthSignupHome().web_auth_signup(**kwargs)
+            return super().web_auth_signup(redirect=redirect, **kwargs)
+        if request.httprequest.method == "GET":
+            styled = self._styled_signup()
+            return styled if styled is not None else super().web_auth_signup(redirect=redirect, **kwargs)
+        response = super().web_auth_signup(redirect=redirect, **kwargs)
+        if getattr(response, "template", None) == "auth_signup.signup":
+            error = ((getattr(response, "qcontext", None) or {}).get("error")) or ""
+            styled = self._styled_signup(error=error)
+            if styled is not None:
+                return styled
+        return response
+
+    def _styled_signup(self, error=""):
         try:
             body = _SIGNUP_TEMPLATE.read_bytes()
             body = rewrite_html(body, request.httprequest.url_root)
@@ -187,10 +209,17 @@ class OdooComLoginMirror(Home):
                 text,
                 count=1,
             )
+            if error:
+                text = re.sub(
+                    r'(<form\b[^>]*class="[^"]*oe_signup_form[^"]*"[^>]*>)',
+                    r"\1" + _signup_error_alert(error),
+                    text,
+                    count=1,
+                )
             text = text.replace("</body>", _SIGNUP_BUTTON_GUARD + "</body>", 1)
             body = text.encode("utf-8")
         except Exception:
-            return AuthSignupHome().web_auth_signup(**kwargs)
+            return None
         return request.make_response(
             body,
             headers=[

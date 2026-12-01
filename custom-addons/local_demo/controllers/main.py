@@ -12,7 +12,7 @@ from odoo import SUPERUSER_ID, api, http
 from odoo.http import request
 from odoo.http.session import logout as clear_session
 
-from odoo.addons.web.controllers.home import Home
+from odoo.addons.auth_signup.controllers.main import AuthSignupHome
 from odoo.addons.web.controllers.session import Session
 from odoo.addons.website.controllers.main import Website
 
@@ -574,13 +574,14 @@ class LocalDemoSession(Session):
         return request.redirect(redirect or "/", 303)
 
 
-class LocalDemoLogin(Home):
-    """odoo.com login layout for every database on this demo site.
+class LocalDemoLogin(AuthSignupHome):
+    """odoo.com login and signup layouts for every database on this demo site.
 
-    Overrides web_login (GET and POST): the sign-in page is the same saved
-    odoo.com page the main mirror uses, and a failed attempt is re-rendered
-    with that same layout plus an error banner — instead of falling back to
-    the plain backend login template.
+    Overrides web_login/web_auth_signup: the auth pages are the same saved
+    odoo.com pages the main mirror uses, on the happy path AND on failed
+    attempts (wrong password, already registered email, ...), which the
+    standard controllers would otherwise re-render with the plain backend
+    templates.
     """
 
     # Keep website=True/auth="public": the website module extends web_login
@@ -612,6 +613,21 @@ class LocalDemoLogin(Home):
         response = super().web_login(redirect=redirect, **kw)
         if getattr(response, "template", None) == "web.login":
             styled = _styled_login_response(redirect or "", error=True)
+            if styled is not None:
+                return styled
+        return response
+
+    @http.route(website=True, auth="public", sitemap=False)
+    def web_auth_signup(self, redirect=None, **kw):
+        if kw.get("native") or request.httprequest.args.get("native"):
+            return super().web_auth_signup(redirect=redirect, **kw)
+        if request.httprequest.method == "GET":
+            styled = _styled_signup_response()
+            return styled if styled is not None else super().web_auth_signup(redirect=redirect, **kw)
+        response = super().web_auth_signup(redirect=redirect, **kw)
+        if getattr(response, "template", None) == "auth_signup.signup":
+            error = ((getattr(response, "qcontext", None) or {}).get("error")) or ""
+            styled = _styled_signup_response(error=error)
             if styled is not None:
                 return styled
         return response
@@ -747,6 +763,130 @@ def _styled_login_response(redirect="", error=False):
         headers=[
             ("Content-Type", "text/html; charset=utf-8"),
             ("X-Odoo-Mirror", "odoo.com-login"),
+            ("Cache-Control", "no-store"),
+        ],
+    )
+
+
+# --- odoo.com-style signup on the demo site --------------------------------
+
+# Same source as the main mirror: its saved odoo.com signup page and the
+# fetcher's HTML rewriter. The fetcher is loaded by file path because
+# importing odoo_com_my's package pulls in enterprise-only modules.
+_ODOO_COM_SIGNUP_PAGE = (
+    Path(__file__).resolve().parent.parent.parent
+    / "odoo_com_my" / "data" / "signup_page.html"
+)
+
+
+def _load_mirror_fetcher():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "odoo_com_my_fetcher",
+        Path(__file__).resolve().parent.parent.parent
+        / "odoo_com_my" / "mirror" / "fetcher.py",
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+_CAPTCHA_REMOTE_SCRIPT_RE = re.compile(
+    r'<script[^>]+src="https://challenges\.cloudflare\.com/[^"]*"[^>]*>\s*</script>',
+    re.I,
+)
+_CAPTCHA_WIDGET_RE = re.compile(
+    r'<div[^>]+class="[^"]*(?:cf-turnstile|g-recaptcha)[^"]*"[^>]*>\s*</div>',
+    re.I,
+)
+_CAPTCHA_INPUT_RE = re.compile(r'<input[^>]+name="turnstile_captcha"[^>]*>', re.I)
+
+# odoo.com's signup page has a single password box; its scripts copy the
+# value into the confirm_password field auth_signup validates.
+_SIGNUP_CONFIRM_INPUT = '<input type="hidden" name="confirm_password"/>'
+
+_SIGNUP_BUTTON_GUARD = """<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var form = document.querySelector('form.oe_signup_form') || document.querySelector('form');
+  if (!form) return;
+  form.setAttribute('action', '/web/signup');
+  form.removeAttribute('data-captcha');
+  var btn = form.querySelector('button[type="submit"]');
+  if (!btn) return;
+  // odoo.com's own click handler calls Cloudflare Turnstile, which cannot
+  // run on this local mirror; a fresh button drops that dead handler.
+  var fresh = btn.cloneNode(true);
+  btn.parentNode.replaceChild(fresh, btn);
+  fresh.addEventListener('click', function (ev) {
+    ev.preventDefault();
+    var pw = form.querySelector('input[name="password"]');
+    var cpw = form.querySelector('input[name="confirm_password"]');
+    if (pw && cpw) { cpw.value = pw.value; }
+    form.submit();
+  });
+});
+</script>
+"""
+
+
+def _signup_error_alert(message):
+    escaped = (
+        str(message)
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
+    return (
+        '<div class="alert alert-danger clearfix text-center" role="alert" '
+        'style="margin: 0 auto 16px; max-width: 400px;">'
+        + escaped
+        + "</div>"
+    )
+
+
+def _styled_signup_response(error=""):
+    """The main mirror's saved odoo.com signup page, posting to this DB."""
+    try:
+        fetcher = _load_mirror_fetcher()
+        body = _ODOO_COM_SIGNUP_PAGE.read_bytes()
+        body = fetcher.rewrite_html(body, request.httprequest.url_root)
+        body = _inject_login_csrf(body, request.csrf_token())
+        text = body.decode("utf-8", errors="replace")
+        text = _CAPTCHA_REMOTE_SCRIPT_RE.sub("", text)
+        text = _CAPTCHA_WIDGET_RE.sub("", text)
+        text = _CAPTCHA_INPUT_RE.sub("", text)
+        text = re.sub(r' data-captcha="(signup|login)"', "", text)
+        text = re.sub(r"<header\b[^>]*>.*?</header>", "", text, flags=re.S | re.I)
+        text = re.sub(r"<nav\b[^>]*>.*?</nav>", "", text, flags=re.S | re.I)
+        if "</head>" in text:
+            text = text.replace("</head>", _NAV_HIDE_CSS + "</head>", 1)
+        else:
+            text = _NAV_HIDE_CSS + text
+        text = re.sub(
+            r'(<input\b[^>]*name="password"[^>]*>)',
+            r"\1" + _SIGNUP_CONFIRM_INPUT,
+            text,
+            count=1,
+        )
+        if error:
+            text = re.sub(
+                r'(<form\b[^>]*class="[^"]*oe_signup_form[^"]*"[^>]*>)',
+                r"\1" + _signup_error_alert(error),
+                text,
+                count=1,
+            )
+        text = text.replace("</body>", _SIGNUP_BUTTON_GUARD + "</body>", 1)
+        body = text.encode("utf-8")
+    except Exception:
+        _logger.exception("local_demo: styled signup page failed")
+        return None
+    return request.make_response(
+        body,
+        headers=[
+            ("Content-Type", "text/html; charset=utf-8"),
+            ("X-Odoo-Mirror", "odoo.com-signup"),
             ("Cache-Control", "no-store"),
         ],
     )
