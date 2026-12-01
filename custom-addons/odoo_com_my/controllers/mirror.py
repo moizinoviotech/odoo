@@ -173,8 +173,19 @@ class OdooComMirror(http.Controller):
             if "css" in ctype:
                 body = _rewrite_css_urls(body)
             return request.make_response(body, headers=[("Content-Type", ctype)])
-        except urllib.error.URLError:
-            return request.not_found()
+        except Exception:
+            # Offline (or upstream down): never leave a broken image on the
+            # page - answer with a transparent 1x1 placeholder so the
+            # mirror stays fully usable without internet. The real asset is
+            # cached automatically on the next online visit.
+            placeholder = (
+                b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01"
+                b"\x08\x06\x00\x00\x00\x1f\x15\xc4\x89\x00\x00\x00\rIDATx\x9cc````"
+                b"\x00\x00\x00\x05\x00\x01\xa5\xf6E@\x00\x00\x00\x00IEND\xaeB`\x82"
+            )
+            return request.make_response(
+                placeholder, headers=[("Content-Type", "image/png")]
+            )
 
     @http.route("/_static/<path:subpath>", type="http", auth="public", sitemap=False)
     def docs_static(self, subpath, **kwargs):

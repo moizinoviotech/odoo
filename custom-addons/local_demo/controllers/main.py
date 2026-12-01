@@ -197,8 +197,11 @@ _PROGRESS_PAGE = """<!DOCTYPE html>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Odoo</title>
-<link href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600&amp;display=swap" rel="stylesheet"/>
 <style>
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 300; font-display: swap; src: url("/local_demo/static/src/fonts/Inter-300.ttf") format("truetype"); }
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("/local_demo/static/src/fonts/Inter-400.ttf") format("truetype"); }
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("/local_demo/static/src/fonts/Inter-500.ttf") format("truetype"); }
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("/local_demo/static/src/fonts/Inter-600.ttf") format("truetype"); }
   html, body { height: 100%; margin: 0; }
   body.loading-screen {
     min-height: 100vh;
@@ -1130,6 +1133,7 @@ class LocalDemo(http.Controller):
         key = (key or "").strip()
         _, _owner, _apps, saved_key = registry_entry(dbname)
         if key and saved_key and hmac.compare_digest(key, saved_key):
+            request.session.db = dbname
             return _auto_enter(dbname, apps)
         # Bind the anonymous session to this database so the login page and
         # everything after it routes here (two DBs match the trial host's
