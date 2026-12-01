@@ -70,8 +70,7 @@ def _next_slots(count=6):
 
 
 def _page(title, body_html):
-    return f"""<!DOCTYPE html>
-<html lang="en">
+    return f"""<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -142,6 +141,39 @@ document.addEventListener('DOMContentLoaded', function () {{
 </script>"""
 
 
+def _advisor_shell(slug, content_html):
+    """Render content inside the mirrored odoo.com appointment page (real
+    navbar, footer, fonts and CSS) so local pages look exactly like
+    odoo.com. Returns None when the shell is unavailable."""
+    try:
+        from odoo.addons.odoo_com_my.mirror.fetcher import get_mirror_page
+
+        shell, _ctype = get_mirror_page(
+            f"/appointment/{slug}", "", request.httprequest.url_root
+        )
+        text = shell.decode("utf-8", errors="replace")
+        anchor = text.find('id="wrap"')
+        if anchor > 0:
+            tag_end = text.find(">", anchor)
+            text = text[:tag_end + 1] + content_html + text[tag_end + 1:]
+        else:
+            text = text.replace("</body>", content_html + "</body>", 1)
+        reveal = (
+            "<script>document.addEventListener('DOMContentLoaded',function(){"
+            "var t=0;var i=setInterval(function(){"
+            "document.querySelectorAll('.o_appointment_info_loading')"
+            ".forEach(function(e){e.classList.remove('o_appointment_info_loading')});"
+            "if(++t>10){clearInterval(i)}},800)});</script>"
+        )
+        text = text.replace("</body>", reveal + "</body>", 1)
+        return request.make_response(
+            text.encode("utf-8"),
+            headers=[("Content-Type", "text/html; charset=utf-8")],
+        )
+    except Exception:
+        return None
+
+
 class AdvisorBooking(http.Controller):
     @http.route(
         "/appointment/<slug>/info",
@@ -152,12 +184,45 @@ class AdvisorBooking(http.Controller):
         sitemap=False,
     )
     def info(self, slug, date_time="", duration=str(_DURATION_MIN), **kw):
+        """Booking form rendered inside odoo.com's own appointment page
+        shell (mirrored navbar/footer/design), so it looks exactly like
+        the real odoo.com booking flow."""
         title = _slug_title(slug)
         try:
             when = datetime.strptime(date_time, "%Y-%m-%d %H:%M:%S")
             when_label = when.strftime("%A, %B %d, %Y at %H:%M")
         except (TypeError, ValueError):
             when_label = date_time or "To be scheduled"
+
+        form_html = f"""
+<div style="max-width:640px;margin:2.5rem auto;padding:0 1rem" id="local_booking_form">
+  <h1 class="mb-1" style="font-size:1.6rem">Book your meeting</h1>
+  <p class="text-muted mb-4">{title} - 60 minutes, online</p>
+  <div class="mb-4 p-3 rounded" style="background:#f1f0f4;font-weight:600">&#128197; {when_label}</div>
+  <form method="post" action="/appointment/{slug}/submit" class="o_appointment_form">
+    <input type="hidden" name="date_time" value="{date_time}"/>
+    <input type="hidden" name="duration" value="{duration}"/>
+    <div class="mb-3">
+      <label class="form-label fw-bold">Full name</label>
+      <input class="form-control" name="name" required="required" placeholder="John Doe"/>
+    </div>
+    <div class="mb-3">
+      <label class="form-label fw-bold">Email</label>
+      <input class="form-control" name="email" type="email" required="required" placeholder="name@company.com"/>
+    </div>
+    <div class="mb-4">
+      <label class="form-label fw-bold">Phone</label>
+      <input class="form-control" name="phone" placeholder="+1 555 123 4567"/>
+    </div>
+    <button class="btn btn-primary btn-lg w-100" style="background:#714B67;border-color:#714B67"
+            type="submit">Confirm Booking</button>
+  </form>
+</div>"""
+
+        shell = _advisor_shell(slug, form_html)
+        if shell is not None:
+            return shell
+        # Fallback: plain card if the shell is unavailable.
         body = f"""
 <h1>Book your meeting</h1>
 <p class="sub">{title} - 60 minutes with an Odoo advisor</p>
@@ -221,6 +286,21 @@ class AdvisorBooking(http.Controller):
         _send_confirmation(email, name, slug, date_time, booking_id)
         title = _slug_title(slug)
         ics_url = f"/appointment/{slug}/ics?booking={booking_id}"
+        confirm_html = f"""
+<div style="max-width:640px;margin:3rem auto;padding:0 1rem;text-align:center" id="local_booking_done">
+  <div style="font-size:3rem">&#9989;</div>
+  <h1 class="mt-2" style="font-size:1.7rem">You're booked!</h1>
+  <p class="text-muted">An Odoo advisor will meet you online.</p>
+  <div class="my-4 p-3 rounded" style="background:#f1f0f4;font-weight:600">&#128197; {date_time}</div>
+  <p class="text-muted">Advisor page: {title}<br/>Booking reference: <b>{booking_id}</b></p>
+  <p style="color:#198754;font-weight:600">A confirmation email is on its way to {email}.</p>
+  <a class="btn btn-primary btn-lg w-100" style="background:#714B67;border-color:#714B67"
+     href="{ics_url}">Add to your calendar (.ics)</a>
+  <p class="mt-4"><a href="/" style="color:#714B67;font-weight:600;text-decoration:none">&larr; Back to odoo.com</a></p>
+</div>"""
+        shell = _advisor_shell(slug, confirm_html)
+        if shell is not None:
+            return shell
         body = f"""
 <h1>You're booked!</h1>
 <p class="sub">An Odoo advisor will meet you online.</p>
