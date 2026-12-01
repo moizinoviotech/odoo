@@ -487,6 +487,19 @@ class OdooComPortalMirror(CustomerPortal):
             target = f"http://{dbname}.localhost:8070/demo/enter?domain={dbname}"
             if apps:
                 target += f"&apps={apps}"
+            # The trial owner (logged in here with the creation email)
+            # enters without a second login, like odoo.com Connect.
+            key = entry.get("enter_key", "") if isinstance(entry, dict) else ""
+            owner = entry.get("email", "") if isinstance(entry, dict) else ""
+            user = request.env.user
+            if (
+                key
+                and owner
+                and user
+                and not user._is_public()
+                and (user.email or "").strip().lower() == owner
+            ):
+                target += f"&key={key}"
             return request.redirect(target, local=False)
         if dbname == "odoo":
             # This server itself.

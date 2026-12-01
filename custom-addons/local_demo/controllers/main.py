@@ -1,6 +1,8 @@
 import hashlib
+import hmac
 import logging
 import re
+import secrets
 import threading
 from pathlib import Path
 from urllib.parse import urlencode
@@ -19,6 +21,7 @@ from odoo.addons.website.controllers.main import Website
 from odoo.addons.local_demo.models.trial_cleanup import (
     record_trial_creation,
     registry_entry,
+    update_trial_enter_key,
 )
 
 _logger = logging.getLogger(__name__)
@@ -139,61 +142,58 @@ _PROGRESS_PAGE = """<!DOCTYPE html>
   body {
     margin: 0;
     font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background:
-      radial-gradient(1200px 700px at 20% -10%, rgba(162, 70, 137, .55), transparent 60%),
-      radial-gradient(1000px 600px at 110% 110%, rgba(210, 63, 100, .35), transparent 55%),
-      linear-gradient(160deg, #2a1a27 0%, #221722 45%, #1a1218 100%);
-    color: #fff;
+    background: #fff;
+    color: #212529;
     display: flex; align-items: center; justify-content: center;
-    overflow: hidden;
   }
   .wrap { text-align: center; padding: 2rem; max-width: 560px; width: 100%; }
-  /* Odoo dots logo, like odoo.com's trial progress animation */
-  .logo { display: flex; gap: 18px; justify-content: center; margin-bottom: 3.2rem; }
-  .logo span {
-    width: 26px; height: 26px; border-radius: 7px;
-    animation: bounce 1.15s cubic-bezier(.45,.05,.55,.95) infinite;
-    box-shadow: 0 6px 18px rgba(0,0,0,.35);
+  /* Odoo logo lockup: the four brand dots + wordmark */
+  .logo { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 3rem; }
+  .dots { display: flex; gap: 10px; }
+  .dots span {
+    width: 22px; height: 22px; border-radius: 6px;
+    animation: wave 1.2s ease-in-out infinite;
   }
-  .logo span:nth-child(1) { background: #a24689; animation-delay: 0s; }
-  .logo span:nth-child(2) { background: #d13f64; animation-delay: .12s; }
-  .logo span:nth-child(3) { background: #f1662f; animation-delay: .24s; }
-  .logo span:nth-child(4) { background: #f8a633; animation-delay: .36s; }
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0) scale(1); }
-    35%      { transform: translateY(-22px) scale(1.04); }
-    70%      { transform: translateY(3px) scale(.97); }
+  .dots span:nth-child(1) { background: #a24689; animation-delay: 0s; }
+  .dots span:nth-child(2) { background: #d13f64; animation-delay: .1s; }
+  .dots span:nth-child(3) { background: #f1662f; animation-delay: .2s; }
+  .dots span:nth-child(4) { background: #f8a633; animation-delay: .3s; }
+  @keyframes wave {
+    0%, 100% { transform: translateY(0); }
+    40%      { transform: translateY(-12px); }
+    70%      { transform: translateY(2px); }
   }
-  h1 { font-size: 1.55rem; font-weight: 600; margin: 0 0 .6rem; letter-spacing: .2px; min-height: 2.2rem; transition: opacity .35s ease; }
-  p.sub { color: rgba(255,255,255,.62); margin: 0 0 2.4rem; font-size: .95rem; }
+  .wordmark { font-size: 2.4rem; font-weight: 700; color: #714B67; letter-spacing: -1.5px; }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 .5rem; min-height: 2.2rem; transition: opacity .35s ease; color: #212529; }
+  p.sub { color: #6c757d; margin: 0 0 2.2rem; font-size: .95rem; }
   .bar {
-    height: 6px; width: 300px; max-width: 78vw; margin: 0 auto;
-    background: rgba(255,255,255,.14); border-radius: 999px; overflow: hidden;
-    position: relative;
+    height: 5px; width: 320px; max-width: 80vw; margin: 0 auto;
+    background: #ece5ea; border-radius: 999px; overflow: hidden; position: relative;
   }
   .bar::after {
     content: ""; position: absolute; inset: 0; width: 40%; border-radius: 999px;
-    background: linear-gradient(90deg, #a24689, #d13f64, #f1662f);
-    animation: slide 1.4s ease-in-out infinite;
+    background: linear-gradient(90deg, #714B67, #a24689, #d13f64);
+    animation: slide 1.3s ease-in-out infinite;
   }
   @keyframes slide {
     0%   { left: -40%; }
     100% { left: 100%; }
   }
   .fade { opacity: 0; }
-  .err { color: #ff8f8f; }
+  .err { color: #dc3545; }
   .retry {
     display: inline-block; margin-top: 1.4rem; color: #fff;
-    background: #714B67; padding: .55rem 1.4rem; border-radius: 6px;
+    background: #714B67; padding: .55rem 1.6rem; border-radius: 6px;
     text-decoration: none; font-weight: 600; font-size: .9rem;
   }
-  .retry:hover { background: #83597d; }
+  .retry:hover { background: #5d3a52; }
 </style>
 </head>
 <body>
   <div class="wrap" id="wrap">
     <div class="logo" id="logo">
-      <span></span><span></span><span></span><span></span>
+      <div class="dots"><span></span><span></span><span></span><span></span></div>
+      <div class="wordmark">odoo</div>
     </div>
     <h1 id="title">Creating your database&hellip;</h1>
     <p class="sub" id="sub">This will only take a few seconds</p>
@@ -204,10 +204,10 @@ _PROGRESS_PAGE = """<!DOCTYPE html>
   var enterUrl = __ENTER_URL__;
   var title = document.getElementById("title");
   var steps = [
-    "Creating your database\\u2026",
-    "Installing your apps\\u2026",
-    "Setting up your workspace\\u2026",
-    "Almost there\\u2026"
+    "Creating your database…",
+    "Installing your apps…",
+    "Setting up your workspace…",
+    "Almost there…"
   ];
   var step = 0;
   var stepTimer = setInterval(function () {
@@ -225,7 +225,7 @@ _PROGRESS_PAGE = """<!DOCTYPE html>
       if (data.status === "ready") {
         clearInterval(stepTimer);
         title.textContent = "Your database is ready!";
-        document.getElementById("sub").textContent = "Taking you there now\\u2026";
+        document.getElementById("sub").textContent = "Taking you there now…";
         setTimeout(function () { window.location = enterUrl; }, 500);
         return;
       }
@@ -418,7 +418,7 @@ def _build_trial_db(dbname, wanted, name, company, email, apps=""):
                 wanted.add("payment_demo")
             _install_modules_blocking(dbname, wanted)
         _ensure_localhost_alias(dbname)
-        record_trial_creation(dbname, email, apps)
+        record_trial_creation(dbname, email, apps, enter_key=state.get("enter_key", ""))
         _post_setup(dbname, name=name, company=company, email=email)
         state["status"] = "ready"
         _logger.info("local_demo: trial database %s ready", dbname)
@@ -531,6 +531,25 @@ def _login_and_redirect(dbname, apps):
     from urllib.parse import quote
 
     return request.redirect(f"/web/login?redirect={quote(landing, safe='')}")
+
+
+def _auto_enter(dbname, apps):
+    """Open a trial for the person who just created it (valid one-time key
+    already checked by the caller): authenticate as the trial admin and go
+    straight to the first screen, like odoo.com does."""
+    registry = odoo.modules.registry.Registry(dbname)
+    with registry.cursor() as cr:
+        env = api.Environment(cr, None, {})
+        credential = {"login": "admin", "password": "admin", "type": "password"}
+        from odoo.http.session import authenticate, save_session
+
+        authenticate(request.session, env, credential)
+        save_session(request, env)
+        request.session.db = dbname
+        env = api.Environment(cr, request.session.uid, env.context)
+        selected = [a.strip() for a in (apps or "").split(",") if a.strip()]
+        landing = _landing_url(env, selected)
+    return request.redirect(landing)
 
 
 _TAKEN_PAGE = """<!DOCTYPE html>
@@ -918,7 +937,7 @@ class LocalDemo(http.Controller):
             # Like odoo.com's submit-trial: a domain already claimed by
             # someone else's trial cannot be taken. Re-entering your own
             # trial with the same email is allowed.
-            _, owner, _apps = registry_entry(dbname)
+            _, owner, _apps, _key = registry_entry(dbname)
             if owner and (email or "").strip().lower() != owner:
                 return _taken_domain_page(domain)
             _TRIAL_BUILDS.setdefault(dbname, {"status": "ready"})
@@ -928,16 +947,31 @@ class LocalDemo(http.Controller):
         if prev and prev.get("status") == "error":
             _TRIAL_BUILDS.pop(dbname, None)
         if dbname not in _TRIAL_BUILDS:
-            _TRIAL_BUILDS[dbname] = {"status": "creating"}
+            enter_key = secrets.token_urlsafe(24)
+            _TRIAL_BUILDS[dbname] = {"status": "creating", "enter_key": enter_key}
             wanted = _wanted_modules(apps) or {"website"}
             threading.Thread(
                 target=_build_trial_db,
                 args=(dbname, wanted, name, company, email, apps),
                 daemon=True,
             ).start()
+        else:
+            enter_key = _TRIAL_BUILDS[dbname].get("enter_key") or ""
+            if not enter_key:
+                _, _, _, enter_key = registry_entry(dbname)
+            if not enter_key:
+                enter_key = secrets.token_urlsafe(24)
+                update_trial_enter_key(dbname, enter_key)
+            _TRIAL_BUILDS[dbname]["enter_key"] = enter_key
         status_url = "/demo/status?" + urlencode({"domain": domain})
         enter_url = "/demo/enter?" + urlencode(
-            {"domain": domain, "apps": apps, "name": name, "company": company}
+            {
+                "domain": domain,
+                "apps": apps,
+                "name": name,
+                "company": company,
+                "key": enter_key,
+            }
         )
         import json as _json
 
@@ -956,13 +990,21 @@ class LocalDemo(http.Controller):
         return request.make_json_response(state)
 
     @http.route("/demo/enter", type="http", auth="none", csrf=False, sitemap=False)
-    def enter(self, domain="", apps="", **kw):
+    def enter(self, domain="", apps="", key="", **kw):
         if not _is_local():
             return request.not_found()
         domain = (domain or "").strip().lower()
         dbname = domain
         if not _db_exists(dbname):
             return request.redirect(f"/demo/go?{request.httprequest.query_string.decode()}")
+        # The trial creator arrives with the one-time key that rode along
+        # the creation flow; open the database for them directly, exactly
+        # like odoo.com auto-enters the person who just created a trial.
+        # Everyone else (no key, wrong key) gets the login page.
+        key = (key or "").strip()
+        _, _owner, _apps, saved_key = registry_entry(dbname)
+        if key and saved_key and hmac.compare_digest(key, saved_key):
+            return _auto_enter(dbname, apps)
         # Bind the anonymous session to this database so the login page and
         # everything after it routes here (two DBs match the trial host's
         # dbfilter, so monodb cannot pick one). This grants no access:

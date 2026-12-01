@@ -33,27 +33,48 @@ def _save_registry(data):
         json.dump(data, f)
 
 
-def record_trial_creation(dbname, email="", apps=""):
+def record_trial_creation(dbname, email="", apps="", enter_key=""):
     """Remember when a trial database was created (and by whom), for the
     expiry cron, the taken-domain check and the My Databases page. Older
     entries hold just the creation timestamp as a string; all shapes are
-    read back fine."""
+    read back fine.
+
+    enter_key is a one-time secret handed to whoever just created the
+    trial: /demo/enter with a matching key opens the database without
+    asking for the password (odoo.com auto-enters the trial creator);
+    everyone else gets the login page."""
     data = _load_registry()
     data[dbname] = {
         "created": datetime.utcnow().isoformat(),
         "email": (email or "").strip().lower(),
         "apps": apps or "",
+        "enter_key": enter_key or "",
     }
     _save_registry(data)
 
 
+def update_trial_enter_key(dbname, enter_key):
+    """Rotate (or set) a trial's one-time enter key without touching the
+    creation timestamp."""
+    data = _load_registry()
+    entry = data.get(dbname)
+    if isinstance(entry, dict):
+        entry["enter_key"] = enter_key
+        _save_registry(data)
+
+
 def registry_entry(dbname):
-    """Return (creation_iso_or_None, email_or_empty, apps_or_empty) for a
-    trial database."""
+    """Return (creation_iso_or_None, email_or_empty, apps_or_empty,
+    enter_key_or_empty) for a trial database."""
     raw = _load_registry().get(dbname)
     if isinstance(raw, dict):
-        return raw.get("created", ""), (raw.get("email") or ""), (raw.get("apps") or "")
-    return raw or "", "", ""
+        return (
+            raw.get("created", ""),
+            (raw.get("email") or ""),
+            (raw.get("apps") or ""),
+            (raw.get("enter_key") or ""),
+        )
+    return raw or "", "", "", ""
 
 
 class LocalDemoTrial(models.AbstractModel):
