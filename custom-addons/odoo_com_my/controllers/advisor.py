@@ -105,11 +105,16 @@ def advisor_slots_section(slug):
     """Upcoming slot buttons injected into the mirrored appointment page."""
     title = _slug_title(slug)
     buttons = []
+    btn_style = (
+        "display:block;margin-top:10px;padding:.7rem 1rem;border-radius:6px;"
+        "background:#714B67;color:#fff;font-weight:600;text-decoration:none;"
+        "font-size:.95rem"
+    )
     for dt in _next_slots():
         params = f"date_time={dt.strftime('%Y-%m-%d %H:%M:%S')}&duration={_DURATION_MIN}"
         label = dt.strftime("%A, %B %d - %H:%M")
         buttons.append(
-            f'<a class="btn" style="margin-top:8px" '
+            f'<a style="{btn_style}" '
             f'href="/appointment/{slug}/info?{params}">{label}</a>'
         )
     return f"""
@@ -117,7 +122,24 @@ def advisor_slots_section(slug):
   <h2 style="font-size:1.3rem">Meet an advisor - {title}</h2>
   <p style="color:#6c757d">Pick a time that suits you (60 minutes, online meeting):</p>
   {''.join(buttons)}
-</div>"""
+</div>
+<script>
+// The captured page keeps its content hidden behind a loading state while
+// its availability RPC (which only exists on odoo.com) fails. Reveal the
+// content and drop connection-error toasts so the local slots above show.
+document.addEventListener('DOMContentLoaded', function () {{
+    var tries = 0;
+    var timer = setInterval(function () {{
+        document.querySelectorAll('.o_appointment_info_loading').forEach(function (el) {{
+            el.classList.remove('o_appointment_info_loading');
+        }});
+        document.querySelectorAll('.o_notification, .o_notification_manager').forEach(function (el) {{
+            if (/connection|lost|cors/i.test(el.textContent)) {{ el.remove(); }}
+        }});
+        if (++tries > 10) {{ clearInterval(timer); }}
+    }}, 800);
+}});
+</script>"""
 
 
 class AdvisorBooking(http.Controller):
