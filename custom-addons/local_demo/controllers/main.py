@@ -77,6 +77,67 @@ APP_MODULES = {
     "app_web_studio": "x_enterprise_apps",
 }
 
+# Display names for the loading screen's typewriter (odoo.com types the
+# picked app names while the trial is being built).
+APP_TITLES = {
+    "app_website": "Website",
+    "app_website_sale": "eCommerce",
+    "app_website_blog": "Blog",
+    "app_website_forum": "Forum",
+    "app_website_slides": "eLearning",
+    "app_website_event": "Events",
+    "app_crm": "CRM",
+    "app_sale_management": "Sales",
+    "app_account": "Invoicing",
+    "app_stock": "Inventory",
+    "app_project": "Project",
+    "app_purchase": "Purchase",
+    "app_mrp": "Manufacturing",
+    "app_point_of_sale": "Point of Sale",
+    "app_pos_restaurant": "Restaurant",
+    "app_survey": "Survey",
+    "app_mass_mailing": "Email Marketing",
+    "app_mass_mailing_sms": "SMS Marketing",
+    "app_timesheet_grid": "Timesheets",
+    "app_fleet": "Fleet",
+    "app_maintenance": "Maintenance",
+    "app_repair": "Repair",
+    "app_hr": "Employees",
+    "app_hr_recruitment": "Recruitment",
+    "app_hr_attendance": "Attendances",
+    "app_hr_holidays": "Time Off",
+    "app_hr_expense": "Expenses",
+    "app_helpdesk": "Helpdesk",
+    "app_knowledge": "Knowledge",
+    "app_documents": "Documents",
+    "app_planning": "Planning",
+    "app_approvals": "Approvals",
+    "app_sign": "Sign",
+    "app_sale_subscription": "Subscriptions",
+    "app_sale_renting": "Rental",
+    "app_planning_field_service": "Field Service",
+    "app_appointment": "Appointments",
+    "app_quality_control": "Quality",
+    "app_social": "Social Marketing",
+    "app_hr_appraisal": "Appraisals",
+    "app_hr_payroll": "Payroll",
+    "app_accountant": "Accounting",
+    "app_equity": "Equity",
+    "app_esg": "ESG",
+    "app_web_studio": "Studio",
+}
+
+
+def _trial_app_titles(apps):
+    """App checkbox keys -> display names for the loading typewriter."""
+    titles = []
+    for key in (apps or "").split(","):
+        key = key.strip()
+        if not key:
+            continue
+        titles.append(APP_TITLES.get(key) or key.replace("app_", "").replace("_", " ").title())
+    return titles or ["Odoo"]
+
 # Trial page apps of the "website" category: these open the website
 # configurator; every other app opens its own home screen.
 WEBSITE_APP_KEYS = {
@@ -136,118 +197,182 @@ _PROGRESS_PAGE = """<!DOCTYPE html>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Odoo</title>
+<link href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600&amp;display=swap" rel="stylesheet"/>
 <style>
-  * { box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
-    margin: 0;
-    font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: #fff;
-    color: #212529;
+  html, body { height: 100%; margin: 0; }
+  body.loading-screen {
+    min-height: 100vh;
     display: flex; align-items: center; justify-content: center;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    position: relative; overflow: hidden;
   }
-  .wrap { text-align: center; padding: 2rem; max-width: 560px; width: 100%; }
-  /* Odoo logo lockup: the four brand dots + wordmark */
-  .logo { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 3rem; }
-  .dots { display: flex; gap: 10px; }
-  .dots span {
-    width: 22px; height: 22px; border-radius: 6px;
-    animation: wave 1.2s ease-in-out infinite;
-  }
-  .dots span:nth-child(1) { background: #a24689; animation-delay: 0s; }
-  .dots span:nth-child(2) { background: #d13f64; animation-delay: .1s; }
-  .dots span:nth-child(3) { background: #f1662f; animation-delay: .2s; }
-  .dots span:nth-child(4) { background: #f8a633; animation-delay: .3s; }
-  @keyframes wave {
-    0%, 100% { transform: translateY(0); }
-    40%      { transform: translateY(-12px); }
-    70%      { transform: translateY(2px); }
-  }
-  .wordmark { font-size: 2.4rem; font-weight: 700; color: #714B67; letter-spacing: -1.5px; }
-  h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 .5rem; min-height: 2.2rem; transition: opacity .35s ease; color: #212529; }
-  p.sub { color: #6c757d; margin: 0 0 2.2rem; font-size: .95rem; }
-  .bar {
-    height: 5px; width: 320px; max-width: 80vw; margin: 0 auto;
-    background: #ece5ea; border-radius: 999px; overflow: hidden; position: relative;
-  }
-  .bar::after {
-    content: ""; position: absolute; inset: 0; width: 40%; border-radius: 999px;
-    background: linear-gradient(90deg, #714B67, #a24689, #d13f64);
-    animation: slide 1.3s ease-in-out infinite;
-  }
-  @keyframes slide {
-    0%   { left: -40%; }
-    100% { left: 100%; }
-  }
-  .fade { opacity: 0; }
-  .err { color: #dc3545; }
-  .retry {
-    display: inline-block; margin-top: 1.4rem; color: #fff;
-    background: #714B67; padding: .55rem 1.6rem; border-radius: 6px;
-    text-decoration: none; font-weight: 600; font-size: .9rem;
-  }
+  .bg-white { background: #FFFFFF; color: #212529; }
+  .bg-900 { --background-color: #111827; --color: #FFFFFF; background-color: #111827 !important; color: #FFFFFF; }
+.loading-screen{min-height: 100%; transition: background 1.5s ease;}
+  .loading-screen .o_typewrite_wrap{border-right: 0.08em solid black; -webkit-animation: 1s blink step-end infinite; animation: 1s blink step-end infinite;}
+  .loading-screen .o_pyro{position: absolute; top: 0; left: 0; bottom: 0; right: 0; overflow: hidden;}
+  .loading-screen .o_pyro:before, .loading-screen .o_pyro:after{content: ""; width: 4px; height: 4px; position: absolute; border-radius: 100%; box-shadow: 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff; animation: 0.8s o_pyro_explode ease-out infinite backwards, 0.8s o_pyro_gravity ease-in infinite backwards, 4s o_pyro_flowing linear infinite backwards;}
+  .loading-screen .o_pyro:after{animation-delay:1.25s,1.25s,1.25s;animation-duration:1.25s,1.25s,6.25s;}
+  @keyframes o_pyro_explode{to{box-shadow: 11px -298px #ff1a00, 199px -35px #ff3300, -52px -110px #ff4d00, -51px 35px #ff6600, 185px -301px #ff8000, -145px 35px #ff9900, -130px -37px #ffb300, -3px 39px #ffcc00, -1px -24px #ffe600, -63px -241px yellow, 161px 11px #e6ff00, 246px -128px #ccff00, 111px -112px #b3ff00, -53px 64px #99ff00, -5px 19px #80ff00, 99px 42px #66ff00, -120px -320px #4dff00, -9px -363px #33ff00, 106px -390px #1aff00, -28px -411px lime, -169px -26px #00ff1a, 102px -113px #00ff33, 63px -56px #00ff4d, -119px -291px #00ff66, -85px 7px #00ff80, -115px 42px #00ff99, 66px -337px #00ffb3, -68px -142px #00ffcc, -142px -18px #00ffe6, -170px -304px cyan, 180px -62px #00e6ff, -176px -172px #00ccff, 201px -121px #00b3ff, -108px -287px #0099ff, 163px -313px #0080ff, 145px -189px #0066ff, 125px -142px #004dff, -43px -7px #0033ff, -58px -116px #001aff, -164px -28px blue, 55px -225px #1a00ff, -92px -217px #3300ff, -153px -139px #4d00ff, 0px -409px #6600ff, 82px 60px #8000ff, -131px -259px #9900ff, -148px -349px #b300ff, 162px -317px #cc00ff, 10px -394px #e600ff, -165px -20px magenta, 57px -35px #ff00e6, 117px -307px #ff00cc, 144px -366px #ff00b3, -169px -303px #ff0099, 77px -45px #ff0080, -61px 40px #ff0066, 10px -268px #ff004d, 136px -89px #ff0033, 73px -67px #ff001a, -215px -145px red;}}
+  @keyframes o_pyro_gravity{to{transform: translateY(200px); opacity: 0;}}
+  @keyframes o_pyro_flowing{0%, 19.9%{margin-top: 10%; margin-left: 40%;}20%, 39.9%{margin-top: 40%; margin-left: 30%;}40%, 59.9%{margin-top: 20%; margin-left: 70%;}60%, 79.9%{margin-top: 30%; margin-left: 20%;}80%, 99.9%{margin-top: 30%; margin-left: 80%;}}
+  @keyframes blink{50%{border-color:transparent;}}
+  .content { text-align: center; max-width: 760px; width: 100%; padding: 24px; position: relative; z-index: 2; }
+  .o_messages { position: relative; height: 90px; }
+  .o_start_trial_message { position: absolute; left: 0; right: 0; top: 10px; opacity: 0; font-size: 1.6rem; font-weight: 600; line-height: 1.4; }
+  .o_typewrite_wrap { border-right-color: currentColor !important; }
+  #error { position: relative; z-index: 2; text-align: center; max-width: 520px; padding: 24px; }
+  #error p { font-size: 1.05rem; line-height: 1.6; white-space: pre-line; }
+  .retry { display: inline-block; margin-top: 1rem; color: #fff; background: #714B67; padding: .55rem 1.6rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: .9rem; }
   .retry:hover { background: #5d3a52; }
 </style>
 </head>
-<body>
-  <div class="wrap" id="wrap">
-    <div class="logo" id="logo">
-      <div class="dots"><span></span><span></span><span></span><span></span></div>
-      <div class="wordmark">odoo</div>
+<body class="loading-screen bg-white">
+  <div class="content">
+    <div class="o_messages">
+      <div class="o_start_trial_message" data-delay="400" data-duration="2000">Creating your database&hellip;</div>
+      <div class="o_start_trial_message" data-delay="500" data-duration="3200" data-has-typewrite="1">Installing <span class="o_typewrite" data-apps="__APPS_JSON__"><span class="o_typewrite_wrap"><span class="o_typewrite_content"></span></span></span></div>
+      <div class="o_start_trial_message" data-delay="400" data-duration="2000">Setting up your workspace&hellip;</div>
+      <div class="o_start_trial_message" data-delay="400" data-duration="2000">Almost there&hellip;</div>
     </div>
-    <h1 id="title">Creating your database&hellip;</h1>
-    <p class="sub" id="sub">This will only take a few seconds</p>
-    <div class="bar" id="bar"></div>
+    <div class="o_start_trial_final_message" style="display:none">Your database is ready!</div>
+  </div>
+  <div class="o_pyro" style="opacity:0;display:none"></div>
+  <div id="error" style="display:none">
+    <p id="error_detail"></p>
+    <a class="retry" href="#" onclick="window.location.reload();return false;">Try again</a>
   </div>
 <script>
+  // Faithful port of odoo.com's TrialLoadingScreen interaction and
+  // trial_redirect polling (openerp_enterprise/start_trial).
   var statusUrl = __STATUS_URL__;
   var enterUrl = __ENTER_URL__;
-  var title = document.getElementById("title");
-  var steps = [
-    "Creating your database…",
-    "Installing your apps…",
-    "Setting up your workspace…",
-    "Almost there…"
-  ];
-  var step = 0;
-  var stepTimer = setInterval(function () {
-    step = (step + 1) % steps.length;
-    title.classList.add("fade");
-    setTimeout(function () {
-      title.textContent = steps[step];
-      title.classList.remove("fade");
-    }, 350);
-  }, 2600);
-  async function poll() {
-    try {
-      var resp = await fetch(statusUrl, {headers: {"Accept": "application/json"}});
-      var data = await resp.json();
-      if (data.status === "ready") {
-        clearInterval(stepTimer);
-        title.textContent = "Your database is ready!";
-        document.getElementById("sub").textContent = "Taking you there now…";
-        setTimeout(function () { window.location = enterUrl; }, 500);
-        return;
-      }
-      if (data.status === "error") {
-        clearInterval(stepTimer);
-        document.getElementById("logo").style.display = "none";
-        document.getElementById("bar").style.display = "none";
-        title.textContent = "Something went wrong";
-        var sub = document.getElementById("sub");
-        sub.textContent = data.error || "The database could not be created.";
-        sub.className = "sub err";
-        var a = document.createElement("a");
-        a.className = "retry";
-        a.href = "#";
-        a.textContent = "Try again";
-        a.onclick = function () { window.location.reload(); return false; };
-        document.getElementById("wrap").appendChild(a);
-        return;
-      }
-    } catch (e) { /* keep polling */ }
-    setTimeout(poll, 800);
+  var body = document.body;
+  var finalMsg = document.querySelector(".o_start_trial_final_message").textContent;
+  var messages = document.querySelectorAll(".o_start_trial_message");
+  var isCompleted = false;
+
+  function fadeBg() {
+    body.classList.toggle("bg-white");
+    body.classList.toggle("bg-900");
   }
+  function pyroAnimate(pyroDuration) {
+    pyroDuration = pyroDuration || 4000;
+    var pyro = document.querySelector(".o_pyro");
+    pyro.style.opacity = 0;
+    pyro.style.display = "block";
+    var fadeInDuration = 600, fadeOutDuration = 2000;
+    var total = fadeInDuration + pyroDuration + fadeOutDuration;
+    var frames = [
+      { opacity: 1, offset: fadeInDuration / total },
+      { opacity: 1, offset: (fadeInDuration + pyroDuration) / total },
+      { opacity: 0, offset: 1 }
+    ];
+    pyro.animate(frames, { duration: total, fill: "forwards" });
+  }
+  function typeWrite(el) {
+    var typing = {};
+    var apps = JSON.parse(el.dataset.apps);
+    typing.toType = apps.length > 0 ? apps : [finalMsg.trim()];
+    typing.el = el;
+    typing.loopNum = 0;
+    typing.txt = "";
+    typing.isDeleting = false;
+    typing.tick = function () {
+      var i = typing.loopNum % typing.toType.length;
+      var fullTxt = typing.toType[i];
+      if (typing.isDeleting) {
+        typing.txt = fullTxt.substring(0, typing.txt.length - 1);
+      } else {
+        typing.txt = fullTxt.substring(0, typing.txt.length + 1);
+      }
+      el.querySelector(".o_typewrite_content").textContent = typing.txt;
+      var delta = 200 - Math.random() * 100;
+      if (typing.isDeleting) { delta /= 2; }
+      if (!typing.isDeleting && typing.txt === fullTxt) {
+        delta = 1000;
+        typing.isDeleting = true;
+      } else if (typing.isDeleting && typing.txt === "") {
+        typing.isDeleting = false;
+        typing.loopNum++;
+        delta = 500;
+        if (isCompleted || (i === typing.toType.length - 2)) {
+          typing.toType = [finalMsg.trim()];
+        }
+      }
+      setTimeout(function () {
+        if (typing.txt != typing.toType[typing.toType.length - 1]) {
+          typing.tick();
+        }
+      }, delta);
+    };
+    typing.tick();
+  }
+  function showMessage(i) {
+    var message = messages[i % messages.length];
+    var delay = Number(message.dataset.delay) || 0;
+    var duration = Number(message.dataset.duration) || 1000;
+    setTimeout(function () {
+      message.animate(
+        { opacity: 1, transform: "translateY(-20px)" },
+        { duration: 300, fill: "forwards" }
+      );
+      if (message.dataset.hasTypewrite) { fadeBg(); }
+      setTimeout(function () {
+        if (message.dataset.hasTypewrite) {
+          typeWrite(message.querySelector(".o_typewrite"));
+        } else {
+          message.animate(
+            { opacity: 0, transform: "translateY(-30px)" },
+            { duration: 500, fill: "forwards" }
+          );
+          if (!isCompleted) { showMessage(i + 1); }
+        }
+      }, duration);
+    }, delay);
+  }
+  function trialBuilt() {
+    if (isCompleted) { return; }
+    isCompleted = true;
+    fadeBg();
+  }
+  // ---- trial_redirect polling, mapped on /demo/status ----
+  var started = new Date().getTime();
+  var MIN_MS = 5000;
+  var retryCount = -1;
+  function displayError(message) {
+    document.querySelector(".content").style.display = "none";
+    document.getElementById("error_detail").textContent =
+      message || "It seems we couldn't bring your Odoo instance to you.";
+    document.getElementById("error").style.display = "";
+  }
+  function redirect(url) {
+    var delay = MIN_MS - (new Date().getTime() - started);
+    trialBuilt();
+    pyroAnimate(4000);
+    setTimeout(function () { window.location.href = url; }, Math.max(delay, 0));
+  }
+  function poll() {
+    fetch(statusUrl, { headers: { "Accept": "application/json" } })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data.status === "ready") {
+          redirect(enterUrl);
+        } else if (data.status === "error") {
+          displayError(data.error || "");
+        } else {
+          retryCount += 1;
+          setTimeout(poll, 1000 * Math.pow(2, Math.min(retryCount, 4)));
+        }
+      })
+      .catch(function () {
+        retryCount += 1;
+        setTimeout(poll, 1000 * Math.pow(2, Math.min(retryCount, 4)));
+      });
+  }
+  fadeBg();
+  pyroAnimate(4000);
+  showMessage(0);
   poll();
 </script>
 </body>
@@ -977,6 +1102,9 @@ class LocalDemo(http.Controller):
 
         page = _PROGRESS_PAGE.replace("__STATUS_URL__", _json.dumps(status_url))
         page = page.replace("__ENTER_URL__", _json.dumps(enter_url))
+        page = page.replace(
+            "__APPS_JSON__", _json.dumps(_trial_app_titles(apps))
+        )
         return request.make_response(page, headers=[("Content-Type", "text/html")])
 
     @http.route("/demo/status", type="http", auth="none", csrf=False, sitemap=False)
