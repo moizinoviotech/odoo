@@ -344,37 +344,37 @@
                                     <li>
                                         <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/micro-business-1-5-employees-7440">
                                             Micro Business (1-5 employees)
-                                        </a>
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/small-business-6-50-employees-181">
                                             Small Business (6-50 employees)
-                                        </a>
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/midsized-company-51-250-employees-6865">
                                             Midsized company (51-250 employees)
-                                        </a>
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/micro-entreprise-1-5-employes-francais-10498">
                                             Micro entreprise (1-5 employés) - Français
-                                        </a>
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/petite-entreprise-6-50-employes-francais-1481">
                                             Petite entreprise (6-50 employés) - Français
-                                        </a>
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/empresas-pequenas-50-empleados-espanol-7511">
                                             Empresas Pequeñas (&lt;50 empleados) - Español 
-                                        </a>
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/large-company-250-employees-1113">
                                             Large company (250+ employees)
-                                        </a>
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
                                     </li>
                             </ul>
                         </div>

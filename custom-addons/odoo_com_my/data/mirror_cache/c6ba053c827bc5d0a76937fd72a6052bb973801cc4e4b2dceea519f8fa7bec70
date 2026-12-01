@@ -397,7 +397,7 @@
                                                 <li><a class="dropdown-item" href="http://127.0.0.1:8069/slides/all?slide_category=certification">Certifications</a></li>
                                                 <li><a class="dropdown-item" href="http://127.0.0.1:8069/training-events">Training</a></li>
                                                 <li><a class="dropdown-item" href="http://127.0.0.1:8069/blog">Blog</a></li>
-                                                <li><a class="dropdown-item" href="https://www.odoo.fm" target="_blank">Podcast</a></li>
+                                                <li><a class="dropdown-item" href="https://www.odoo.fm" target="_blank">Podcast<span class="visually-hidden"> (Open in new tab)</span></a></li>
                                             </ul>
                                             <div class="o_nav_com_family mt-lg-5">Empower Education</div>
                                             <ul>
@@ -536,37 +536,37 @@
                                     <li>
                                         <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/micro-business-1-5-employees-7440">
                                             Micro Business (1-5 employees)
-                                        </a>
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/small-business-6-50-employees-181">
                                             Small Business (6-50 employees)
-                                        </a>
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/midsized-company-51-250-employees-6865">
                                             Midsized company (51-250 employees)
-                                        </a>
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/micro-entreprise-1-5-employes-francais-10498">
                                             Micro entreprise (1-5 employés) - Français
-                                        </a>
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/petite-entreprise-6-50-employes-francais-1481">
                                             Petite entreprise (6-50 employés) - Français
-                                        </a>
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/empresas-pequenas-50-empleados-espanol-7511">
                                             Empresas Pequeñas (&lt;50 empleados) - Español 
-                                        </a>
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/large-company-250-employees-1113">
                                             Large company (250+ employees)
-                                        </a>
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
                                     </li>
                             </ul>
                         </div>

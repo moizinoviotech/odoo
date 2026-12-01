@@ -491,6 +491,17 @@ def rewrite_html(body: bytes, base_url: str) -> bytes:
     html = html.replace(f"{base}{_ODOO_ORIGIN}", _ODOO_ORIGIN)
     html = re.sub(rf"{re.escape(base)}+", base, html)
     html = _rewrite_extra_media(html, base)
+    # odoo.com adds this accessible hint to every target=_blank dropdown item.
+    html = re.sub(
+        r'(<a[^>]*class="[^"]*dropdown-item[^"]*"[^>]*target="_blank"[^>]*>)'
+        r'(.*?)(</a>)',
+        lambda m: (m.group(0) if "visually-hidden" in m.group(2)
+                   else m.group(1) + m.group(2)
+                   + '<span class="visually-hidden"> (Open in new tab)</span>'
+                   + m.group(3)),
+        html,
+        flags=re.S,
+    )
     html = _align_header_buttons(html)
 
     return html.encode("utf-8")

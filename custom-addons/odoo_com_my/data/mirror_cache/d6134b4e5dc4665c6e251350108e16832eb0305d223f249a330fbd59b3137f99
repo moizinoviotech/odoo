@@ -360,7 +360,7 @@
                                                 <li><a class="dropdown-item" href="http://127.0.0.1:8069/slides/all?slide_category=certification">Certifications</a></li>
                                                 <li><a class="dropdown-item" href="http://127.0.0.1:8069/training-events">Training</a></li>
                                                 <li><a class="dropdown-item" href="http://127.0.0.1:8069/blog">Blog</a></li>
-                                                <li><a class="dropdown-item" href="https://www.odoo.fm" target="_blank">Podcast</a></li>
+                                                <li><a class="dropdown-item" href="https://www.odoo.fm" target="_blank">Podcast<span class="visually-hidden"> (Open in new tab)</span></a></li>
                                             </ul>
                                             <div class="o_nav_com_family mt-lg-5">Empower Education</div>
                                             <ul>

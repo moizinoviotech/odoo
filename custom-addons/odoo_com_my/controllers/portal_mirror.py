@@ -502,14 +502,14 @@ class OdooComPortalMirror(CustomerPortal):
                 target += f"&key={key}"
             return request.redirect(target, local=False)
         if dbname == "odoo":
-            # This server itself.
             if request.session.db == "odoo" and request.session.uid:
                 return request.redirect("/odoo")
             return request.redirect("/web/login")
-        if dbname == "odoo_demo":
-            return request.redirect("http://127.0.0.1:8070/web/login", local=False)
-        if dbname == "odoopc":
-            return request.redirect("http://127.0.0.1:8081/web/login", local=False)
+        if dbname in {"odoo_demo", "odoopc"}:
+            # The demo server signs into any local DB with no password prompt.
+            return request.redirect(
+                f"http://127.0.0.1:8070/demo/backend/{dbname}", local=False
+            )
         return request.not_found()
 
     @http.route("/my/databases", type="http", auth="public", website=True, multilang=False)
@@ -601,7 +601,9 @@ class OdooComPortalMirror(CustomerPortal):
 </div>
 </td>
 <td class="text-start o_database_col_sm"></td>
-<td class="o_database_col_sm d-none d-lg-table-cell"></td>
+<td class="o_database_col_sm d-none d-lg-table-cell">
+<img class="o_database_logo" src="/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fwebsite%2F1%2Flogo%3Funique%3De00425c" loading="lazy" alt=""/>
+</td>
 <td class="text-end o_database_col_sm">
 <form class="oe_connect_form" method="GET" action="{connect}">
 <a class="oe_connect btn btn-primary" href="{connect}"> Connect <i class="fa fa-chevron-right ms-1"></i></a>

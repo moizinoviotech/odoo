@@ -395,7 +395,7 @@
                                                 <li><a class="dropdown-item" href="http://127.0.0.1:8069/slides/all?slide_category=certification">Certifications</a></li>
                                                 <li><a class="dropdown-item" href="http://127.0.0.1:8069/training-events">Training</a></li>
                                                 <li><a class="dropdown-item" href="http://127.0.0.1:8069/blog">Blog</a></li>
-                                                <li><a class="dropdown-item" href="https://www.odoo.fm" target="_blank">Podcast</a></li>
+                                                <li><a class="dropdown-item" href="https://www.odoo.fm" target="_blank">Podcast<span class="visually-hidden"> (Open in new tab)</span></a></li>
                                             </ul>
                                             <div class="o_nav_com_family mt-lg-5">Empower Education</div>
                                             <ul>
@@ -863,11 +863,11 @@
                                                             <div class="dropdown d-grid gap-2">
                                                                 <button class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown">Download</button>
                                                                 <div class="dropdown-menu w-100 text-center">
-                                                                    <a class="dropdown-item" target="_blank" href="https://play.google.com/store/apps/details?id=com.odoo.mobile&amp;hl=en&amp;pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1">Google Play Store</a>
+                                                                    <a class="dropdown-item" target="_blank" href="https://play.google.com/store/apps/details?id=com.odoo.mobile&amp;hl=en&amp;pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1">Google Play Store<span class="visually-hidden"> (Open in new tab)</span></a>
                                                                     <div class="dropdown-divider"></div>
-                                                                    <a class="dropdown-item" target="_blank" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Fmobile%2Fandroid%2Fodoo-latest-release.apk">Download <b>APK</b></a>
+                                                                    <a class="dropdown-item" target="_blank" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Fmobile%2Fandroid%2Fodoo-latest-release.apk">Download <b>APK</b><span class="visually-hidden"> (Open in new tab)</span></a>
                                                                     <div class="dropdown-divider"></div>
-                                                                    <a class="dropdown-item text-wrap" target="_blank" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Fmobile%2Fandroid%2Fodoo-latest-zebra-release.apk">Download <b>APK</b><br/><small>(with Zebra RFID support)</small></a>
+                                                                    <a class="dropdown-item text-wrap" target="_blank" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Fmobile%2Fandroid%2Fodoo-latest-zebra-release.apk">Download <b>APK</b><br/><small>(with Zebra RFID support)</small><span class="visually-hidden"> (Open in new tab)</span></a>
                                                                 </div>
                                                             </div>
                                                         </td>

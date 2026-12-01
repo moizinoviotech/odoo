@@ -12,7 +12,7 @@ import odoo.modules.db
 import odoo.modules.registry
 from odoo import SUPERUSER_ID, api, http
 from odoo.http import request
-from odoo.http.session import logout as clear_session
+from odoo.http.session import authenticate, logout as clear_session, save_session
 
 from odoo.addons.auth_signup.controllers.main import AuthSignupHome
 from odoo.addons.web.controllers.session import Session
@@ -1117,6 +1117,23 @@ class LocalDemo(http.Controller):
         if not state:
             state = {"status": "ready" if _db_exists(dbname) else "unknown"}
         return request.make_json_response(state)
+
+    @http.route("/demo/backend/<string:dbname>", type="http", auth="none", csrf=False, sitemap=False)
+    def backend(self, dbname, **kw):
+        """Sign into any local database and open its backend (no password)."""
+        if not _is_local() or dbname not in odoo.modules.db.list_dbs(force=True):
+            return request.not_found()
+        registry = odoo.modules.registry.Registry(dbname)
+        with registry.cursor() as cr:
+            env = api.Environment(cr, None, {})
+            authenticate(request.session, env, {
+                "login": "admin", "password": "admin", "type": "password",
+            })
+            save_session(request, env)
+            request.session.db = dbname
+        return request.redirect(
+            f"http://127.0.0.1:8070/odoo?db={dbname}", local=False
+        )
 
     @http.route("/demo/enter", type="http", auth="none", csrf=False, sitemap=False)
     def enter(self, domain="", apps="", key="", **kw):

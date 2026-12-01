@@ -187,6 +187,27 @@ class OdooComMirror(http.Controller):
                 placeholder, headers=[("Content-Type", "image/png")]
             )
 
+    @http.route(
+        [
+            "/appointment/micro-business-1-5-employees-7440",
+            "/appointment/small-business-6-50-employees-181",
+            "/appointment/midsized-company-51-250-employees-6865",
+            "/appointment/micro-entreprise-1-5-employes-francais-10498",
+            "/appointment/petite-entreprise-6-50-employes-francais-1481",
+            "/appointment/empresas-pequenas-50-empleados-espanol-7511",
+            "/appointment/large-company-250-employees-1113",
+        ],
+        type="http", auth="public", website=True, sitemap=False, multilang=False,
+    )
+    def appointment_exact(self, **kwargs):
+        """Serve the exact odoo.com appointment page (captured clone)."""
+        response = self._mirror_response(
+            request.httprequest.path,
+            request.httprequest.query_string.decode(),
+        )
+        response.headers["X-Appointment-Exact"] = "1"
+        return response
+
     @http.route("/_static/<path:subpath>", type="http", auth="public", sitemap=False)
     def docs_static(self, subpath, **kwargs):
         """odoo.com documentation CSS/JS lives under /documentation/20.0/_static."""
@@ -238,38 +259,19 @@ class OdooComMirror(http.Controller):
         if "text/html" in ctype:
             if is_trial_path(path):
                 body = localize_trial_page(body.decode("utf-8", errors="replace")).encode("utf-8")
-            # Advisor pages: the captured appointment calendar has no live
-            # slots, so offer upcoming meeting times that link to the local
-            # booking form (see advisor.py).
-            if path.startswith("/appointment/") and "/info" not in path:
-                from odoo.addons.odoo_com_my.controllers.advisor import (
-                    advisor_slots_section,
-                )
-
-                slug = path.rstrip("/").rsplit("/", 1)[-1]
-                text = body.decode("utf-8", errors="replace")
-                section = advisor_slots_section(slug)
-                # Show the slots at the top of the page content, right
-                # under the navbar - no scrolling needed.
-                anchor = text.find('id="wrap"')
-                if anchor > 0:
-                    tag_end = text.find(">", anchor)
-                    text = text[:tag_end + 1] + section + text[tag_end + 1:]
-                else:
-                    footer_at = text.find("<footer")
-                    if footer_at < 0:
-                        footer_at = text.find('id="footer"')
-                    if footer_at > 0:
-                        text = text[:footer_at] + section + text[footer_at:]
-                    else:
-                        text = text.replace("</body>", section + "</body>", 1)
-                body = text.encode("utf-8")
             user = request.env.user
             logged_in = bool(user) and not user._is_public()
             body = reflect_local_login(body, logged_in)
             if logged_in:
                 body = show_local_user(body)
             body = inject_local_csrf(body, request.csrf_token())
+            # odoo.com's Turnstile site key only works on odoo.com; on this
+            # local clone it fails and blocks form submits. Disable it.
+            body = re.sub(
+                rb'"turnstile_site_key":\s*"[^"]*"',
+                b'"turnstile_site_key": ""',
+                body,
+            )
         return request.make_response(
             body,
             headers=[
