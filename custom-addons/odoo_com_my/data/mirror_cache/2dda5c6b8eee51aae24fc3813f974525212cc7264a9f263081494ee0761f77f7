@@ -3016,7 +3016,7 @@
     </form>
 </div>
 <script type="text/javascript">document.querySelector('.o_search_wrapper').hidden = false;</script>
-        <a class="btn btn-primary fw_bold ms-auto d-none d-lg-inline-block" href="https://odoo.com/trial">Try Odoo for FREE</a>
+        <a class="btn btn-primary fw_bold ms-auto d-none d-lg-inline-block" href="http://127.0.0.1:8069/trial">Try Odoo for FREE</a>
     </div>
 </div>
 <div class="o_subheader border-bottom d-flex">
@@ -3591,7 +3591,7 @@ objectives.</p>
     <div class="col-12 col-lg-10">
         <h4><i class="i-o-help me-2"></i>Get Help</h4>
         <div>
-            <a href="https://odoo.com/help" target="_blank" class="btn btn-outline-secondary mb-2">Contact Support</a>
+            <a href="http://127.0.0.1:8069/help" target="_blank" class="btn btn-outline-secondary mb-2">Contact Support</a>
             <a href="http://127.0.0.1:8069/forum/help-1" target="_blank" class="btn btn-outline-secondary mb-2">Ask the Odoo Community</a>
         </div>
     </div>

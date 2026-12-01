@@ -572,7 +572,7 @@
                                     <img class="rounded-pill ms-md-2 me-1 me-md-3" height="16px" data-no-post-process="" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fus.png" alt="United States" loading="lazy"/>
                                     <span class="align-middle fw-bold text-start">AI x Odoo Academy - Buffalo, NY</span>
                                     <div class="text-nowrap ms-md-3">Dec 3, 2026</div>
-                                    <a target="_blank" class="stretched-link text-nowrap mx-md-3 ms-lg-5" href="https://odoo.com/event/ai-x-odoo-academy-buffalo-ny-12393/register">Register ⟶</a>
+                                    <a target="_blank" class="stretched-link text-nowrap mx-md-3 ms-lg-5" href="http://127.0.0.1:8069/event/ai-x-odoo-academy-buffalo-ny-12393/register">Register ⟶</a>
                                 </div>
 
                                 

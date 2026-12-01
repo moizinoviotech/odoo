@@ -453,10 +453,13 @@ def rewrite_html(body: bytes, base_url: str) -> bytes:
         def _one(match: re.Match) -> str:
             val = match.group(1)
             if val.startswith(("http://", "https://", "data:", "mailto:", "tel:", "#", "javascript:")):
-                if val.startswith(f"{_ODOO_ORIGIN}/") and not any(
-                    val.startswith(f"{_ODOO_ORIGIN}{p}") for p in _ASSET_PREFIXES
-                ):
-                    return f'{attr}="{base}{val[len(_ODOO_ORIGIN):]}"'
+                # Some captured pages link the bare origin (https://odoo.com/x)
+                # instead of www; rewrite both to this mirror.
+                for origin in (_ODOO_ORIGIN, "https://odoo.com"):
+                    if val.startswith(f"{origin}/") and not any(
+                        val.startswith(f"{origin}{p}") for p in _ASSET_PREFIXES
+                    ):
+                        return f'{attr}="{base}{val[len(origin):]}"'
                 # Serve CDN assets through the local proxy so the mirror
                 # works like odoocdn.com itself (and survives offline).
                 if attr in ("src", "href") and val.startswith(_CDN_ORIGINS):
@@ -479,8 +482,8 @@ def rewrite_html(body: bytes, base_url: str) -> bytes:
     # the local visitor out of the mirror. Intentional sign-out stays
     # available in the backend/portal user menu.
     html = re.sub(
-        rb'href="[^"]*web/session/logout[^"]*"',
-        rb'href="#" data-disabled="signout"',
+        r'href="[^"]*web/session/logout[^"]*"',
+        r'href="#" data-disabled="signout"',
         html,
     )
     html = _inject_livechat_shim(html, base)
