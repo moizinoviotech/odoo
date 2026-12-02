@@ -423,6 +423,7 @@ _CONFIGURE_PAGE = """<!DOCTYPE html>
   </div>
 <script>
   var runUrl = __RUN_URL__;
+  var nextUrl = __NEXT_URL__;
   var steps = [
     "Installing your theme...",
     "Generating your homepage...",
@@ -445,8 +446,8 @@ _CONFIGURE_PAGE = """<!DOCTYPE html>
     .then(function () {
       done = true;
       clearInterval(timer);
-      el.textContent = "Your website is ready!";
-      setTimeout(function () { window.location.href = "/"; }, 700);
+      el.textContent = "Your Odoo is ready!";
+      setTimeout(function () { window.location.href = nextUrl; }, 700);
     });
 </script>
 </body>
@@ -1431,7 +1432,9 @@ class LocalDemo(http.Controller):
     def configure(self, apps="", prompt="", **kw):
         """First entry of an AI Builder trial: show a live progress page
         while /demo/configure/run generates the website in the background,
-        then land on the finished site."""
+        then land on the first business app that was built (CRM, POS, ...)
+        so every chosen service is visibly there; website-only trials land
+        on the generated site."""
         if not _is_local():
             return request.not_found()
         from urllib.parse import quote
@@ -1439,7 +1442,13 @@ class LocalDemo(http.Controller):
         run_url = "/demo/configure/run?apps=" + quote(apps or "", safe="")
         if prompt:
             run_url += "&prompt=" + quote(prompt, safe="")
+        selected = [a.strip() for a in (apps or "").split(",") if a.strip()]
+        non_website = [a for a in selected if a not in WEBSITE_APP_KEYS]
+        next_url = "/"
+        if non_website:
+            next_url = _app_home_url(request.env, non_website) or "/"
         page = _CONFIGURE_PAGE.replace("__RUN_URL__", json.dumps(run_url))
+        page = page.replace("__NEXT_URL__", json.dumps(next_url))
         return request.make_response(
             page, headers=[("Content-Type", "text/html; charset=utf-8")]
         )
