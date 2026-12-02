@@ -76,10 +76,20 @@ start-demo.cmd         :: demo site  -> http://127.0.0.1:8070/odoo
 ## AI Builder
 
 `http://127.0.0.1:8069/ai-builder` (or the **AI Builder** button at the top
-of the trial page): describe your business in one line — a fully local
-keyword parser picks the matching apps out of the 45, extracts the company
-name, reserves a free database domain and builds the trial automatically.
-No cloud AI, no API keys: the prompt never leaves the machine.
+of the trial page): describe your business in one line — the AI picks the
+matching apps out of the 45, extracts the company name, reserves a free
+database domain and builds the trial automatically (demo data included).
+
+Two brains, picked automatically:
+
+- **OpenAI** — put your API key in `.env` (`OPENAI_API_KEY=sk-...`,
+  optional `OPENAI_MODEL`, default `gpt-4o-mini`) and the prompt is
+  understood by OpenAI. No restart needed; the file is re-read per request.
+- **Local parser** — with no key (or no internet / API error) a built-in
+  keyword parser does the same job fully offline. The page shows which one
+  answered (`OpenAI` / `local AI` badge).
+
+`.env` is gitignored — the key never gets committed.
 
 ## Keeping it 100% local
 

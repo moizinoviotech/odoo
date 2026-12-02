@@ -7,11 +7,18 @@ odoo.com-style build animation before landing in the finished database.
 """
 
 import json
+import logging
 import re
+from pathlib import Path
 from urllib.parse import urlencode
 
 from odoo import http
 from odoo.http import request
+
+_logger = logging.getLogger(__name__)
+
+# Project root (…/odoo-app) holds the optional .env with the OpenAI key.
+_ENV_FILE = Path(__file__).resolve().parents[3] / ".env"
 
 # Display names of the 45 trial apps (same names the trial page shows).
 APP_TITLES = {
@@ -271,19 +278,9 @@ _COMPANY_CUT_RE = re.compile(
 )
 
 
-def _ai_pick_apps(prompt):
-    """Score the prompt against the keyword rules and return the winning
-    app keys, most relevant first, with the obvious companions added
-    (eCommerce needs Website, Restaurant needs Point of Sale, ...)."""
-    text = " " + (prompt or "").lower() + " "
-    scores = {}
-    for key, words in _AI_RULES:
-        for word in words:
-            if _KEYWORD_RE[(key, word)].search(text):
-                scores[key] = scores.get(key, 0) + (3 if " " in word else 1)
-    ranked = sorted(scores, key=lambda k: (-scores[k], k))[:_MAX_APPS]
-
-    picked = list(ranked)
+def _with_companions(picked, text):
+    """Add the obvious companion apps and put Website first."""
+    picked = list(picked)
     website_family = [k for k in picked if k.startswith("app_website")]
     if website_family and "app_website" not in picked:
         picked.append("app_website")
@@ -302,6 +299,84 @@ def _ai_pick_apps(prompt):
         picked.remove("app_website")
         picked.insert(0, "app_website")
     return picked[: _MAX_APPS + 2]
+
+
+def _ai_pick_apps(prompt):
+    """Score the prompt against the keyword rules and return the winning
+    app keys, most relevant first, with the obvious companions added
+    (eCommerce needs Website, Restaurant needs Point of Sale, ...)."""
+    text = " " + (prompt or "").lower() + " "
+    scores = {}
+    for key, words in _AI_RULES:
+        for word in words:
+            if _KEYWORD_RE[(key, word)].search(text):
+                scores[key] = scores.get(key, 0) + (3 if " " in word else 1)
+    ranked = sorted(scores, key=lambda k: (-scores[k], k))[:_MAX_APPS]
+    return _with_companions(ranked, text)
+
+
+def _load_env():
+    """KEY=VALUE pairs from the project's .env (re-read on every call, so
+    adding the key needs no server restart)."""
+    env = {}
+    try:
+        for line in _ENV_FILE.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                key, value = line.split("=", 1)
+                env[key.strip()] = value.strip().strip('"').strip("'")
+    except OSError:
+        pass
+    return env
+
+
+_APPS_SPEC = "\n".join(f"{key} = {title}" for key, title in APP_TITLES.items())
+
+_OPENAI_SYSTEM = (
+    "You configure Odoo trial databases. From the user's business description, "
+    "pick the apps they need from this list of 45 (reply with the exact keys):\n"
+    + _APPS_SPEC
+    + "\n\nRules:\n"
+    "- Pick 1 to 12 apps, most relevant first.\n"
+    "- Include app_website whenever the business needs a public site or any "
+    "online presence (online shop, online booking, online ordering, ...).\n"
+    "- If the user mentions a company or business name, extract it.\n"
+    '- Reply with ONLY JSON: {"apps": ["app_...", ...], "company": "<name or empty>"}'
+)
+
+# prompt -> (apps, company): the live suggest box re-asks on every keystroke,
+# the cache keeps that from hammering the API.
+_OPENAI_CACHE = {}
+
+
+def _ai_pick_apps_openai(prompt, api_key, model):
+    """Ask OpenAI which of the 45 apps fit the prompt. Raises on any
+    failure - the caller falls back to the local parser."""
+    import requests
+
+    resp = requests.post(
+        "https://api.openai.com/v1/chat/completions",
+        headers={"Authorization": f"Bearer {api_key}"},
+        json={
+            "model": model,
+            "messages": [
+                {"role": "system", "content": _OPENAI_SYSTEM},
+                {"role": "user", "content": prompt},
+            ],
+            "temperature": 0,
+            "max_tokens": 300,
+            "response_format": {"type": "json_object"},
+        },
+        timeout=15,
+    )
+    resp.raise_for_status()
+    data = json.loads(resp.json()["choices"][0]["message"]["content"])
+    apps = [a for a in data.get("apps", []) if a in APP_TITLES]
+    if not apps:
+        raise ValueError("OpenAI returned no valid app keys")
+    company = str(data.get("company") or "").strip()[:40]
+    text = " " + (prompt or "").lower() + " "
+    return _with_companions(apps[:_MAX_APPS], text), company
 
 
 def _extract_company(prompt):
@@ -335,13 +410,42 @@ def _ai_domain(company):
 
 
 def _ai_suggestion(prompt, company=""):
-    apps = _ai_pick_apps(prompt)
-    company = (company or "").strip() or _extract_company(prompt)
+    """Pick apps + company for a prompt. Uses OpenAI when .env has a key,
+    the built-in keyword parser otherwise (or when the API is unreachable).
+    """
+    prompt = (prompt or "").strip()
+    apps = None
+    extracted = ""
+    source = "local"
+    env = _load_env()
+    api_key = env.get("OPENAI_API_KEY", "")
+    if api_key and prompt:
+        model = env.get("OPENAI_MODEL") or "gpt-4o-mini"
+        cached = _OPENAI_CACHE.get(prompt)
+        if cached:
+            apps, extracted = cached
+            source = "openai"
+        else:
+            try:
+                apps, extracted = _ai_pick_apps_openai(prompt, api_key, model)
+                if len(_OPENAI_CACHE) > 300:
+                    _OPENAI_CACHE.clear()
+                _OPENAI_CACHE[prompt] = (apps, extracted)
+                source = "openai"
+            except Exception:
+                _logger.info(
+                    "ai_builder: OpenAI unavailable, using the local parser",
+                    exc_info=True,
+                )
+    if apps is None:
+        apps = _ai_pick_apps(prompt)
+    company = (company or "").strip() or extracted or _extract_company(prompt)
     result = {
         "apps": [{"key": k, "title": APP_TITLES.get(k, k)} for k in apps],
         "company": company,
+        "source": source,
     }
-    if prompt.strip():
+    if prompt:
         result["domain"] = _ai_domain(company or "My Company")
     return result
 
@@ -461,7 +565,11 @@ function suggest() {
   fetch("/ai-builder/suggest?prompt=" + encodeURIComponent(p) + "&company=" + encodeURIComponent(companyEl.value.trim()))
     .then(function (r) { return r.json(); })
     .then(function (data) {
-      var html = '<div class="lbl">AI picked these apps</div>';
+      var html = '<div class="lbl">AI picked these apps'
+        + (data.source === "openai"
+          ? ' <span style="background:#10a37f;color:#fff;border-radius:8px;padding:1px 7px;font-size:10px;">OpenAI</span>'
+          : ' <span style="background:#868e96;color:#fff;border-radius:8px;padding:1px 7px;font-size:10px;">local AI</span>')
+        + '</div>';
       (data.apps || []).forEach(function (a) { html += '<span class="chip">' + esc(a.title) + "</span>"; });
       chipsEl.innerHTML = html;
       var line = "";
@@ -471,7 +579,7 @@ function suggest() {
     })
     .catch(function () {});
 }
-function queue() { clearTimeout(timer); timer = setTimeout(suggest, 350); }
+function queue() { clearTimeout(timer); timer = setTimeout(suggest, 700); }
 promptEl.addEventListener("input", queue);
 companyEl.addEventListener("input", queue);
 document.getElementById("examples").addEventListener("click", function (ev) {

@@ -13,3 +13,4 @@ Thumbs.db
 
 # git histories of vendored clones (huge packs - not needed)
 vendor/*/.git/
+.env
