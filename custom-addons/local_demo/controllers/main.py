@@ -1,5 +1,6 @@
 import hashlib
 import hmac
+import json
 import logging
 import re
 import secrets
@@ -240,6 +241,7 @@ _PROGRESS_PAGE = """<!DOCTYPE html>
       <div class="o_start_trial_message" data-delay="400" data-duration="2000">Almost there&hellip;</div>
     </div>
     <div class="o_start_trial_final_message">Your database is ready!</div>
+    <div id="build_step" style="margin-top:18px;font-size:.95rem;opacity:.65;min-height:1.4em;font-weight:400;"></div>
   </div>
   <div class="o_pyro" style="opacity:0;display:none"></div>
   <div id="error" style="display:none">
@@ -357,18 +359,20 @@ _PROGRESS_PAGE = """<!DOCTYPE html>
     fetch(statusUrl, { headers: { "Accept": "application/json" } })
       .then(function (r) { return r.json(); })
       .then(function (data) {
+        var stepEl = document.getElementById("build_step");
+        if (data.step && stepEl && !isCompleted) { stepEl.textContent = data.step; }
         if (data.status === "ready") {
           redirect(enterUrl);
         } else if (data.status === "error") {
           displayError(data.error || "");
         } else {
           retryCount += 1;
-          setTimeout(poll, 1000 * Math.pow(2, Math.min(retryCount, 4)));
+          setTimeout(poll, 1500);
         }
       })
       .catch(function () {
         retryCount += 1;
-        setTimeout(poll, 1000 * Math.pow(2, Math.min(retryCount, 4)));
+        setTimeout(poll, 1500);
       });
   }
   fadeBg();
@@ -383,6 +387,70 @@ _PROGRESS_PAGE = """<!DOCTYPE html>
 
 def _is_local():
     return request.httprequest.remote_addr in _LOCAL_ADDRS
+
+
+_CONFIGURE_PAGE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Odoo</title>
+<style>
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("/local_demo/static/src/fonts/Inter-400.ttf") format("truetype"); }
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("/local_demo/static/src/fonts/Inter-600.ttf") format("truetype"); }
+  html, body { height: 100%; margin: 0; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #fff; color: #212529;
+  }
+  .box { text-align: center; max-width: 560px; padding: 24px; }
+  .spinner {
+    width: 46px; height: 46px; margin: 0 auto 26px;
+    border: 4px solid #e9d8e5; border-top-color: #714B67; border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  h1 { font-size: 1.7rem; font-weight: 600; margin: 0 0 10px; letter-spacing: -0.3px; }
+  #step { font-size: 1rem; color: #6c757d; min-height: 1.5em; transition: opacity .3s; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="spinner"></div>
+    <h1>Setting up your website</h1>
+    <div id="step">Installing your theme...</div>
+  </div>
+<script>
+  var runUrl = __RUN_URL__;
+  var steps = [
+    "Installing your theme...",
+    "Generating your homepage...",
+    "Creating menus and pages...",
+    "Adding your company details...",
+    "Almost there..."
+  ];
+  var i = 0, done = false;
+  var el = document.getElementById("step");
+  var timer = setInterval(function () {
+    if (done) { return; }
+    i = (i + 1) % steps.length;
+    el.style.opacity = 0;
+    setTimeout(function () { el.textContent = steps[i]; el.style.opacity = 1; }, 250);
+  }, 2200);
+  fetch(runUrl, { method: "POST", headers: { "Accept": "application/json" } })
+    .then(function (r) { return r.json(); })
+    .catch(function () { return {}; })
+    .then(function () {
+      done = true;
+      clearInterval(timer);
+      el.textContent = "Your website is ready!";
+      setTimeout(function () { window.location.href = "/"; }, 700);
+    });
+</script>
+</body>
+</html>
+"""
 
 
 def _db_exists(dbname):
@@ -540,9 +608,11 @@ def _build_trial_db(dbname, wanted, name, company, email, apps="", auto=False):
     state = _TRIAL_BUILDS[dbname]
     try:
         if TEMPLATE_DB in odoo.modules.db.list_dbs(force=True):
+            state["step"] = "Creating your database..."
             _logger.info("local_demo: cloning %s from %s", dbname, TEMPLATE_DB)
             _clone_from_template(dbname)
         else:
+            state["step"] = "Creating your database..."
             _logger.info("local_demo: creating trial database %s", dbname)
             odoo.modules.db.create(
                 dbname,
@@ -554,14 +624,18 @@ def _build_trial_db(dbname, wanted, name, company, email, apps="", auto=False):
         # Selected apps install on BOTH paths: modules the template already
         # has are a fast no-op, the rest install normally.
         if wanted:
+            state["step"] = f"Installing {len(wanted)} apps..."
             if "website" in wanted:
                 wanted.add("local_demo")
             if "website_sale" in wanted:
                 wanted.add("payment_demo")
             _install_modules_blocking(dbname, wanted)
+        state["step"] = "Copying demo data and images..."
         _ensure_localhost_alias(dbname)
         record_trial_creation(dbname, email, apps, enter_key=state.get("enter_key", ""))
+        state["step"] = "Applying your company settings..."
         _post_setup(dbname, name=name, company=company, email=email, auto=auto)
+        state["step"] = "Your database is ready!"
         state["status"] = "ready"
         _logger.info("local_demo: trial database %s ready", dbname)
     except Exception as exc:
@@ -1175,15 +1249,30 @@ class LocalDemo(http.Controller):
     @http.route("/demo/configure", type="http", auth="user", website=True,
                 multilang=False, sitemap=False)
     def configure(self, apps="", **kw):
-        """First entry of an AI Builder trial: generate the website (theme,
-        homepage snippets, menus) exactly like the configurator wizard
-        would, then land on the finished site. Runs as a real authenticated
+        """First entry of an AI Builder trial: show a live progress page
+        while /demo/configure/run generates the website in the background,
+        then land on the finished site."""
+        if not _is_local():
+            return request.not_found()
+        from urllib.parse import quote
+
+        run_url = "/demo/configure/run?apps=" + quote(apps or "", safe="")
+        page = _CONFIGURE_PAGE.replace("__RUN_URL__", json.dumps(run_url))
+        return request.make_response(
+            page, headers=[("Content-Type", "text/html; charset=utf-8")]
+        )
+
+    @http.route("/demo/configure/run", type="http", auth="user", website=True,
+                multilang=False, sitemap=False, csrf=False, methods=["POST", "GET"])
+    def configure_run(self, apps="", **kw):
+        """Generate the website (theme, homepage snippets, menus) exactly
+        like the configurator wizard would. Runs as a real authenticated
         request because theme installation requires the request's env."""
         if not _is_local():
             return request.not_found()
         selected = [a.strip() for a in (apps or "").split(",") if a.strip()]
         _auto_configure_website(request.env, request.env.cr, selected)
-        return request.redirect("/")
+        return request.make_json_response({"ok": True})
 
     @http.route("/demo/status", type="http", auth="none", csrf=False, sitemap=False)
     def status(self, domain="", **kw):
