@@ -897,6 +897,8 @@ def _personalize_website(env, prompt, selected):
             '"hero_title": "catchy headline, max 6 words", '
             '"hero_subtitle": "one sentence about the business, max 22 words", '
             '"about_text": "two sentences about the business", '
+            '"category": "one short shop category name for the products, '
+            'e.g. Watches, Cakes, Gym Memberships", '
             '"products": [{"name": "...", "price": 0.0, "description": "one line"}]'
             "} with 8 realistic products or menu items this business sells, "
             "with realistic prices.",
@@ -979,6 +981,22 @@ def _personalize_website(env, prompt, selected):
                     ("is_published", "=", True),
                     ("id", "not in", [p.id for p in created]),
                 ]).write({"is_published": False})
+                # One shop category for THIS business; the demo furniture
+                # categories (Desks, Lamps, ...) go away, and so do the
+                # demo attribute filters (Size, Fabric, Legs, ...).
+                try:
+                    cat_name = str(data.get("category") or "").strip()[:60]
+                    Category = env["product.public.category"].sudo()
+                    if cat_name:
+                        cat = Category.create({"name": cat_name})
+                        for product in created:
+                            product.write({"public_categ_ids": [(4, cat.id)]})
+                        Category.search([("id", "!=", cat.id)]).unlink()
+                    env["product.attribute"].sudo().search([
+                        ("visibility", "=", "visible"),
+                    ]).write({"visibility": "hidden"})
+                except Exception:
+                    _logger.exception("local_demo: shop cleanup failed")
             if created:
                 # Product photos from OpenAI's image API, a few in parallel;
                 # without a key/quota the products simply keep no picture.

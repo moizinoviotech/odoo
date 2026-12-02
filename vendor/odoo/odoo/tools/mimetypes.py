@@ -267,7 +267,11 @@ def is_xls(bin_data):
 # Match content
 # -------------------------------------------------------------------------------------------------
 def is_svg(bin_data):
-    return b'<svg' in bin_data and b'/svg' in bin_data
+    # An SVG document starts with markup; checking the whole blob made
+    # large PNG/JPEG photos (e.g. AI-generated product shots) false-match
+    # whenever their compressed data happened to contain b'<svg'/b'/svg'.
+    head = bin_data.lstrip()[:5]
+    return head.startswith(b'<') and b'<svg' in bin_data and b'/svg' in bin_data
 
 
 def is_empty(bin_data):
