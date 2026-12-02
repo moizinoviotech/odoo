@@ -73,6 +73,14 @@ start-demo.cmd         :: demo site  -> http://127.0.0.1:8070/odoo
 4. Overview of every trial DB with expiry dates:
    `http://127.0.0.1:8070/demo/dbs`. Trials expire after a TTL, like odoo.com.
 
+## AI Builder
+
+`http://127.0.0.1:8069/ai-builder` (or the **AI Builder** button at the top
+of the trial page): describe your business in one line — a fully local
+keyword parser picks the matching apps out of the 45, extracts the company
+name, reserves a free database domain and builds the trial automatically.
+No cloud AI, no API keys: the prompt never leaves the machine.
+
 ## Keeping it 100% local
 
 - Cloud-billing modules (`iap`, `sms`, `partner_autocomplete`, ...) are
