@@ -354,23 +354,47 @@ def _ai_pick_apps_openai(prompt, api_key, model):
     failure - the caller falls back to the local parser."""
     import requests
 
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": _OPENAI_SYSTEM},
+            {"role": "user", "content": prompt},
+        ],
+        "response_format": {"type": "json_object"},
+    }
+    # gpt-5/6 and the o-series renamed max_tokens and only accept the
+    # default temperature; the gpt-4 family still takes the old params.
+    if re.match(r"(gpt-[5-9]|o\d)", model):
+        payload["max_completion_tokens"] = 500
+    else:
+        payload["max_tokens"] = 300
+        payload["temperature"] = 0
     resp = requests.post(
         "https://api.openai.com/v1/chat/completions",
         headers={"Authorization": f"Bearer {api_key}"},
-        json={
-            "model": model,
-            "messages": [
-                {"role": "system", "content": _OPENAI_SYSTEM},
-                {"role": "user", "content": prompt},
-            ],
-            "temperature": 0,
-            "max_tokens": 300,
-            "response_format": {"type": "json_object"},
-        },
-        timeout=15,
+        json=payload,
+        timeout=30,
     )
+    if resp.status_code == 400:
+        # Some models reject response_format/temperature: retry plain and
+        # pull the JSON object out of the text answer.
+        for drop in ("response_format", "temperature"):
+            payload.pop(drop, None)
+        resp = requests.post(
+            "https://api.openai.com/v1/chat/completions",
+            headers={"Authorization": f"Bearer {api_key}"},
+            json=payload,
+            timeout=30,
+        )
     resp.raise_for_status()
-    data = json.loads(resp.json()["choices"][0]["message"]["content"])
+    content = resp.json()["choices"][0]["message"]["content"]
+    try:
+        data = json.loads(content)
+    except ValueError:
+        match = re.search(r"\{.*\}", content, re.S)
+        if not match:
+            raise
+        data = json.loads(match.group(0))
     apps = [a for a in data.get("apps", []) if a in APP_TITLES]
     if not apps:
         raise ValueError("OpenAI returned no valid app keys")

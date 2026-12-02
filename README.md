@@ -83,7 +83,7 @@ database domain and builds the trial automatically (demo data included).
 Two brains, picked automatically:
 
 - **OpenAI** — put your API key in `.env` (`OPENAI_API_KEY=sk-...`,
-  optional `OPENAI_MODEL`, default `gpt-4o-mini`) and the prompt is
+  optional `OPENAI_MODEL`, default `gpt-6-sol`) and the prompt is
   understood by OpenAI. No restart needed; the file is re-read per request.
 - **Local parser** — with no key (or no internet / API error) a built-in
   keyword parser does the same job fully offline. The page shows which one
