@@ -664,6 +664,9 @@ class OdooComAiBuilder(http.Controller):
             "company": company_name,
             # Full auto: no configurator wizard, land on the finished site.
             "auto": "1",
+            # The prompt rides along so the website content and demo
+            # products can be generated for this exact business.
+            "prompt": prompt,
         }
         user = request.env.user
         if user and not user._is_public():

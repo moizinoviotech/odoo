@@ -426,8 +426,9 @@ _CONFIGURE_PAGE = """<!DOCTYPE html>
   var steps = [
     "Installing your theme...",
     "Generating your homepage...",
+    "Writing your content with AI...",
+    "Adding your products...",
     "Creating menus and pages...",
-    "Adding your company details...",
     "Almost there..."
   ];
   var i = 0, done = false;
@@ -758,7 +759,176 @@ def _pick_theme(selected):
     return "theme_default"
 
 
-def _auto_configure_website(env, cr, selected):
+def _load_openai_conf():
+    conf = {}
+    try:
+        env_file = Path(__file__).resolve().parents[3] / ".env"
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                key, value = line.split("=", 1)
+                conf[key.strip()] = value.strip().strip('"').strip("'")
+    except OSError:
+        pass
+    return conf
+
+
+def _openai_json(system, user):
+    """One JSON-mode chat call with the key from .env; None without a key."""
+    conf = _load_openai_conf()
+    api_key = conf.get("OPENAI_API_KEY", "")
+    if not api_key:
+        return None
+    import requests
+
+    model = conf.get("OPENAI_MODEL") or "gpt-4o-mini"
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+        "response_format": {"type": "json_object"},
+    }
+    if re.match(r"(gpt-[5-9]|o\d)", model):
+        payload["max_completion_tokens"] = 1500
+    else:
+        payload["max_tokens"] = 1200
+        payload["temperature"] = 0.7
+    resp = requests.post(
+        "https://api.openai.com/v1/chat/completions",
+        headers={"Authorization": f"Bearer {api_key}"},
+        json=payload,
+        timeout=60,
+    )
+    if resp.status_code == 400:
+        payload.pop("response_format", None)
+        payload.pop("temperature", None)
+        resp = requests.post(
+            "https://api.openai.com/v1/chat/completions",
+            headers={"Authorization": f"Bearer {api_key}"},
+            json=payload,
+            timeout=60,
+        )
+    resp.raise_for_status()
+    content = resp.json()["choices"][0]["message"]["content"]
+    try:
+        return json.loads(content)
+    except ValueError:
+        match = re.search(r"\{.*\}", content, re.S)
+        return json.loads(match.group(0)) if match else None
+
+
+# Placeholder copy the configurator themes ship with; swapped for
+# business-specific text generated from the AI Builder prompt.
+_HERO_PLACEHOLDERS = [
+    "Write one or two paragraphs describing your product, services or a specific feature.",
+    "Write one or two paragraphs describing your product or services. To be successful your content needs to be useful to your readers.",
+]
+_SUB_PLACEHOLDERS = [
+    "To be successful your content needs to be useful to your readers.",
+]
+
+
+def _personalize_website(env, prompt, selected):
+    """Fill the generated website with content for THIS business: headline
+    and texts from the prompt (OpenAI), plus the products/menu the business
+    sells, so the trial opens with relevant data instead of placeholders."""
+    if not (prompt or "").strip():
+        return
+    try:
+        data = _openai_json(
+            "You create launch content for a new business's Odoo website. "
+            "Reply with ONLY JSON: {"
+            '"hero_title": "catchy headline, max 6 words", '
+            '"hero_subtitle": "one sentence about the business, max 22 words", '
+            '"about_text": "two sentences about the business", '
+            '"products": [{"name": "...", "price": 0.0, "description": "one line"}]'
+            "} with 8 realistic products or menu items this business sells, "
+            "with realistic prices.",
+            f"Business description: {prompt}",
+        )
+    except Exception:
+        _logger.exception("local_demo: OpenAI content generation failed")
+        return
+    if not isinstance(data, dict):
+        return
+    website = _installed_website(env)
+    if website:
+        try:
+            page = env["website.page"].sudo().search([
+                ("url", "=", "/"), ("website_id", "=", website.id),
+            ], limit=1)
+            view = page.view_id if page else None
+            if view:
+                arch = view.with_context(website_id=website.id).arch_db or ""
+                hero_title = str(data.get("hero_title") or "").strip()
+                hero_sub = str(data.get("hero_subtitle") or "").strip()
+                about = str(data.get("about_text") or "").strip()
+                from html import escape as _esc
+
+                if hero_title:
+                    arch = re.sub(
+                        r"(<h1[^>]*>).*?(</h1>)",
+                        lambda m: m.group(1) + _esc(hero_title) + m.group(2),
+                        arch, count=1, flags=re.S,
+                    )
+                for placeholder in _HERO_PLACEHOLDERS:
+                    if placeholder in arch:
+                        arch = arch.replace(
+                            placeholder, _esc(hero_sub or about or placeholder), 1
+                        )
+                        break
+                for placeholder in _SUB_PLACEHOLDERS:
+                    if placeholder in arch:
+                        arch = arch.replace(
+                            placeholder, _esc(about or hero_sub or placeholder), 1
+                        )
+                        break
+                view.with_context(website_id=website.id).write({"arch_db": arch})
+        except Exception:
+            _logger.exception("local_demo: homepage personalization failed")
+    try:
+        products = data.get("products") or []
+        if products:
+            installed = set(
+                env["ir.module.module"].sudo().search([
+                    ("name", "in", ["point_of_sale", "website_sale"]),
+                    ("state", "=", "installed"),
+                ]).mapped("name")
+            )
+            Product = env["product.template"].sudo()
+            created = []
+            for item in products[:10]:
+                name = str(item.get("name") or "").strip()
+                if not name:
+                    continue
+                try:
+                    price = float(item.get("price") or 0)
+                except (TypeError, ValueError):
+                    price = 0.0
+                vals = {
+                    "name": name[:120],
+                    "list_price": price,
+                    "sale_ok": True,
+                    "description_sale": str(item.get("description") or "")[:500],
+                }
+                if "website_sale" in installed:
+                    vals["is_published"] = True
+                if "point_of_sale" in installed:
+                    vals["available_in_pos"] = True
+                created.append(Product.create(vals).id)
+            if created and "website_sale" in installed:
+                # The shop should show THIS business's items, not the demo
+                # furniture; demo products stay available in the backend.
+                Product.search([
+                    ("is_published", "=", True), ("id", "not in", created),
+                ]).write({"is_published": False})
+    except Exception:
+        _logger.exception("local_demo: product generation failed")
+
+
+def _auto_configure_website(env, cr, selected, prompt=""):
     """Run the website configurator server-side for AI Builder trials, so
     the generated homepage (hero, snippets, theme) exists without the
     visitor clicking through the wizard. Must be called with the request's
@@ -786,9 +956,14 @@ def _auto_configure_website(env, cr, selected):
                 cr.commit()
         except Exception:
             _logger.exception("local_demo: configurator fallback failed")
+    _personalize_website(env, prompt, selected)
+    try:
+        cr.commit()
+    except Exception:
+        _logger.exception("local_demo: personalize commit failed")
 
 
-def _auto_enter(dbname, apps, auto=""):
+def _auto_enter(dbname, apps, auto="", prompt=""):
     """Open a trial for the person who just created it (valid one-time key
     already checked by the caller): authenticate as the trial admin and go
     straight to the first screen, like odoo.com does. AI Builder trials
@@ -810,6 +985,8 @@ def _auto_enter(dbname, apps, auto=""):
             from urllib.parse import quote
 
             landing = "/demo/configure?apps=" + quote(apps or "", safe="")
+            if prompt:
+                landing += "&prompt=" + quote(prompt, safe="")
         else:
             landing = _landing_url(env, selected)
     return request.redirect(landing)
@@ -1187,7 +1364,8 @@ class LocalDemo(http.Controller):
     """
 
     @http.route("/demo/go", type="http", auth="none", csrf=False, sitemap=False)
-    def go(self, domain="", apps="", name="", company="", email="", auto="", **kw):
+    def go(self, domain="", apps="", name="", company="", email="", auto="",
+           prompt="", **kw):
         if not _is_local():
             return request.not_found()
         domain = (domain or "").strip().lower()
@@ -1236,6 +1414,8 @@ class LocalDemo(http.Controller):
         }
         if auto:
             enter_params["auto"] = auto
+        if prompt:
+            enter_params["prompt"] = prompt
         enter_url = "/demo/enter?" + urlencode(enter_params)
         import json as _json
 
@@ -1248,7 +1428,7 @@ class LocalDemo(http.Controller):
 
     @http.route("/demo/configure", type="http", auth="user", website=True,
                 multilang=False, sitemap=False)
-    def configure(self, apps="", **kw):
+    def configure(self, apps="", prompt="", **kw):
         """First entry of an AI Builder trial: show a live progress page
         while /demo/configure/run generates the website in the background,
         then land on the finished site."""
@@ -1257,6 +1437,8 @@ class LocalDemo(http.Controller):
         from urllib.parse import quote
 
         run_url = "/demo/configure/run?apps=" + quote(apps or "", safe="")
+        if prompt:
+            run_url += "&prompt=" + quote(prompt, safe="")
         page = _CONFIGURE_PAGE.replace("__RUN_URL__", json.dumps(run_url))
         return request.make_response(
             page, headers=[("Content-Type", "text/html; charset=utf-8")]
@@ -1264,14 +1446,14 @@ class LocalDemo(http.Controller):
 
     @http.route("/demo/configure/run", type="http", auth="user", website=True,
                 multilang=False, sitemap=False, csrf=False, methods=["POST", "GET"])
-    def configure_run(self, apps="", **kw):
+    def configure_run(self, apps="", prompt="", **kw):
         """Generate the website (theme, homepage snippets, menus) exactly
         like the configurator wizard would. Runs as a real authenticated
         request because theme installation requires the request's env."""
         if not _is_local():
             return request.not_found()
         selected = [a.strip() for a in (apps or "").split(",") if a.strip()]
-        _auto_configure_website(request.env, request.env.cr, selected)
+        _auto_configure_website(request.env, request.env.cr, selected, prompt=prompt)
         return request.make_json_response({"ok": True})
 
     @http.route("/demo/status", type="http", auth="none", csrf=False, sitemap=False)
@@ -1302,7 +1484,7 @@ class LocalDemo(http.Controller):
         )
 
     @http.route("/demo/enter", type="http", auth="none", csrf=False, sitemap=False)
-    def enter(self, domain="", apps="", key="", auto="", **kw):
+    def enter(self, domain="", apps="", key="", auto="", prompt="", **kw):
         if not _is_local():
             return request.not_found()
         domain = (domain or "").strip().lower()
@@ -1317,7 +1499,7 @@ class LocalDemo(http.Controller):
         _, _owner, _apps, saved_key = registry_entry(dbname)
         if key and saved_key and hmac.compare_digest(key, saved_key):
             request.session.db = dbname
-            return _auto_enter(dbname, apps, auto=auto)
+            return _auto_enter(dbname, apps, auto=auto, prompt=prompt)
         # Bind the anonymous session to this database so the login page and
         # everything after it routes here (two DBs match the trial host's
         # dbfilter, so monodb cannot pick one). This grants no access:
