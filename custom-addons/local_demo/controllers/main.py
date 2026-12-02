@@ -429,6 +429,7 @@ _CONFIGURE_PAGE = """<!DOCTYPE html>
     "Generating your homepage...",
     "Writing your content with AI...",
     "Adding your products...",
+    "Generating product photos with AI...",
     "Creating menus and pages...",
     "Almost there..."
   ];
@@ -820,6 +821,58 @@ def _openai_json(system, user):
         return json.loads(match.group(0)) if match else None
 
 
+def _openai_image(prompt_text):
+    """One product photo from OpenAI's image API (b64), trying the
+    available image models in order. None without a key / on failure.
+    Set OPENAI_IMAGES=0 in .env to disable (each image costs credits)."""
+    conf = _load_openai_conf()
+    api_key = conf.get("OPENAI_API_KEY", "")
+    if not api_key:
+        return None
+    if (conf.get("OPENAI_IMAGES") or "1").strip().lower() in ("0", "no", "off", "false"):
+        return None
+    import base64
+
+    import requests
+
+    attempts = (
+        ("gpt-image-2.5-flare", {"quality": "low"}),
+        ("gpt-image-2", {"quality": "low"}),
+        ("gpt-image-2.6-flare", {}),
+    )
+    for model, extra in attempts:
+        try:
+            payload = {
+                "model": model,
+                "prompt": prompt_text,
+                "n": 1,
+                "size": "1024x1024",
+                **extra,
+            }
+            resp = requests.post(
+                "https://api.openai.com/v1/images/generations",
+                headers={"Authorization": f"Bearer {api_key}"},
+                json=payload,
+                timeout=180,
+            )
+            if resp.status_code != 200:
+                _logger.info(
+                    "local_demo: image model %s failed: %s",
+                    model, resp.text[:200],
+                )
+                continue
+            item = resp.json()["data"][0]
+            if item.get("b64_json"):
+                return item["b64_json"]
+            if item.get("url"):
+                img = requests.get(item["url"], timeout=60)
+                if img.ok:
+                    return base64.b64encode(img.content).decode()
+        except Exception:
+            _logger.info("local_demo: image model %s errored", model, exc_info=True)
+    return None
+
+
 # Placeholder copy the configurator themes ship with; swapped for
 # business-specific text generated from the AI Builder prompt.
 _HERO_PLACEHOLDERS = [
@@ -918,13 +971,65 @@ def _personalize_website(env, prompt, selected):
                     vals["is_published"] = True
                 if "point_of_sale" in installed:
                     vals["available_in_pos"] = True
-                created.append(Product.create(vals).id)
+                created.append(Product.create(vals))
             if created and "website_sale" in installed:
                 # The shop should show THIS business's items, not the demo
                 # furniture; demo products stay available in the backend.
                 Product.search([
-                    ("is_published", "=", True), ("id", "not in", created),
+                    ("is_published", "=", True),
+                    ("id", "not in", [p.id for p in created]),
                 ]).write({"is_published": False})
+            if created:
+                # Product photos from OpenAI's image API, a few in parallel;
+                # without a key/quota the products simply keep no picture.
+                # Threads only do HTTP - the ORM stays on this thread.
+                from concurrent.futures import ThreadPoolExecutor
+
+                jobs = [
+                    (p.id, p.name, p.description_sale or "") for p in created
+                ]
+
+                def _photo(job):
+                    product_id, name, desc = job
+                    return product_id, _openai_image(
+                        "Professional e-commerce product photograph of "
+                        f"{name}. {desc} Clean simple background, "
+                        "studio lighting, no text or watermark."
+                    )
+
+                try:
+                    with ThreadPoolExecutor(max_workers=4) as pool:
+                        for product_id, b64 in pool.map(_photo, jobs):
+                            if b64:
+                                Product.browse(product_id).write(
+                                    {"image_1920": b64}
+                                )
+                    # website_sale serves the shop from product.image
+                    # records; sync them from the template images, else the
+                    # gallery entries stay empty.
+                    ProductImage = env["product.image"].sudo()
+                    for product in created:
+                        if not product.image_1920:
+                            continue
+                        for pic in ProductImage.search([
+                            ("product_tmpl_id", "=", product.id),
+                        ]):
+                            if not pic.image_1024:
+                                pic.write({"image_1920": product.image_1920})
+                    # Windows has no libmagic, so the PNG uploads can be
+                    # misdetected as SVG and browsers refuse to render them.
+                    env.cr.execute(
+                        "SELECT id FROM ir_attachment WHERE res_model IN "
+                        "('product.template', 'product.image') "
+                        "AND mimetype = 'image/svg+xml'"
+                    )
+                    att_ids = [row[0] for row in env.cr.fetchall()]
+                    if att_ids:
+                        env["ir.attachment"].sudo().browse(att_ids).write(
+                            {"mimetype": "image/png"}
+                        )
+                except Exception:
+                    _logger.exception("local_demo: product photos failed")
     except Exception:
         _logger.exception("local_demo: product generation failed")
 
