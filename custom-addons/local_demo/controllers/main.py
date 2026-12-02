@@ -499,7 +499,13 @@ def _ensure_localhost_alias(dbname):
 
 
 def _clone_from_template(dbname):
-    """Copy the ready-made trial template at PostgreSQL speed."""
+    """Copy the ready-made trial template at PostgreSQL speed, then copy
+    its filestore: demo attachments (product images, website assets) live
+    on disk, and the clone's ir_attachment rows point into the new
+    database's own filestore directory."""
+    import os
+    import shutil
+
     import psycopg2
     from odoo.tools import config as _conf
 
@@ -518,6 +524,11 @@ def _clone_from_template(dbname):
     )
     cur.execute(f'CREATE DATABASE "{dbname}" TEMPLATE "{TEMPLATE_DB}"')
     conn.close()
+
+    src = os.path.join(_conf["data_dir"], "filestore", TEMPLATE_DB)
+    dst = os.path.join(_conf["data_dir"], "filestore", dbname)
+    if os.path.isdir(src):
+        shutil.copytree(src, dst, dirs_exist_ok=True)
 
 
 def _build_trial_db(dbname, wanted, name, company, email, apps=""):
