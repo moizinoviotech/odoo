@@ -256,6 +256,36 @@ class OdooComMirror(http.Controller):
             return request.redirect(f"{_ODOO_ORIGIN}{path}", local=False)
         except Exception:
             return request.redirect(f"{_ODOO_ORIGIN}{path}", local=False)
+        if path.startswith("/appointment/") and "/info" in path:
+            from datetime import datetime
+            from urllib.parse import parse_qs
+
+            picked = parse_qs(query).get("date_time", [""])[0]
+            if picked:
+                text = body.decode("utf-8", errors="replace")
+                text = re.sub(
+                    r'(name="datetime_str" value=")[^"]*(")',
+                    lambda m: m.group(1) + picked + m.group(2),
+                    text,
+                )
+                try:
+                    when = datetime.strptime(picked, "%Y-%m-%d %H:%M:%S")
+                    label = f"{when:%b} {when.day}, {when.year} - {when:%H:%M}"
+                except ValueError:
+                    label = ""
+                if label:
+                    text = re.sub(
+                        r"[A-Z][a-z]{2} \d{1,2}, \d{4} - \d{2}:\d{2}",
+                        label,
+                        text,
+                    )
+                    text = re.sub(
+                        r'(<span data-oe-type="datetime" data-oe-expression="datetime_object">)'
+                        r'\d{2}:\d{2}(</span>)',
+                        lambda m: m.group(1) + when.strftime("%H:%M") + m.group(2),
+                        text,
+                    )
+                body = text.encode("utf-8")
         if "text/html" in ctype:
             if is_trial_path(path):
                 body = localize_trial_page(body.decode("utf-8", errors="replace")).encode("utf-8")

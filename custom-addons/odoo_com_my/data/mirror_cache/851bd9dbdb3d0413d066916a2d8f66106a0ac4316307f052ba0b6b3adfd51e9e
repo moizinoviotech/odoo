@@ -1,0 +1,1122 @@
+
+                
+<!DOCTYPE html>
+<html lang="en-US" data-website-id="1" data-main-object="website.page(426,)" dir="ltr">
+
+
+<!--
+        ___  ___   ___   ___           
+       / _ \|   \ / _ \ / _ \          
+      | (_) | |) | (_) | (_) |         
+       \___/|___/ \___/ \___/          
+   ___ _         _ _                   
+  / __| |_  __ _| | |___ _ _  __ _ ___ 
+ | (__| ' \/ _` | | / -_| ' \/ _` / -_)
+  \___|_||_\__,_|_|_\___|_||_\__, \___|
+                             |___/     
+                             
+  If you're the kind of person who reads source code, you should try our challenge:
+  https://www.odoo.com/jobs/challenge
+-->
+
+
+    <head>
+        <meta charset="utf-8"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+      <meta name="mobile-web-app-capable" content="yes"/>
+        <meta name="generator" content="Odoo"/>
+      <meta name="google-site-verification" content="pgjyH0qvN69B0m_HrTKV6h8TVnbRXp5etEHo19unPy4"/>
+        <meta name="description" content="Manage your restaurant smoothly with Odoo’s Point of Sale. Handle orders, floor plans, and kitchen preparation on a single platform. Try it now!"/>
+        <meta name="keywords" content="odoo,open source,free,odoo pos,pos restaurant,restaurant management"/>
+            
+        <meta property="og:type" content="website"/>
+        <meta property="og:title" content="Restaurant POS management system | Odoo"/>
+        <meta property="og:site_name" content="Odoo"/>
+        <meta property="og:url" content="https://www.odoo.com/app/point-of-sale-restaurant"/>
+        <meta property="og:image" content="https://www.odoo.com/web/image/website/1/social_default_image?unique=f1119ad"/>
+        <meta property="og:description" content="Manage your restaurant smoothly with Odoo’s Point of Sale. Handle orders, floor plans, and kitchen preparation on a single platform. Try it now!"/>
+            
+        <meta name="twitter:card" content="summary_large_image"/>
+        <meta name="twitter:image" content="https://www.odoo.com/web/image/website/1/social_default_image?unique=f1119ad"/>
+        
+        <link rel="alternate" hreflang="ar" href="http://127.0.0.1:8069/ar/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="ca" href="http://127.0.0.1:8069/ca_ES/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="zh" href="http://127.0.0.1:8069/zh_CN/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="zh-tw" href="http://127.0.0.1:8069/zh_TW/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="cs" href="http://127.0.0.1:8069/cs_CZ/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="da" href="http://127.0.0.1:8069/da_DK/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="nl" href="http://127.0.0.1:8069/nl_NL/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="en" href="http://127.0.0.1:8069/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="fi" href="http://127.0.0.1:8069/fi_FI/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="fr" href="http://127.0.0.1:8069/fr_FR/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="de" href="http://127.0.0.1:8069/de_DE/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="hi" href="http://127.0.0.1:8069/hi_IN/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="id" href="http://127.0.0.1:8069/id_ID/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="it" href="http://127.0.0.1:8069/it_IT/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="ja" href="http://127.0.0.1:8069/ja_JP/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="ko" href="http://127.0.0.1:8069/ko_KR/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="lt" href="http://127.0.0.1:8069/lt_LT/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="pl" href="http://127.0.0.1:8069/pl_PL/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="pt" href="http://127.0.0.1:8069/pt_BR/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="pt-pt" href="http://127.0.0.1:8069/pt_PT/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="ro" href="http://127.0.0.1:8069/ro_RO/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="ru" href="http://127.0.0.1:8069/ru_RU/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="sk" href="http://127.0.0.1:8069/sk_SK/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="sl" href="http://127.0.0.1:8069/sl_SI/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="es" href="http://127.0.0.1:8069/es/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="es-es" href="http://127.0.0.1:8069/es_ES/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="sv" href="http://127.0.0.1:8069/sv_SE/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="th" href="http://127.0.0.1:8069/th_TH/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="tr" href="http://127.0.0.1:8069/tr_TR/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="uk" href="http://127.0.0.1:8069/uk_UA/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="vi" href="http://127.0.0.1:8069/vi_VN/app/point-of-sale-restaurant"/>
+        <link rel="alternate" hreflang="x-default" href="http://127.0.0.1:8069/app/point-of-sale-restaurant"/>
+        <link rel="canonical" href="http://127.0.0.1:8069/app/point-of-sale-restaurant"/>
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600&amp;display=swap&amp;subset=latin,latin-ext,vietnamese"/>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Caveat:700&amp;display=swap&amp;subset=latin,latin-ext,vietnamese"/>
+        <link rel="apple-touch-icon" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fwebsite%2F1%2Ffavicon%3Funique%3Ddd95875"/>
+        
+        <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.odoo.com/#organization", "name": "Odoo", "url": "https://www.odoo.com", "logo": "https://www.odoo.com/web/image/website/1/logo"}]}</script>
+        <title>Restaurant POS management system | Odoo</title>
+        <link type="image/x-icon" rel="shortcut icon" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fwebsite%2F1%2Ffavicon%3Funique%3Ddd95875"/>
+                <link type="text/css" rel="stylesheet" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F3306e96%2Fsocial_push_notifications.assets_push_notifications.min.css"/>
+        <link rel="preload" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2Fd57a7bc%2Fweb.material_symbols_outlined.min.woff2" as="font" crossorigin=""/>
+    <link rel="preload" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F422a5b4%2Fweb.odoo_ui_icons.min.woff2" as="font" crossorigin=""/>
+        <link type="text/css" rel="stylesheet" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F9733745%2Fweb.assets_frontend.min.css"/>
+        <script type="text/javascript" src="http://127.0.0.1:8069/odoo_com_my/static/src/js/livechat_cors_shim.js"></script>
+        <script id="web.layout.odooscript" type="text/javascript">
+            var odoo = {
+                csrf_token: "460a3ce9679de821cb935d3603067086761d4a02o1827765021",
+                debug: "",
+            };
+        </script>
+        <script type="text/javascript">
+            odoo.__session_info__ = {"is_admin": false, "is_system": false, "is_public": true, "is_internal_user": false, "is_website_user": true, "uid": null, "registry_hash": "efa9fcc1249463dfa8065f3409d1d1afd6af432d704082aaf0854f3c44307794", "is_frontend": true, "profile_session": null, "profile_collectors": null, "profile_params": null, "show_effect": true, "currencies": {"1": {"name": "EUR", "symbol": "\u20ac", "position": "after", "digits": [69, 2]}, "2": {"name": "USD", "symbol": "US$", "position": "before", "digits": [69, 2]}, "4": {"name": "CAD", "symbol": "CAD", "position": "after", "digits": [69, 2]}, "5": {"name": "CHF", "symbol": "CHF", "position": "after", "digits": [69, 2]}, "6": {"name": "BRL", "symbol": "R$", "position": "before", "digits": [69, 2]}, "7": {"name": "CNY", "symbol": "CNY", "position": "after", "digits": [69, 2]}, "10": {"name": "DKK", "symbol": "kr", "position": "after", "digits": [69, 2]}, "11": {"name": "HUF", "symbol": "HUF", "position": "after", "digits": [69, 2]}, "16": {"name": "PLN", "symbol": "z\u0142", "position": "after", "digits": [69, 2]}, "18": {"name": "GBP", "symbol": "GBP", "position": "after", "digits": [69, 2]}, "19": {"name": "ARS", "symbol": "ARS", "position": "after", "digits": [69, 2]}, "20": {"name": "INR", "symbol": "Rs", "position": "after", "digits": [69, 2]}, "21": {"name": "AUD", "symbol": "AUD", "position": "after", "digits": [69, 2]}, "24": {"name": "VND", "symbol": "\u20ab", "position": "after", "digits": [69, 2]}, "25": {"name": "HKD", "symbol": "HK$", "position": "after", "digits": [69, 2]}, "26": {"name": "JPY", "symbol": "\u00a5", "position": "after", "digits": [69, 2]}, "27": {"name": "BGN", "symbol": "\u043b\u0432", "position": "after", "digits": [69, 2]}, "30": {"name": "RON", "symbol": "kr", "position": "after", "digits": [69, 2]}, "34": {"name": "KRW", "symbol": "\u20a9", "position": "after", "digits": [69, 2]}, "35": {"name": "MXN", "symbol": "Mex$", "position": "before", "digits": [69, 2]}, "36": {"name": "MYR", "symbol": "RM", "position": "after", "digits": [69, 2]}, "37": {"name": "NZD", "symbol": "$", "position": "after", "digits": [69, 2]}, "38": {"name": "PHP", "symbol": "Php", "position": "before", "digits": [69, 2]}, "39": {"name": "SGD", "symbol": "$", "position": "after", "digits": [69, 2]}, "40": {"name": "THB", "symbol": "\u0e3f", "position": "after", "digits": [69, 2]}, "41": {"name": "ZAR", "symbol": "R", "position": "after", "digits": [69, 2]}, "44": {"name": "MUR", "symbol": "Rs", "position": "after", "digits": [69, 2]}, "45": {"name": "XOF", "symbol": "CFA", "position": "after", "digits": [69, 0]}, "59": {"name": "BDT", "symbol": "\u09f3", "position": "after", "digits": [69, 2]}, "80": {"name": "EGP", "symbol": "E\u00a3", "position": "after", "digits": [69, 2]}, "93": {"name": "ISK", "symbol": "kr", "position": "after", "digits": [69, 2]}, "100": {"name": "KES", "symbol": "KSh", "position": "after", "digits": [69, 2]}, "115": {"name": "MNT", "symbol": "\u20ae", "position": "after", "digits": [69, 2]}, "116": {"name": "MAD", "symbol": " \u062f.\u0645", "position": "after", "digits": [69, 2]}, "122": {"name": "MZN", "symbol": "MT", "position": "after", "digits": [69, 2]}, "137": {"name": "AED", "symbol": "AED", "position": "after", "digits": [69, 2]}, "141": {"name": "TND", "symbol": "DT", "position": "after", "digits": [69, 2]}, "146": {"name": "TWD", "symbol": "NT$", "position": "after", "digits": [69, 2]}, "151": {"name": "LKR", "symbol": "Rs", "position": "after", "digits": [69, 2]}, "158": {"name": "SAR", "symbol": "SR", "position": "after", "digits": [69, 2]}, "166": {"name": "QAR", "symbol": "QR", "position": "after", "digits": [69, 2]}, "171": {"name": "PKR", "symbol": "Rs.", "position": "after", "digits": [69, 2]}, "178": {"name": "SEK", "symbol": "kr", "position": "after", "digits": [69, 2]}, "183": {"name": "NOK", "symbol": "kr", "position": "before", "digits": [69, 2]}, "193": {"name": "IDR", "symbol": "Rp", "position": "before", "digits": [69, 2]}, "194": {"name": "CZK", "symbol": "K\u010d", "position": "after", "digits": [69, 2]}}, "quick_login": true, "bundle_params": {"lang": "en_US", "website_id": 1}, "server_version": "20.0+e", "server_version_info": [20, 0, 0, "final", 0, "e"], "test_mode": false, "bus_info": {"last_id": null, "worker_version": "saas-19.5-1"}, "translationURL": "/website/translations", "translation_hash": "", "geoip_country_code": "US", "geoip_phone_code": 1, "lang_url_code": "en_US", "turnstile_site_key": "0x4AAAAAAADwqVOUIWCeR_H8", "public_partner_id": null};
+            if (!/(^|;\s)tz=/.test(document.cookie)) {
+                const userTZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                document.cookie = `tz=${userTZ}; path=/`;
+            }
+        </script>
+        <script type="text/javascript" defer="defer" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2Fc87b067%2Fweb.assets_frontend_minimal.min.js" onerror="__odooAssetError=1"></script>
+        <script type="text/javascript" data-src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2Fec38321%2Fweb.assets_frontend_lazy.min.js" onerror="__odooAssetError=1"></script>
+                <script type="text/javascript" data-src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F0362121%2Fsocial_push_notifications.assets_push_notifications.min.js" onerror="__odooAssetError=1"></script>
+        
+                    <script>
+            
+                if (!window.odoo) {
+                    window.odoo = {};
+                }
+                odoo.__session_info__ = Object.assign(odoo.__session_info__ || {}, {
+                    ...{"bus_info": {"last_id": 1680118827, "worker_version": "saas-19.5-1"}, "server_version": "20.0+e", "server_version_info": [20, 0, 0, "final", 0, "e"]},
+                    livechatData: {
+                        can_load_livechat: true,
+                        serverUrl: "https://www.odoo.com",
+                        options: {"header_background_color": "#714b67", "button_background_color": "#714b67", "title_color": "#FFFFFF", "button_text_color": "#FFFFFF", "button_text": "Chat with a human!", "default_message": "Welcome to Odoo. How can I help you today?", "channel_name": "Odoo Website ALL", "channel_id": 19, "review_link": false, "default_username": "Visitor"},
+                    },
+                    test_mode: false,
+                });
+            
+                    </script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+
+        </script>
+            <noscript>
+                <style>
+                    /* Prevent animated elements hiding */
+                    .o_animate_in_children > * {
+                        opacity: 1!important;
+                        -webkit-transform: scale(1)!important;
+                        -ms-transform: scale(1)!important;
+                        transform: scale(1)!important;
+                    }
+                </style>
+            </noscript>
+        
+    <style data-odoo-align>.o_main_header .o_header_buttons>.nav-item:not(.d-none),.o_main_header .o_header_buttons .nav-item:not(.d-none){display:flex!important;align-items:center!important;height:60px!important;}.o_main_header .o_header_buttons .trial_link{margin:0!important;}.o_main_header .o_wsale_my_cart{display:none!important;}</style></head>
+    <body class="o_id_15373 o_website_url_app_point_of_sale_restaurant">
+        
+
+
+
+
+
+        <div id="wrapwrap" class="    o_point_of_sale___restaurant ">
+            <a class="o_skip_to_content btn btn-primary rounded-0 visually-hidden-focusable position-absolute start-0" href="#wrap">Skip to Content</a>
+                <header id="top" data-anchor="true" data-name="Header" data-extra-items-toggle-aria-label="Extra items button" class="   o_no_autohide_menu o_affix_enabled o_header_fixed o_header_fade_out o_main_header o_not_editable" style=" ">
+    <span id="o_fake_header_disclaimer"></span><div class="o_main_header_main top_menu" id="top_menu">
+                <a class="float-start o_logo" href="http://127.0.0.1:8069/"><span class="visually-hidden">Odoo</span></a>
+                <a href="#" role="button" class="o_mobile_menu_toggle d-inline-block d-lg-none">
+                    <i class="oi" focusable="false" data-icon="menu"></i><span class="visually-hidden">Menu</span>
+                </a>
+                <ul class="o_header_buttons list-unstyled">
+            <li class="o_wsale_my_cart nav-item me-lg-0 d-none">
+                <a href="http://127.0.0.1:8069/shop/cart" class="nav-link px-1" aria-label="Shopping Cart">
+                    <i class="oi" data-icon="shopping_cart"></i><sup class="my_cart_quantity rounded-pill bg-o-color-1 ms-1 py-1 px-2"></sup>
+                </a>
+            </li>
+            <li class="nav-item o_no_autohide_item">
+                <a href="http://127.0.0.1:8069/web/login" class="nav-link">Sign in</a>
+            </li>
+        <li class="nav-item o_no_autohide_item"><a class="btn btn-primary btn-sm text-nowrap trial_link" href="http://127.0.0.1:8069/trial?selected_app=pos_restaurant">Try it free</a>
+        </li>
+                </ul>
+                <ul class="o_primary_nav">
+                    <li class="dropdown">
+                            <a href="#" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" class="dropdown-toggle">
+                                <span class="o_app_name_title">
+                                    Point of Sale
+                                </span>
+                            </a>
+                        <div class="start-0 dropdown-menu o_secondary_nav" data-bs-parent="o_primary_nav">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-lg-3 o_finance_apps ">
+                                        <div class="o_nav_app_family">Finance</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/accounting">Accounting</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/invoicing">Invoicing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/expenses">Expenses</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/sign">Sign</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/spreadsheet">Spreadsheet</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/esg">ESG</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_sale_apps o_highlighted">
+                                        <div class="o_nav_app_family">Sales</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/crm">CRM</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/sales">Sales</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/subscriptions">Subscriptions</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/point-of-sale-shop">POS Shop</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/point-of-sale-restaurant">POS Restaurant</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/rental">Rental</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_website_apps ">
+                                        <div class="o_nav_app_family">Websites</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/website">Website Builder</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/ecommerce">eCommerce</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/events">Events</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/blog">Blog</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/elearning">eLearning</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/forum">Forum</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_inventory_apps ">
+                                        <div class="o_nav_app_family">Supply Chain</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/inventory">Inventory</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/manufacturing">Manufacturing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/maintenance">Maintenance</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/plm">PLM</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/quality">Quality</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/purchase">Purchase</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-3 o_hr_apps ">
+                                        <div class="o_nav_app_family">Human Resources</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/employees">Employees</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/payroll">Payroll</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/recruitment">Recruitment</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/time-off">Time Off</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/appraisals">Appraisals</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/fleet">Fleet</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_marketing_apps ">
+                                        <div class="o_nav_app_family">Marketing</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/social-marketing">Social Marketing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/email-marketing">Email Marketing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/sms-marketing">SMS Marketing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/marketing-automation">Marketing Automation</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/whatsapp">WhatsApp</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/surveys">Surveys</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_services_apps ">
+                                        <div class="o_nav_app_family">Services</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/project">Project</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/timesheet">Timesheets</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/planning">Planning</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/appointments">Appointments</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/live-chat">Live Chat</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/helpdesk">Helpdesk</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_productivity_apps ">
+                                        <div class="o_nav_app_family">Productivity</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/artificial-intelligence">Artificial Intelligence</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/discuss">Discuss</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/voip">Phone</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/iot">IoT</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/documents">Documents</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/knowledge">Knowledge</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="o_store_link d-md-flex justify-content-md-center">
+                                <a class="mx-md-3 px-3 dropdown-item" href="https://apps.odoo.com/apps/modules"><i class="oi oi-fw me-2" data-icon="deployed_code"></i>Third party apps</a>
+                                <a class="mx-md-3 px-3 dropdown-item" href="http://127.0.0.1:8069/app/studio"><i class="oi oi-fw oi-filled me-2" data-icon="edit"></i>Odoo Studio</a>
+                                <a href="https://www.odoo.sh" class="mx-md-3 px-3"><i class="oi oi-fw me-2" data-icon="cloud"></i>Odoo Cloud Platform</a>
+                            </span>
+                        </div>
+                    </li>
+
+
+                        <span class="border-end border-default me-lg-2 d-none d-lg-inline"></span>
+
+    <li role="presentation" class="nav-item ">
+                    <a role="menuitem" href="http://127.0.0.1:8069/app/point-of-sale-restaurant" class="nav-link active">
+                    <span>Restaurant</span>
+                    </a>
+            </li>
+
+    <li role="presentation" class="nav-item ">
+                    <a role="menuitem" href="http://127.0.0.1:8069/app/point-of-sale-restaurant-features" class="nav-link ">
+                    <span>Features</span>
+                    </a>
+            </li>
+
+    <li role="presentation" class="nav-item ">
+                    <a role="menuitem" href="http://127.0.0.1:8069/app/point-of-sale-restaurant-hardware" class="nav-link ">
+                    <span>Hardware</span>
+                    </a>
+            </li>
+                </ul>
+            </div>
+    </header>
+                <main class="">
+                    
+
+                    
+                    <div id="wrap" class="oe_structure x_wd">
+
+                        
+                        <section class="s_wd_hero_banner pt-4 pt-lg-6 pb-5 text-lg-center" data-name="Hero Banner" data-snippet="s_wd_hero_banner">
+                            <div class="container">
+                                <h1 class="display-1 mb-4"><span class="text-o-color-8">All-in-one</span> restaurant POS</h1>
+                                <div class="row justify-content-center">
+                                    <div class="col-lg-10">
+                                        <p class="lead mb-5"><strong>Odoo POS</strong> offers a complete point of sale with mobile ordering, table reservations, online orders, employee planning, and delivery platform integrations.</p>
+                                        <a class="btn btn-lg btn-primary mb-2 me-3" href="http://127.0.0.1:8069/trial?selected_app=pos_restaurant">Start now - It's free</a>
+                <div class="o_schedule_demo ">
+                    
+                        <div class="dropdown">
+                            <a href="#" data-bs-toggle="dropdown" class="dropdown-toggle btn btn-lg btn-light mb-2 x_wd_no_caret">
+                                Meet an advisor
+                            </a>
+                            <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/micro-business-1-5-employees-7440">
+                                            Micro Business (1-5 employees)
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/small-business-6-50-employees-181">
+                                            Small Business (6-50 employees)
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/midsized-company-51-250-employees-6865">
+                                            Midsized company (51-250 employees)
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/micro-entreprise-1-5-employés-français-10498">
+                                            Micro entreprise (1-5 employés) - Français
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/petite-entreprise-6-50-employés-français-1481">
+                                            Petite entreprise (6-50 employés) - Français
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/empresas-pequeñas-50-empleados-español-7511">
+                                            Empresas Pequeñas (&lt;50 empleados) - Español 
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/appointment/large-company-250-employees-1113">
+                                            Large company (250+ employees)
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
+                                    </li>
+                            </ul>
+                        </div>
+                    
+                </div>
+                                        <br/>
+                                        <small>Free, forever, with unlimited users. <a href="#" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-delay="0" title="Your first app is always free with Odoo, including free hosting &amp; support. You&#39;ll only have to pay if you install more applications.">See why</a></small>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        
+                        <section class="s_wd_hero_image bg-200 o_colored_level text-lg-center pt-sm-4 pt-md-5 pb-6 pb-lg-7" data-name="Hero Image" data-snippet="s_wd_hero_image" data-oe-shape-data="{&#39;shape&#39;:&#39;illustration/doodle/01&#39;}">
+                            <div class="o_we_shape o_shape_show_mobile o_illustration_doodle_01"></div>
+                            <div class="container">
+                                <div class="row justify-content-center">
+                                    <div class="col-xl-10 x_wd_corner_highlight_03">
+                                        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Fpos-register.webp" class="img-thumbnail" alt="Restaurant point of sale register with the order and the product grid" loading="lazy"/>
+                                    </div>
+                                </div>
+                                <div class="row justify-content-between align-items-center mt-6">
+                                    <div class="col-lg-6">
+                                        <div class="s_panel_video d-flex align-items-center justify-content-center justify-content-lg-start" data-video-id="pctpdVurqRc">
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fgrey_arrow_loop_03.svg" class="d-none d-xl-block me-3" width="95" alt="" loading="lazy"/>
+                                            <a href="#" class="btn_video_play d-flex align-items-center text-decoration-none">
+                                                <i class="x_wd_icon x_wd_video_play_icon position-relative my-0 mx-4" data-wd-icon="play" data-wd-icon-color="o-color-6" data-wd-icon-size="2" aria-hidden="true"></i>
+                                                <div class="display-5 text-o-color-5 text-start m-0">Odoo PoS Restaurant<br/><span class="text-o-color-1 fs-4">Watch the tour</span></div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 d-none d-lg-block">
+                                        <div class="d-flex align-items-center justify-content-center justify-content-lg-end">
+                                            <a href="http://127.0.0.1:8069/app/point-of-sale-shop" class="d-flex align-items-center text-decoration-none">
+                                                <em class="x_wd_doodle text-o-color-5 text-center text-lg-end m-0">Looking for a retail PoS?<br/><span class="text-o-color-1 fs-4">This way, please!</span></em>
+                                                <img class="bg-white shadow-sm rounded-2 p-3 mx-4" width="80" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fpoint_of_sale%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo Point of Sale icon" loading="lazy"/>
+                                            </a>
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fgrey_arrow_loop_03.svg" class="d-none d-xl-block flip rotate-180" width="95" alt="" loading="lazy"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        
+                        <section class="pt-6 pt-lg-8 pb-sm-5 pb-lg-6">
+                            <div class="container">
+                                <div class="row align-items-end">
+                                    <div class="col-lg-10 col-xl-7 pb-5">
+                                        <h2 class="display-2 mb-5">Every order. Every channel.<br/>One single <span class="x_wd_red_highlight_03">hub.</span></h2>
+                                        <p class="mb-0"><strong>Stop juggling multiple screens.</strong> Whether an order originates from your kiosk, website, dining room, or third-party delivery apps, manage every order seamlessly from one unified control center.</p>
+                                    </div>
+                                    <div class="col-lg-6 offset-lg-6 col-xl-4 offset-xl-1 pb-5">
+                                        <div class="position-relative">
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fgraphics%2Fsparks_red.svg" class="d-none d-lg-block position-absolute bottom-100 start-0 mb-3 ms-5" width="52" alt="" loading="lazy"/>
+                                            <div class="d-flex flex-wrap justify-content-lg-center gap-2">
+                                                <div>
+                                                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Favatar-01.webp" class="d-block rounded-2 mb-2 mx-auto" width="60" alt="" loading="lazy"/>
+                                                    <span class="d-inline-block bg-white border rounded-2 px-3 py-2 small">Dine In</span>
+                                                </div>
+                                                <div>
+                                                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Favatar-02.webp" class="d-block rounded-2 mb-2 mx-auto" width="60" alt="" loading="lazy"/>
+                                                    <span class="d-inline-block bg-white border rounded-2 px-3 py-2 small">Takeout</span>
+                                                </div>
+                                                <div>
+                                                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Favatar-03.webp" class="d-block rounded-2 mb-2 mx-auto" width="60" alt="" loading="lazy"/>
+                                                    <span class="d-inline-block bg-white border rounded-2 px-3 py-2 small">Delivery</span>
+                                                </div>
+                                                <div>
+                                                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Favatar-04.webp" class="d-block rounded-2 mb-2 mx-auto" width="60" alt="" loading="lazy"/>
+                                                    <span class="d-inline-block bg-white border rounded-2 px-3 py-2 small">Food Platform</span>
+                                                </div>
+                                            </div>
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Farrow_md_02.svg" class="d-none d-lg-block position-absolute top-100 end-100 mt-n5 rotate-50" height="100" alt="" loading="lazy"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Fpos-orders-list.webp" class="d-none d-md-block img-fluid rounded-2 border mb-6" alt="Every order from every channel in a single list" loading="lazy"/>
+                                        <div class="d-none d-lg-flex flex-wrap justify-content-center gap-3 gap-xl-4 pb-lg-5">
+                                            
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Fillustrations%2Fcustomer-phone.svg" class="d-none d-lg-block" height="110" alt="" loading="lazy"/>
+                                            <div class="me-4 me-xl-5">
+                                                <h5 class="display-5 text-o-color-5 rotate-350 mb-3">Third-party<br/>delivery apps</h5>
+                                                <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fgrey_arrow_dot_01.svg" class="rotate-300 ms-auto" height="120" alt="" loading="lazy"/>
+                                            </div>
+                                            
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Fpos-delivery-apps.webp" alt="Uber Eats, DoorDash and Deliveroo orders flowing into Odoo" loading="lazy"/>
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Fillustrations%2Fcook.svg" class="d-none d-xl-block align-self-end" height="160" alt="" loading="lazy"/>
+                                            
+                                            <div class="align-self-end">
+                                                <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Fillustrations%2Forder-bag.svg" class="d-none d-lg-block mb-n5" height="75" alt="" loading="lazy"/>
+                                                <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fgrey_arrow_dot_03.svg" class="d-block flip rotate-260 ms-5 ms-xl-4 me-5" height="180" alt="" loading="lazy"/>
+                                            </div>
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Fillustrations%2Fhappy-customer.svg" class="d-none d-lg-block align-self-center mb-4" height="110" alt="" loading="lazy"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        
+                        <section class="pb-7 pb-lg-10">
+                            <div class="container">
+                                <h2 class="display-2 text-lg-center mb-5 mb-lg-7">Clean <span class="x_wd_yellow_highlight_bold_04">interface</span><br/>for lightning-fast service</h2>
+                                <div class="row justify-content-center">
+                                    <div class="col-lg-8 position-relative">
+                                        <div class="s_wd_screenshot_arrow s_wd_screenshot_arrow_left" style="bottom: 92%;">
+                                            <i class="x_wd_icon d-lg-none me-2" data-wd-icon="tick_circle" data-wd-icon-outline="true" data-wd-icon-color="o-color-9" data-wd-icon-size="2" aria-hidden="true"></i>
+                                            <h3 class="display-6 text-o-color-1 mb-0">Create/pause orders</h3>
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fgrey_arrow_sm_03.svg" width="20px" class="rotate-300" alt="" loading="lazy"/>
+                                        </div>
+                                        <div class="s_wd_screenshot_arrow s_wd_screenshot_arrow_left" style="bottom: 52%;">
+                                            <i class="x_wd_icon d-lg-none me-2" data-wd-icon="tick_circle" data-wd-icon-outline="true" data-wd-icon-color="o-color-9" data-wd-icon-size="2" aria-hidden="true"></i>
+                                            <h3 class="display-6 text-o-color-1 mb-0">Manage bookings</h3>
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fgrey_arrow_sm_03.svg" width="20px" class="rotate-300" alt="" loading="lazy"/>
+                                        </div>
+                                        <div class="s_wd_screenshot_arrow s_wd_screenshot_arrow_left" style="top: 52%;">
+                                            <i class="x_wd_icon d-lg-none me-2" data-wd-icon="tick_circle" data-wd-icon-outline="true" data-wd-icon-color="o-color-9" data-wd-icon-size="2" aria-hidden="true"></i>
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fgrey_arrow_sm_02.svg" width="20px" class="flip rotate-200" alt="" loading="lazy"/>
+                                            <h3 class="display-6 text-o-color-1 mb-0">Guest notes</h3>
+                                        </div>
+                                        <div class="s_wd_screenshot_arrow s_wd_screenshot_arrow_left" style="top: 92%;">
+                                            <i class="x_wd_icon d-lg-none me-2" data-wd-icon="tick_circle" data-wd-icon-outline="true" data-wd-icon-color="o-color-9" data-wd-icon-size="2" aria-hidden="true"></i>
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fgrey_arrow_sm_03.svg" width="20px" class="rotate-240" alt="" loading="lazy"/>
+                                            <h3 class="display-6 text-o-color-1 mb-0">Send order to kitchen</h3>
+                                        </div>
+                                        <div class="s_wd_screenshot_arrow s_wd_screenshot_arrow_right" style="bottom: 92%;">
+                                            <i class="x_wd_icon d-lg-none me-2" data-wd-icon="tick_circle" data-wd-icon-outline="true" data-wd-icon-color="o-color-9" data-wd-icon-size="2" aria-hidden="true"></i>
+                                            <h3 class="display-6 text-o-color-1 mb-0">Reliable online and offline</h3>
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fgrey_arrow_sm_03.svg" width="20px" class="rotate-60" alt="" loading="lazy"/>
+                                        </div>
+                                        <div class="s_wd_screenshot_arrow s_wd_screenshot_arrow_right" style="top: 12%;">
+                                            <i class="x_wd_icon d-lg-none me-2" data-wd-icon="tick_circle" data-wd-icon-outline="true" data-wd-icon-color="o-color-9" data-wd-icon-size="2" aria-hidden="true"></i>
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fgrey_arrow_sm_02.svg" width="20px" class="rotate-140" alt="" loading="lazy"/>
+                                            <h3 class="display-6 text-o-color-1 mb-0">Product categories</h3>
+                                        </div>
+                                        <div class="s_wd_screenshot_arrow s_wd_screenshot_arrow_right" style="top: 50%;">
+                                            <i class="x_wd_icon d-lg-none me-2" data-wd-icon="tick_circle" data-wd-icon-outline="true" data-wd-icon-color="o-color-9" data-wd-icon-size="2" aria-hidden="true"></i>
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fgrey_arrow_sm_03.svg" width="20px" class="rotate-130" alt="" loading="lazy"/>
+                                            <h3 class="display-6 text-o-color-1 mb-0">Split payments</h3>
+                                        </div>
+                                        <div class="s_wd_screenshot_arrow s_wd_screenshot_arrow_right" style="top: 88%;">
+                                            <i class="x_wd_icon d-lg-none me-2" data-wd-icon="tick_circle" data-wd-icon-outline="true" data-wd-icon-color="o-color-9" data-wd-icon-size="2" aria-hidden="true"></i>
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fgrey_arrow_sm_03.svg" width="20px" class="rotate-130" alt="" loading="lazy"/>
+                                            <h3 class="display-6 text-o-color-1 mb-0">Intuitive interface</h3>
+                                        </div>
+                                        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Fpos-register.webp" class="img-fluid border rounded-1 mt-5 mt-lg-0" alt="Point of sale register interface" loading="lazy"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        
+                        <section class="pb-5 pb-xl-8">
+                            <div class="container">
+                                <div class="row align-items-center justify-content-center">
+                                    <div class="col-lg-9 text-center pb-sm-5">
+                                        <h2 class="display-2 mb-5"><span class="x_wd_yellow_highlight_01">Self</span> ordering <span class="text-o-color-6">=</span> bigger orders</h2>
+                                        <p class="mb-0"><strong>Give your clients the power to order</strong> and pay instantly from a kiosk or their own phone. Slash wait times, free your servers to deliver great hospitality, and watch your average order size soar.</p>
+                                        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Fillustrations%2Fcustomer-phone-coral.svg" class="d-none d-lg-block position-absolute end-0 mt-n6" width="145" alt="" loading="lazy"/>
+                                    </div>
+                                </div>
+                                <div class="row justify-content-center">
+                                    <div class="col-sm-8 col-lg-4 pb-5 position-relative">
+                                        <em class="x_wd_doodle text-o-color-6 mb-3">Kiosk</em>
+                                        <div class="x_wd_corner_highlight_08">
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Fself-order-kiosk.webp" class="img-fluid d-block mx-auto" width="408" alt="Self-ordering kiosk showing a burger menu" loading="lazy"/>
+                                        </div>
+                                        <i class="x_wd_icon d-none d-lg-block position-absolute bottom-0 start-100 mb-5 rotate-350" data-wd-icon="hand_tap" data-wd-icon-color="o-color-7" data-wd-icon-outline="true" data-wd-icon-size="6" aria-hidden="true"></i>
+                                    </div>
+                                    <div class="col-lg-7 offset-lg-1 pb-5">
+                                        <em class="x_wd_doodle text-o-color-6 mb-3">Mobile device</em>
+                                        <div class="position-relative">
+                                            <div class="d-none d-sm-block position-absolute top-50 start-0 end-0 translate-middle-y rounded-3" style="height: 70%; background: linear-gradient(190deg, #FBB130 0 50%, #CE8D2E 50% 100%);"></div>
+                                            <div class="row g-3 g-lg-4 justify-content-center position-relative">
+                                                <div class="col-sm-6 col-lg-5">
+                                                    <video class="img-thumbnail d-block mx-auto rounded-2 shadow-sm" height="600" autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" preload="metadata" poster="https://odoocdn.com/openerp_website/static/src/img/apps/pos/mobile-screen-poster.webp" aria-label="Ordering a burger and paying from a phone">
+                                                        <source src="https://odoocdn.com/openerp_website/static/src/img/apps/pos/mobile-screen.webm" type="video/webm"/>
+                                                    </video>
+                                                </div>
+                                                <div class="col-sm-6 col-lg-5 d-none d-sm-block">
+                                                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Fself-order-phone-cart.webp" class="img-thumbnail d-block mx-auto rounded-2 shadow-sm" alt="Reviewing the order and paying on a phone" loading="lazy"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        
+                        <section>
+                            <div class="container">
+                                <div class="row g-xl-4 align-items-end">
+                                    <div class="col-lg-4 offset-xl-1 pb-5">
+                                        <div class="d-flex align-items-center justify-content-center justify-content-lg-end">
+                                            <em class="x_wd_doodle text-o-color-9 m-0">Multiple kitchen<br/>and bar displays</em>
+                                            <i class="x_wd_icon flex-shrink-0 rotate-10 ms-3" data-wd-icon-outline="true" data-wd-icon="fork_knife" data-wd-icon-color="o-color-9" data-wd-icon-size="5" aria-hidden="true"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-8 col-xl-7 order-lg-first pb-5">
+                                        <h2 class="display-2 mb-5">No more <span class="x_wd_green_highlight_bold_02">kitchen</span> chaos</h2>
+                                        <p class="mb-0"><strong>Keep your orders moving fast.</strong> The preparation display lets your staff know exactly what to make and when. Dedicated kitchen and bar views ensure smooth service around the clock.</p>
+                                    </div>
+                                    <div class="col-lg-9 offset-lg-3">
+                                        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Fpos-kitchen-toolbar.webp" class="d-none d-sm-block img-fluid border border-bottom-0" alt="Filtering the preparation display by order status" loading="lazy"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        
+                        <section class="bg-200 o_colored_level py-5">
+                            <div class="container">
+                                <div class="row g-xl-4">
+                                    <div class="col-xl-3 d-none d-xl-block">
+                                        <div class="d-flex align-items-center justify-content-end mb-4">
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Favatar-02.webp" class="rounded-2 me-2" width="60" alt="" loading="lazy"/>
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Fpos-kitchen-dish-1.webp" class="img-fluid rounded-2 border shadow-sm" width="105" alt="Salmon and avocado, ordered by a guest" loading="lazy"/>
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Farrow_sm_05.svg" class="ms-2" width="70" alt="" loading="lazy"/>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-end mb-4">
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Favatar-01.webp" class="rounded-2 me-2" width="60" alt="" loading="lazy"/>
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Fpos-kitchen-dish-2.webp" class="img-fluid rounded-2 border shadow-sm" width="105" alt="Spicy tuna sandwich, ordered by a guest" loading="lazy"/>
+                                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Farrow_sm_05.svg" class="ms-2" width="70" alt="" loading="lazy"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-lg-4 col-xl-3 pb-3 pb-lg-0">
+                                        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Forder-card-1005.webp" class="img-fluid rounded-2 border shadow-sm mb-4" alt="" loading="lazy"/>
+                                        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Forder-card-1006.webp" class="img-fluid rounded-2 border shadow-sm mb-4" alt="" loading="lazy"/>
+                                        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Forder-card-t9.webp" class="img-fluid rounded-2 border shadow-sm mb-4" alt="" loading="lazy"/>
+                                    </div>
+                                    <div class="col-sm-6 col-lg-4 col-xl-3 pb-3 pb-lg-0">
+                                        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Forder-card-mnhlaw3l.webp" class="img-fluid rounded-2 border shadow-sm mb-4" alt="" loading="lazy"/>
+                                        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Forder-card-abigail-carter.webp" class="img-fluid rounded-2 border shadow-sm mb-4" alt="" loading="lazy"/>
+                                    </div>
+                                    <div class="col-sm-6 col-lg-4 col-xl-3 d-none d-lg-block">
+                                        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Forder-card-t8.webp" class="img-fluid rounded-2 border shadow-sm mb-4" alt="" loading="lazy"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        
+                        <section class="py-5 pt-lg-7 py-xl-8">
+                            <div class="container">
+                                <div class="row align-items-end">
+                                    <div class="col-lg-8 col-xl-7 pb-5 pb-lg-6">
+                                        <h2 class="display-2 mb-5">Turn restaurant searches into table <span class="x_wd_blue_highlight_bold_05">bookings</span></h2>
+                                        <p class="mb-0"><strong>Let guests book instantly</strong> from your website, Google Maps, or Search via Reserve with Google. Then manage every reservation from a single, unified dashboard.</p>
+                                    </div>
+                                    <div class="col-md-8 offset-md-4 col-lg-4 offset-lg-0 offset-xl-1 position-relative text-end mb-4 mb-sm-n4 mb-lg-n6 zn-1">
+                                        <div class="x_wd_corner_highlight_03 d-none d-lg-inline-block">
+                                            <i class="x_wd_icon mb-5" data-wd-icon="search" data-wd-icon-color="o-color-8" data-wd-icon-size="4" aria-hidden="true"></i>
+                                        </div>
+                                        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Farrow_md_05.svg" class="position-absolute start-0 bottom-0 ms-n7" width="80" alt="" loading="lazy"/>
+                                        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Fpos-booking-details.webp" class="img-fluid rounded-1 border shadow-sm" width="450" alt="" loading="lazy"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-10 pb-5">
+                                        <div class="position-relative small">
+                                            <div class="d-flex text-center rounded-1 overflow-hidden border bg-100 mb-3">
+                                                <div class="border-end py-1" style="width: 20%;">7pm</div>
+                                                <div class="border-end py-1" style="width: 20%;">8pm</div>
+                                                <div class="border-end py-1" style="width: 20%;">9pm</div>
+                                                <div class="border-end py-1" style="width: 20%;">10pm</div>
+                                                <div class="border-end py-1" style="width: 20%;">11pm</div>
+                                            </div>
+                                            <div class="rounded-1 px-2 py-1 mb-1" style="width: 60%; background-color: #bed7f6;">Louis Cicone 2p</div>
+                                            <div class="rounded-1 px-2 py-1 mb-1" style=" width: 80%; margin-left: 10%; background-color: #A0DBA7;">Ethan Carter</div>
+                                            <div class="rounded-1 px-2 py-1 mb-4" style="width: 60%; margin-left: 10%; background-color: #bed7f6;">Audrey Peterson 7p</div>
+                                            <div class="rounded-1 px-2 py-1 mb-1" style="width: 50%; background-color: #A0DBA7;">Robyn Carter 5p</div>
+                                            <div class="rounded-1 px-2 py-1" style="width: 70%; margin-left: 10%; background-color: #f49696;">Troye Knoles 6p</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        
+
+                        
+                        <section class="pb-7">
+                            <div class="container">
+                                <div class="row align-items-center justify-content-center">
+                                    <div class="col-lg-7 col-xl-6 pb-4 pb-lg-5">
+                                        <img class="d-none d-lg-block rotate-350 bg-white shadow-sm rounded-2 p-3 mb-5" width="80" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fai_app%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo AI icon" loading="lazy"/>
+                                        <h2 class="display-2 mb-5">
+                                            Serve more guests<br/>
+                                            <span class="x_wd_display_circle_2">Let AI handle</span> the rest
+                                        </h2>
+                                        <p class="mb-lg-5"><strong>Get rich insights.</strong> Ask Odoo's integrated artificial intelligence for the number of tables booked tonight, your monthly revenue, or your margin per product category.</p>
+                                        <div class="d-flex align-items-center justify-content-center justify-content-lg-start">
+                                            <i class="x_wd_icon flex-shrink-0 rotate-350" data-wd-icon="bulb" data-wd-icon-color="o-color-7" data-wd-icon-size="4" aria-hidden="true"></i>
+                                            <em class="x_wd_doodle text-o-color-5 text-start ms-3">Make better, faster decisions<br/>for your restaurant.</em>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-lg-5 pb-5">
+                                        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fpos%2Fpos-ai-chat.webp" class="img-fluid rounded-2 border mx-auto" width="420" alt="Asking Odoo AI about tonight&#39;s table bookings" loading="lazy"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        
+                        <section class="text-center pb-7 pb-lg-4">
+                            <div class="container">
+                                <div class="d-flex justify-content-center align-items-start">
+                                    <i class="x_wd_icon mt-n3 me-4 me-lg-n6" data-wd-icon="star" data-wd-icon-color="o-color-7" data-wd-icon-outline="true" data-wd-icon-size="3" aria-hidden="true"></i>
+                                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fgrey_arrow_loop_02.svg" height="150px" alt="" class="d-none d-lg-block flip rotate-50 mt-n3 me-3" loading="lazy"/>
+                                    <span class="display-5">But wait! There is more.</span>
+                                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fgraphics%2Fexclamation.svg" class="mt-n6" alt="" loading="lazy"/>
+                                </div>
+                            </div>
+                        </section>
+
+                        
+                        <section class="s_wd_features pt-7 pb-7 bg-200" data-snippet="s_wd_features" data-name="Features">
+                            <div class="container">
+                                <h2 class="display-2 mb-6">All the <span class="x_wd_display_circle">features</span><br/>done <span class="x_wd_display_underline">right</span><span class="text-o-color-8">.</span></h2>
+                                <div class="row">
+                                    <div class="col-lg-6 o_animate o_animate_in_children">
+                                        <div class="s_wd_features_item">
+                                            <h4>Compatible with any device</h4>
+                                            <p>Swift setup on any tablet, desktop, laptop, smartphone, kiosks, and more.</p>
+                                        </div>
+                                        <div class="s_wd_features_item">
+                                            <h4>Custom floor plans</h4>
+                                            <p>Design custom floor plans that match your space, helping staff serve tables faster.</p>
+                                        </div>
+                                        <div class="s_wd_features_item">
+                                            <h4>Split bills & tips</h4>
+                                            <p>Flexible payment management to keep your clients as well as staff satisfied.</p>
+                                        </div>
+                                        <div class="s_wd_features_item">
+                                            <h4>Delivery apps</h4>
+                                            <p>Get more orders through third-party delivery platforms.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 o_animate o_animate_in_children">
+                                        <div class="s_wd_features_item">
+                                            <h4>Payments</h4>
+                                            <p>Cash, checks, and credit card payment methods are available. Payments made offline are automatically synchronized when you are reconnected.</p>
+                                        </div>
+                                        <div class="s_wd_features_item">
+                                            <h4>Kitchen printing</h4>
+                                            <p>Send the order instructions to the bar and kitchen printers according to the product category.</p>
+                                        </div>
+                                        <div class="s_wd_features_item">
+                                            <h4>Customer loyalty</h4>
+                                            <p>Keep track of returning customers and reward them with points, discounts, and more.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="http://127.0.0.1:8069/app/point-of-sale-features" class="display-5 d-block mt-4"> See all features <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fsecondary_arrow_sm_03.svg" width="40px" class="align-baseline o_rtl_flip ms-3" alt="" loading="lazy"/>
+                                </a>
+                            </div>
+                        </section>
+
+                        
+        <section class="s_wd_related_apps py-5 py-lg-7">
+            <div class="container">
+                <h3 class="display-2 mb-4">One <span class="x_wd_display_underline">need</span>, one <span class="x_wd_display_underline">app</span>.</h3>
+                <p class="lead mb-5">Expand as you grow.</p>
+                <div class="row g-4">
+                    
+        <div class="o_app_icon_entry col-lg-6 col-xl-4">
+            <a href="http://127.0.0.1:8069/app/website" class="x_wd_app_entry x_wd_app_entry_small rounded-1 fw-normal p-3 h-100 d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 ">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fwebsite%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo Website icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow-sm p-2" width="68" height="68" loading="lazy"/>
+                    <div class="flex-grow-1 ">
+                        <h5 class="mb-1">Website</h5>
+                        <small class="d-block text-muted">Create a stunning website</small>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="o_app_icon_entry col-lg-6 col-xl-4">
+            <a href="http://127.0.0.1:8069/app/ecommerce" class="x_wd_app_entry x_wd_app_entry_small rounded-1 fw-normal p-3 h-100 d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 ">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fwebsite_sale%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo eCommerce icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow-sm p-2" width="68" height="68" loading="lazy"/>
+                    <div class="flex-grow-1 ">
+                        <h5 class="mb-1">eCommerce</h5>
+                        <small class="d-block text-muted">Sell online</small>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="o_app_icon_entry col-lg-6 col-xl-4">
+            <a href="http://127.0.0.1:8069/app/inventory" class="x_wd_app_entry x_wd_app_entry_small rounded-1 fw-normal p-3 h-100 d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 ">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fstock%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo Inventory icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow-sm p-2" width="68" height="68" loading="lazy"/>
+                    <div class="flex-grow-1 ">
+                        <h5 class="mb-1">Inventory</h5>
+                        <small class="d-block text-muted">Keep track of stock</small>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="o_app_icon_entry col-lg-6 col-xl-4">
+            <a href="http://127.0.0.1:8069/app/email-marketing" class="x_wd_app_entry x_wd_app_entry_small rounded-1 fw-normal p-3 h-100 d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 ">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fmass_mailing%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo Email Marketing icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow-sm p-2" width="68" height="68" loading="lazy"/>
+                    <div class="flex-grow-1 ">
+                        <h5 class="mb-1">Email Marketing</h5>
+                        <small class="d-block text-muted">Create campaigns</small>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="o_app_icon_entry col-lg-6 col-xl-4">
+            <a href="http://127.0.0.1:8069/app/crm" class="x_wd_app_entry x_wd_app_entry_small rounded-1 fw-normal p-3 h-100 d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 ">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fcrm%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo CRM icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow-sm p-2" width="68" height="68" loading="lazy"/>
+                    <div class="flex-grow-1 ">
+                        <h5 class="mb-1">CRM</h5>
+                        <small class="d-block text-muted">Build strong relationships</small>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="o_app_icon_entry col-lg-6 col-xl-4">
+            <a href="http://127.0.0.1:8069/app/accounting" class="x_wd_app_entry x_wd_app_entry_small rounded-1 fw-normal p-3 h-100 d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 ">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Faccountant%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo Accounting icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow-sm p-2" width="68" height="68" loading="lazy"/>
+                    <div class="flex-grow-1 ">
+                        <h5 class="mb-1">Accounting</h5>
+                        <small class="d-block text-muted">Manage finances</small>
+                    </div>
+                </div>
+            </a>
+        </div>
+                        
+                </div>
+                <a href="http://127.0.0.1:8069/page/all-apps" class="display-5 d-block mt-5">See all Apps<img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fsecondary_arrow_sm_03.svg" width="40px" class="align-baseline o_rtl_flip ms-3" alt="" loading="lazy"/></a>
+            </div>
+        </section>
+
+                        
+        <section class="s_wd_users">
+            <div class="container position-relative" style="min-height: 20rem;">
+                <div class="position-absolute top-0 bottom-0 end-0 start-0 d-flex align-items-center justify-content-center" style="z-index: 1;">
+                    <div class="bg-white rounded-pill-md px-lg-8 p-6 text-center">
+                        <h6 class="display-2 position-relative mb-2">
+                            Join 28 million
+                            <span class="x_wd_display_sup d-none d-md-inline text-o-color-7">
+                                <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fgraphics%2Farrow_circular_down_left.svg" height="40px" class="mt-4 ms-n2 me-2" alt="" loading="lazy"/>happy
+                            </span>
+                            users
+                        </h6>
+                        <span class="fs-4">who grow their business with Odoo</span>
+                    </div>
+                </div>
+                <div id="s_wd_users_mosaic" class="d-flex flex-wrap justify-content-between"></div>
+            </div>
+        </section>
+
+                        
+        <section class="s_wd_testimonial">
+            <div class="container">
+                <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fgrey_arrow_loop_02.svg" width="150px" class="d-none d-md-block rotate-350 mt-n5 me-6 mb-5 ms-auto" alt="" loading="lazy"/>
+                <i class="x_wd_icon z-1 mb-n4 ms-5 d-none d-lg-block" data-wd-icon="quotation_marks" data-wd-icon-color="o-color-7" data-wd-icon-size="4" aria-hidden="true"></i>
+                <div class="row g-0 justify-content-between bg-200 rounded-2 p-4 p-md-6 position-relative">
+                    <div class="col-lg-8 pb-3 pb-lg-0">
+                        <blockquote class="blockquote border-0 p-0 fst-normal">
+                            <p class="fw-bold fs-4 mb-0">Odoo is very helpful in assisting us in making high-quality decisions. It&#39;s integrated, user-friendly, and last but not least, it offers exceptional value for the price.</p>
+                        </blockquote>
+                    </div>
+                    <div class="col-lg-4 d-sm-flex flex-lg-column align-items-center align-items-lg-end">
+                        <img height="90px" class="d-none d-sm-block rounded-circle mt-lg-n7 mb-lg-3 me-3 me-lg-0" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fsnippets%2Fs_wd_testimonials%2Favatar%2Fmuhammad_ali.webp" alt="Muhammad Ali Ariansyah picture" loading="lazy"/>
+                        <div class="flex-grow-1 text-lg-end">
+                            <b>Muhammad Ali Ariansyah</b><br/><small>Director of Abuba Steak</small>
+                        </div>
+                        <img width="100px" class="img-thumbnail rounded-1 mt-3 mt-sm-0 mt-lg-3" alt="" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fsnippets%2Fs_wd_testimonials%2Flogo%2Fabuda.webp" loading="lazy"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+                        
+        <section class="s_wd_call_to_action overflow-hidden text-center pt-10 pb-7">
+            <div class="container">
+                <h3 class="display-1 mb-5">
+                            <span class="x_wd_display_fireworks_01">Unleash</span><br/>your <span class="text-o-color-9">growth potential</span>
+                        </h3>
+                <a class="btn btn-lg btn-primary mb-3" href="http://127.0.0.1:8069/trial?selected_app=pos_restaurant">Start now - It's free</a>
+                <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fgreen_arrow_sm_01.svg" class="d-block mx-auto mb-2" alt="" loading="lazy"/>
+                <small>No credit card required <br/> Instant access</small>
+            </div>
+        </section>
+
+                    </div>
+                
+        <div id="o_shared_blocks" class="oe_unremovable"></div>
+                </main><footer id="bottom" data-anchor="true" data-name="Footer" class="o_footer o_colored_level o_cc  o_footer_slideout">
+                    <div id="footer" class="container o_not_editable ">
+                <span class="o_logo d-block mx-auto o_footer_logo my-5" data-wd-logo-variant="inverse" data-wd-logo-size="30"></span>
+                <div class="row">
+                    <div class="col-12 col-lg-7 col-xl-6">
+                        <div class="row">
+                            <div class="col-12 col-md-4 mb-3 mb-md-0">
+                                <div class="row">
+                                    <div class="col-6 col-md-12">
+                                        <span class="o_footer_title">Community</span>
+                                        <ul class="o_footer_links list-unstyled">
+                                            <li><a href="http://127.0.0.1:8069/slides/all/tag/odoo-tutorials-9">Tutorials</a></li>
+                                            <li><a href="http://127.0.0.1:8069/page/docs">Documentation</a></li>
+                                            <li><a href="http://127.0.0.1:8069/forum/help-1">Forum</a></li>
+                                            
+                                        </ul>
+                                    </div>
+                                    <div class="col-6 col-md-12">
+                                        <span class="o_footer_title">Open Source</span>
+                                        <ul class="o_footer_links list-unstyled">
+                                            <li><a href="http://127.0.0.1:8069/page/download">Download</a></li>
+                                            <li class="divider"></li>
+                                            <li><a href="https://github.com/odoo/odoo">Github</a></li>
+                                            <li><a href="https://runbot.odoo.com/">Runbot</a></li>
+                                            <li><a href="https://github.com/odoo/odoo/wiki/Translations">Translations</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <span class="o_footer_title">Services</span>
+                                <ul class="o_footer_links list-unstyled">
+                                    <li><a href="https://www.odoo.sh">Odoo.sh Hosting</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/help">Support</a></li>
+                                    <li><a href="https://upgrade.odoo.com">Upgrade</a></li>
+                                    <li><a href="http://127.0.0.1:8069/page/developers-on-demand">Custom Developments</a></li>
+                                    <li><a href="http://127.0.0.1:8069/education/program">Education</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/accounting-firms">Find an Accountant</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/partners">Find a Partner</a></li>
+                                    <li><a href="http://127.0.0.1:8069/become-a-partner">Become a Partner</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-6 col-md-4 mb-4">
+                                <span class="o_footer_title">About us</span>
+                                <ul class="o_footer_links list-unstyled">
+                                    <li><a href="http://127.0.0.1:8069/page/about-us">Our company</a></li>
+                                    <li><a href="http://127.0.0.1:8069/page/brand-assets">Brand Assets</a></li>
+                                    <li><a href="http://127.0.0.1:8069/contactus">Contact us</a></li>
+                                    <li><a href="http://127.0.0.1:8069/jobs">Jobs</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/events">Events</a></li>
+                                    <li><a href="https://podcast.odoo.com">Podcast</a></li>
+                                    <li><a href="http://127.0.0.1:8069/blog">Blog</a></li>
+                                    <li><a href="http://127.0.0.1:8069/blog/6">Customers</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/legal">Legal</a> <span class="small text-muted">•</span> <a href="http://127.0.0.1:8069/privacy">Privacy</a></li>
+                                    <li><a href="http://127.0.0.1:8069/security">Security</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-5 col-xl-5 offset-xl-1">
+                        <div class="d-flex align-items-center justify-content-between">
+        <div class="js_language_selector o_language_selector dropdown d-print-none o_typeahead">
+            <button type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="border-0 dropdown-toggle btn btn-sm btn-secondary">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fus.png%3Fheight%3D25" alt="" loading="lazy"/>
+                <span class="">English</span>
+            </button>
+            <div role="menu" class="dropdown-menu ">
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ar/app/point-of-sale-restaurant" data-url_code="ar" title=" الْعَرَبيّة" data-value=" الْعَرَبيّة">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fres.lang%2F23%2Fflag_image%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> الْعَرَبيّة</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ca_ES/app/point-of-sale-restaurant" data-url_code="ca_ES" title=" Català" data-value=" Català">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fres.lang%2F30%2Fflag_image%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Català</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/zh_CN/app/point-of-sale-restaurant" data-url_code="zh_CN" title=" 简体中文" data-value=" 简体中文">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fcn.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 简体中文</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/zh_TW/app/point-of-sale-restaurant" data-url_code="zh_TW" title=" 繁體中文 (台灣)" data-value=" 繁體中文 (台灣)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ftw.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 繁體中文 (台灣)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/cs_CZ/app/point-of-sale-restaurant" data-url_code="cs_CZ" title=" Čeština" data-value=" Čeština">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fcz.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Čeština</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/da_DK/app/point-of-sale-restaurant" data-url_code="da_DK" title=" Dansk" data-value=" Dansk">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fdk.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Dansk</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/nl_NL/app/point-of-sale-restaurant" data-url_code="nl_NL" title=" Nederlands" data-value=" Nederlands">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fnl.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Nederlands</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang active" role="menuitem" href="http://127.0.0.1:8069/app/point-of-sale-restaurant" data-url_code="en_US" title="English" data-value="English">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fus.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class="">English</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/fi_FI/app/point-of-sale-restaurant" data-url_code="fi_FI" title=" Suomi" data-value=" Suomi">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ffi.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Suomi</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/fr_FR/app/point-of-sale-restaurant" data-url_code="fr_FR" title=" Français" data-value=" Français">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ffr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Français</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/de_DE/app/point-of-sale-restaurant" data-url_code="de_DE" title=" Deutsch" data-value=" Deutsch">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fde.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Deutsch</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/hi_IN/app/point-of-sale-restaurant" data-url_code="hi_IN" title=" हिंदी" data-value=" हिंदी">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fin.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> हिंदी</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/id_ID/app/point-of-sale-restaurant" data-url_code="id_ID" title=" Bahasa Indonesia" data-value=" Bahasa Indonesia">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fid.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Bahasa Indonesia</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/it_IT/app/point-of-sale-restaurant" data-url_code="it_IT" title=" Italiano" data-value=" Italiano">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fit.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Italiano</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ja_JP/app/point-of-sale-restaurant" data-url_code="ja_JP" title=" 日本語" data-value=" 日本語">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fjp.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 日本語</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ko_KR/app/point-of-sale-restaurant" data-url_code="ko_KR" title=" 한국어 (KR)" data-value=" 한국어 (KR)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fkr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 한국어 (KR)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/lt_LT/app/point-of-sale-restaurant" data-url_code="lt_LT" title=" Lietuvių kalba" data-value=" Lietuvių kalba">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Flt.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Lietuvių kalba</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/pl_PL/app/point-of-sale-restaurant" data-url_code="pl_PL" title=" Język polski" data-value=" Język polski">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fpl.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Język polski</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/pt_BR/app/point-of-sale-restaurant" data-url_code="pt_BR" title=" Português (BR)" data-value=" Português (BR)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fbr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Português (BR)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/pt_PT/app/point-of-sale-restaurant" data-url_code="pt_PT" title=" Português" data-value=" Português">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fpt.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Português</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ro_RO/app/point-of-sale-restaurant" data-url_code="ro_RO" title=" română" data-value=" română">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fro.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> română</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ru_RU/app/point-of-sale-restaurant" data-url_code="ru_RU" title=" русский язык" data-value=" русский язык">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fru.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> русский язык</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/sk_SK/app/point-of-sale-restaurant" data-url_code="sk_SK" title=" Slovenský jazyk" data-value=" Slovenský jazyk">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fsk.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Slovenský jazyk</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/sl_SI/app/point-of-sale-restaurant" data-url_code="sl_SI" title=" Slovenščina" data-value=" Slovenščina">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fsi.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Slovenščina</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/es/app/point-of-sale-restaurant" data-url_code="es" title=" Español (América Latina)" data-value=" Español (América Latina)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2F419.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Español (América Latina)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/es_ES/app/point-of-sale-restaurant" data-url_code="es_ES" title=" Español" data-value=" Español">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fes.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Español</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/sv_SE/app/point-of-sale-restaurant" data-url_code="sv_SE" title=" Svenska" data-value=" Svenska">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fse.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Svenska</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/th_TH/app/point-of-sale-restaurant" data-url_code="th_TH" title=" ภาษาไทย" data-value=" ภาษาไทย">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fth.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> ภาษาไทย</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/tr_TR/app/point-of-sale-restaurant" data-url_code="tr_TR" title=" Türkçe" data-value=" Türkçe">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ftr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Türkçe</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/uk_UA/app/point-of-sale-restaurant" data-url_code="uk_UA" title=" українська" data-value=" українська">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fua.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> українська</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/vi_VN/app/point-of-sale-restaurant" data-url_code="vi_VN" title=" Tiếng Việt" data-value=" Tiếng Việt">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fvn.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Tiếng Việt</span>
+                    </a>
+            </div>
+        </div>
+                        </div>
+                        <hr class="mt-3 mb-4"/>
+                        <p class="small text-muted">Odoo is a suite of open source business apps that cover all your company needs: CRM, eCommerce, accounting, inventory, point of sale, project management, etc.</p>
+                        <p class="small text-muted mb-4">Odoo's unique value proposition is to be at the same time very easy to use and fully integrated.</p>
+                        <div class="o_footer_social_media mb-4">
+                            <a target="_blank" href="https://www.facebook.com/odoo" class="me-3"><i class="oi oi-fw" data-icon="oi_facebook"></i></a>
+                            <a target="_blank" href="https://twitter.com/Odoo" class="me-3"><i class="oi oi-fw" data-icon="oi_x"></i></a>
+                            <a target="_blank" href="https://www.linkedin.com/company/odoo" class="me-3"><i class="oi oi-fw" data-icon="oi_linkedin"></i></a>
+                            <a target="_blank" href="https://github.com/odoo/odoo" class="me-3"><i class="oi oi-fw" data-icon="oi_github"></i></a>
+                            <a target="_blank" href="https://www.instagram.com/odoo.official" class="me-3"><i class="oi oi-fw" data-icon="oi_instagram"></i></a>
+                            <a target="_blank" href="https://www.tiktok.com/@odoo" class="me-3"><i class="oi oi-fw" data-icon="oi_tiktok"></i></a>
+                            <a target="_blank" class="me-3" href="tel:+1(650)691-3277"><i class="oi oi-fw oi-filled" data-icon="phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <div class="o_footer_copyright o_not_editable">
+                <div class="container py-3 text-center">
+                    <a class="small" href="http://127.0.0.1:8069/app/website">Website made with <span class="o_logo" data-wd-logo-variant="inverse" data-wd-logo-size="15"></span></a>
+                </div>
+            </div>
+    </footer>
+
+
+        </div>
+  
+        
+        
+        
+    
+        
+        
+        
+        
+        
+        
+        
+        
+         
+        
+        
+         
+
+
+         
+      
+      
+          
+            <div id="o_live_modal" class="modal fade" tabindex="-1" role="dialog" contentEditable="false">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="mb-0"><b>Odoo Experience</b> on YouTube</h4>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p class="text-black">
+                                <b>1.</b> Use the live chat to ask your questions.<br/>
+                                <b>2.</b> The operator answers within a few minutes.
+                            </p>
+                            <div class="bg-200 py-3">
+                                <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2F2016%2Flive-support%2Finfo.gif" class="img img-fluid" alt="Live support on Youtube" loading="lazy"/>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <a class="btn btn-primary btn-lg" target="_blank" href="http://127.0.0.1:8069/event/odoo-experience-2026-9099/track">Watch now<i class="oi oi-1x ms-1" data-icon="east"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+        </body>
+</html>

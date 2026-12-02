@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-website-id="1" data-main-object="website.page(1,)" data-tracking-enabled="True" dir="ltr">
+
+
+<!--
+        ___  ___   ___   ___           
+       / _ \|   \ / _ \ / _ \          
+      | (_) | |) | (_) | (_) |         
+       \___/|___/ \___/ \___/          
+   ___ _         _ _                   
+  / __| |_  __ _| | |___ _ _  __ _ ___ 
+ | (__| ' \/ _` | | / -_| ' \/ _` / -_)
+  \___|_||_\__,_|_|_\___|_||_\__, \___|
+                             |___/     
+                             
+  If you're the kind of person who reads source code, you should try our challenge:
+  https://www.odoo.com/jobs/challenge
+-->
+
+
+    <head>
+        <meta charset="utf-8"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+      <meta name="mobile-web-app-capable" content="yes"/>
+        <meta name="generator" content="Odoo"/>
+      <meta name="google-site-verification" content="pgjyH0qvN69B0m_HrTKV6h8TVnbRXp5etEHo19unPy4"/>
+        <meta name="description" content="从 ERP 到客户关系管理系统、电子商务和 CMS。下载 Odoo 或在云端使用。借助完全集成的应用一体化平台，拓展您的业务。"/>
+        <meta name="keywords" content="openerp、开源、odoo、业务、应用程序、软件即服务、云端、内部人员、erp、商业软件"/>
+            
+        <meta property="og:type" content="website"/>
+        <meta property="og:title" content="Odoo | 开源企业资源管理及客户关系系统"/>
+        <meta property="og:site_name" content="Odoo"/>
+        <meta property="og:url" content="https://www.odoo.com/zh_CN"/>
+        <meta property="og:image" content="https://www.odoo.com/web/image/website/1/social_default_image"/>
+        <meta property="og:description" content="从 ERP 到客户关系管理系统、电子商务和 CMS。下载 Odoo 或在云端使用。借助完全集成的应用一体化平台，拓展您的业务。"/>
+            
+        <meta name="twitter:card" content="summary_large_image"/>
+        <meta name="twitter:image" content="https://www.odoo.com/web/image/website/1/social_default_image"/>
+        
+        <link rel="alternate" hreflang="ar" href="http://127.0.0.1:8069/ar"/>
+        <link rel="alternate" hreflang="ca" href="http://127.0.0.1:8069/ca_ES"/>
+        <link rel="alternate" hreflang="zh" href="http://127.0.0.1:8069/zh_CN"/>
+        <link rel="alternate" hreflang="zh-tw" href="http://127.0.0.1:8069/zh_TW"/>
+        <link rel="alternate" hreflang="cs" href="http://127.0.0.1:8069/cs_CZ"/>
+        <link rel="alternate" hreflang="da" href="http://127.0.0.1:8069/da_DK"/>
+        <link rel="alternate" hreflang="nl" href="http://127.0.0.1:8069/nl_NL"/>
+        <link rel="alternate" hreflang="en" href="http://127.0.0.1:8069/"/>
+        <link rel="alternate" hreflang="fi" href="http://127.0.0.1:8069/fi_FI"/>
+        <link rel="alternate" hreflang="fr" href="http://127.0.0.1:8069/fr_FR"/>
+        <link rel="alternate" hreflang="de" href="http://127.0.0.1:8069/de_DE"/>
+        <link rel="alternate" hreflang="hi" href="http://127.0.0.1:8069/hi_IN"/>
+        <link rel="alternate" hreflang="id" href="http://127.0.0.1:8069/id_ID"/>
+        <link rel="alternate" hreflang="it" href="http://127.0.0.1:8069/it_IT"/>
+        <link rel="alternate" hreflang="ja" href="http://127.0.0.1:8069/ja_JP"/>
+        <link rel="alternate" hreflang="ko" href="http://127.0.0.1:8069/ko_KR"/>
+        <link rel="alternate" hreflang="lt" href="http://127.0.0.1:8069/lt_LT"/>
+        <link rel="alternate" hreflang="pl" href="http://127.0.0.1:8069/pl_PL"/>
+        <link rel="alternate" hreflang="pt" href="http://127.0.0.1:8069/pt_BR"/>
+        <link rel="alternate" hreflang="pt-pt" href="http://127.0.0.1:8069/pt_PT"/>
+        <link rel="alternate" hreflang="ro" href="http://127.0.0.1:8069/ro_RO"/>
+        <link rel="alternate" hreflang="ru" href="http://127.0.0.1:8069/ru_RU"/>
+        <link rel="alternate" hreflang="sk" href="http://127.0.0.1:8069/sk_SK"/>
+        <link rel="alternate" hreflang="sl" href="http://127.0.0.1:8069/sl_SI"/>
+        <link rel="alternate" hreflang="es" href="http://127.0.0.1:8069/es"/>
+        <link rel="alternate" hreflang="es-es" href="http://127.0.0.1:8069/es_ES"/>
+        <link rel="alternate" hreflang="sv" href="http://127.0.0.1:8069/sv_SE"/>
+        <link rel="alternate" hreflang="th" href="http://127.0.0.1:8069/th_TH"/>
+        <link rel="alternate" hreflang="tr" href="http://127.0.0.1:8069/tr_TR"/>
+        <link rel="alternate" hreflang="uk" href="http://127.0.0.1:8069/uk_UA"/>
+        <link rel="alternate" hreflang="vi" href="http://127.0.0.1:8069/vi_VN"/>
+        <link rel="alternate" hreflang="x-default" href="http://127.0.0.1:8069/"/>
+        <link rel="canonical" href="http://127.0.0.1:8069/zh_CN"/>
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600&amp;display=swap&amp;subset=latin,latin-ext,vietnamese"/>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Caveat:700&amp;display=swap&amp;subset=latin,latin-ext,vietnamese"/>
+        <link rel="apple-touch-icon" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fwebsite%2F1%2Ffavicon%3Funique%3Ddd95875"/>
+        
+        <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.odoo.com/#organization", "name": "Odoo", "url": "https://www.odoo.com", "logo": "https://www.odoo.com/web/image/website/1/logo"}]}</script>
+        <title>Odoo | 开源企业资源管理及客户关系系统</title>
+        <link type="image/x-icon" rel="shortcut icon" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fwebsite%2F1%2Ffavicon%3Funique%3Ddd95875"/>
+                <link type="text/css" rel="stylesheet" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F3306e96%2Fsocial_push_notifications.assets_push_notifications.min.css"/>
+        <link rel="preload" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2Fd57a7bc%2Fweb.material_symbols_outlined.min.woff2" as="font" crossorigin=""/>
+    <link rel="preload" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F422a5b4%2Fweb.odoo_ui_icons.min.woff2" as="font" crossorigin=""/>
+        <link type="text/css" rel="stylesheet" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F9733745%2Fweb.assets_frontend.min.css"/>
+        <script type="text/javascript" src="http://127.0.0.1:8069/odoo_com_my/static/src/js/livechat_cors_shim.js"></script>
+        <script id="web.layout.odooscript" type="text/javascript">
+            var odoo = {
+                csrf_token: "829860cf9db4a8a84227824749fd8b5a18f2cfbco1827705745",
+                debug: "",
+            };
+        </script>
+        <script type="text/javascript">
+            odoo.__session_info__ = {"is_admin": false, "is_system": false, "is_public": true, "is_internal_user": false, "is_website_user": true, "uid": null, "registry_hash": "efa9fcc1249463dfa8065f3409d1d1afd6af432d704082aaf0854f3c44307794", "is_frontend": true, "profile_session": null, "profile_collectors": null, "profile_params": null, "show_effect": true, "currencies": {"1": {"name": "EUR", "symbol": "\u20ac", "position": "after", "digits": [69, 2]}, "2": {"name": "USD", "symbol": "US$", "position": "before", "digits": [69, 2]}, "4": {"name": "CAD", "symbol": "CAD", "position": "after", "digits": [69, 2]}, "5": {"name": "CHF", "symbol": "CHF", "position": "after", "digits": [69, 2]}, "6": {"name": "BRL", "symbol": "R$", "position": "before", "digits": [69, 2]}, "7": {"name": "CNY", "symbol": "CNY", "position": "after", "digits": [69, 2]}, "10": {"name": "DKK", "symbol": "kr", "position": "after", "digits": [69, 2]}, "11": {"name": "HUF", "symbol": "HUF", "position": "after", "digits": [69, 2]}, "16": {"name": "PLN", "symbol": "z\u0142", "position": "after", "digits": [69, 2]}, "18": {"name": "GBP", "symbol": "GBP", "position": "after", "digits": [69, 2]}, "19": {"name": "ARS", "symbol": "ARS", "position": "after", "digits": [69, 2]}, "20": {"name": "INR", "symbol": "Rs", "position": "after", "digits": [69, 2]}, "21": {"name": "AUD", "symbol": "AUD", "position": "after", "digits": [69, 2]}, "24": {"name": "VND", "symbol": "\u20ab", "position": "after", "digits": [69, 2]}, "25": {"name": "HKD", "symbol": "HK$", "position": "after", "digits": [69, 2]}, "26": {"name": "JPY", "symbol": "\u00a5", "position": "after", "digits": [69, 2]}, "27": {"name": "BGN", "symbol": "\u043b\u0432", "position": "after", "digits": [69, 2]}, "30": {"name": "RON", "symbol": "kr", "position": "after", "digits": [69, 2]}, "34": {"name": "KRW", "symbol": "\u20a9", "position": "after", "digits": [69, 2]}, "35": {"name": "MXN", "symbol": "Mex$", "position": "before", "digits": [69, 2]}, "36": {"name": "MYR", "symbol": "RM", "position": "after", "digits": [69, 2]}, "37": {"name": "NZD", "symbol": "$", "position": "after", "digits": [69, 2]}, "38": {"name": "PHP", "symbol": "Php", "position": "before", "digits": [69, 2]}, "39": {"name": "SGD", "symbol": "$", "position": "after", "digits": [69, 2]}, "40": {"name": "THB", "symbol": "\u0e3f", "position": "after", "digits": [69, 2]}, "41": {"name": "ZAR", "symbol": "R", "position": "after", "digits": [69, 2]}, "44": {"name": "MUR", "symbol": "Rs", "position": "after", "digits": [69, 2]}, "45": {"name": "XOF", "symbol": "CFA", "position": "after", "digits": [69, 0]}, "59": {"name": "BDT", "symbol": "\u09f3", "position": "after", "digits": [69, 2]}, "80": {"name": "EGP", "symbol": "E\u00a3", "position": "after", "digits": [69, 2]}, "93": {"name": "ISK", "symbol": "kr", "position": "after", "digits": [69, 2]}, "100": {"name": "KES", "symbol": "KSh", "position": "after", "digits": [69, 2]}, "115": {"name": "MNT", "symbol": "\u20ae", "position": "after", "digits": [69, 2]}, "116": {"name": "MAD", "symbol": " \u062f.\u0645", "position": "after", "digits": [69, 2]}, "122": {"name": "MZN", "symbol": "MT", "position": "after", "digits": [69, 2]}, "137": {"name": "AED", "symbol": "AED", "position": "after", "digits": [69, 2]}, "141": {"name": "TND", "symbol": "DT", "position": "after", "digits": [69, 2]}, "146": {"name": "TWD", "symbol": "NT$", "position": "after", "digits": [69, 2]}, "151": {"name": "LKR", "symbol": "Rs", "position": "after", "digits": [69, 2]}, "158": {"name": "SAR", "symbol": "SR", "position": "after", "digits": [69, 2]}, "166": {"name": "QAR", "symbol": "QR", "position": "after", "digits": [69, 2]}, "171": {"name": "PKR", "symbol": "Rs.", "position": "after", "digits": [69, 2]}, "178": {"name": "SEK", "symbol": "kr", "position": "after", "digits": [69, 2]}, "183": {"name": "NOK", "symbol": "kr", "position": "before", "digits": [69, 2]}, "193": {"name": "IDR", "symbol": "Rp", "position": "before", "digits": [69, 2]}, "194": {"name": "CZK", "symbol": "K\u010d", "position": "after", "digits": [69, 2]}}, "quick_login": true, "bundle_params": {"lang": "zh_CN", "website_id": 1}, "server_version": "20.0+e", "server_version_info": [20, 0, 0, "final", 0, "e"], "test_mode": false, "bus_info": {"last_id": null, "worker_version": "saas-19.5-1"}, "translationURL": "/website/translations", "translation_hash": "", "geoip_country_code": "US", "geoip_phone_code": 1, "lang_url_code": "zh_CN", "turnstile_site_key": "0x4AAAAAAADwqVOUIWCeR_H8", "public_partner_id": null};
+            if (!/(^|;\s)tz=/.test(document.cookie)) {
+                const userTZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                document.cookie = `tz=${userTZ}; path=/`;
+            }
+        </script>
+        <script type="text/javascript" defer="defer" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2Fc87b067%2Fweb.assets_frontend_minimal.min.js" onerror="__odooAssetError=1"></script>
+        <script type="text/javascript" data-src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2Fec38321%2Fweb.assets_frontend_lazy.min.js" onerror="__odooAssetError=1"></script>
+                <script type="text/javascript" data-src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F1c06070%2Fsocial_push_notifications.assets_push_notifications.min.js" onerror="__odooAssetError=1"></script>
+        
+                    <script>
+            
+                if (!window.odoo) {
+                    window.odoo = {};
+                }
+                odoo.__session_info__ = Object.assign(odoo.__session_info__ || {}, {
+                    ...{"bus_info": {"last_id": 1678601368, "worker_version": "saas-19.5-1"}, "server_version": "20.0+e", "server_version_info": [20, 0, 0, "final", 0, "e"]},
+                    livechatData: {
+                        can_load_livechat: true,
+                        serverUrl: "https://www.odoo.com",
+                        options: {"header_background_color": "#714b67", "button_background_color": "#714b67", "title_color": "#FFFFFF", "button_text_color": "#FFFFFF", "button_text": "Chat with a human!", "default_message": "Welcome to Odoo. How can I help you today?", "channel_name": "Odoo Website ALL", "channel_id": 19, "review_link": false, "default_username": "\u8bbf\u95ee\u8005"},
+                    },
+                    test_mode: false,
+                });
+            
+                    </script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+
+        </script>
+            <noscript>
+                <style>
+                    /* Prevent animated elements hiding */
+                    .o_animate_in_children > * {
+                        opacity: 1!important;
+                        -webkit-transform: scale(1)!important;
+                        -ms-transform: scale(1)!important;
+                        transform: scale(1)!important;
+                    }
+                </style>
+            </noscript>
+        
+    <style data-odoo-align>.o_main_header .o_header_buttons>.nav-item:not(.d-none),.o_main_header .o_header_buttons .nav-item:not(.d-none){display:flex!important;align-items:center!important;height:60px!important;}.o_main_header .o_header_buttons .trial_link{margin:0!important;}.o_main_header .o_wsale_my_cart{display:none!important;}</style></head>
+    <body class="o_id_2472 o_website_url_home">
+        
+
+
+
+
+
+        <div id="wrapwrap" class="    o_首页 ">
+            <a class="o_skip_to_content btn btn-primary rounded-0 visually-hidden-focusable position-absolute start-0" href="#wrap">跳至内容</a>
+                <header id="top" data-anchor="true" data-name="Header" data-extra-items-toggle-aria-label="额外项目按钮" class="   o_no_autohide_menu o_affix_enabled o_header_fixed o_header_fade_out o_main_header o_not_editable" style=" ">
+    <span id="o_fake_header_disclaimer"></span><div class="o_main_header_main top_menu" id="top_menu">
+                <a class="float-start o_logo" href="http://127.0.0.1:8069/zh_CN"><span class="visually-hidden">Odoo</span></a>
+                <a href="#" role="button" class="o_mobile_menu_toggle d-inline-block d-lg-none">
+                    <i class="oi" focusable="false" data-icon="menu"></i><span class="visually-hidden">菜单</span>
+                </a>
+                <ul class="o_header_buttons list-unstyled">
+            <li class="o_wsale_my_cart nav-item me-lg-0 d-none">
+                <a href="http://127.0.0.1:8069/zh_CN/shop/cart" class="nav-link px-1" aria-label="Shopping Cart">
+                    <i class="oi" data-icon="shopping_cart"></i><sup class="my_cart_quantity rounded-pill bg-o-color-1 ms-1 py-1 px-2"></sup>
+                </a>
+            </li>
+            <li class="nav-item o_no_autohide_item">
+                <a href="http://127.0.0.1:8069/web/login" class="nav-link">登录</a>
+            </li>
+        <li class="nav-item o_no_autohide_item"><a class="btn btn-primary btn-sm text-nowrap trial_link" href="http://127.0.0.1:8069/zh_CN/trial">免费试用</a>
+        </li>
+                </ul>
+                <ul class="o_primary_nav">
+                    <li class="dropdown">
+                            <a href="#" aria-label="应用程序:使用下拉菜单切换应用程序" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" class="dropdown-toggle x_wd_no_caret">应用程序</a>
+                        <div class="start-0 dropdown-menu o_secondary_nav" data-bs-parent="o_primary_nav">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-lg-3 o_finance_apps ">
+                                        <div class="o_nav_app_family">财务</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/accounting">会计</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/invoicing">发票</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/expenses">费用</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/sign">电子签名</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/spreadsheet">电子表格</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/esg">ESG</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_sale_apps ">
+                                        <div class="o_nav_app_family">销售</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/crm">客户关系管理</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/sales">销售</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/subscriptions">订阅</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/point-of-sale-shop">POS 销售点管理－零售</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/point-of-sale-restaurant">POS 销售点管理 － 餐厅</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/rental">租赁</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_website_apps ">
+                                        <div class="o_nav_app_family">网站</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/website">网站设计</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/ecommerce">电子商务</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/events">近期活动</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/blog">博客</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/elearning">在线学习</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/forum">论坛</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_inventory_apps ">
+                                        <div class="o_nav_app_family">供应链</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/inventory">库存</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/manufacturing">制造</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/maintenance">维护保养</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/plm">产品生命周期</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/quality">品控</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/purchase">采购</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-3 o_hr_apps ">
+                                        <div class="o_nav_app_family">人力资源</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/employees">员工</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/payroll">工资单</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/recruitment">招聘</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/time-off">休假</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/appraisals">评价</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/fleet">车队</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_marketing_apps ">
+                                        <div class="o_nav_app_family">营销</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/social-marketing">社媒营销</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/email-marketing">电邮营销</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/sms-marketing">短信营销</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/marketing-automation">营销自动化</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/whatsapp">WhatsApp</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/surveys">网上调查</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_services_apps ">
+                                        <div class="o_nav_app_family">服务</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/project">项目管理</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/timesheet">工时单</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/planning">排期</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/appointments">预约</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/live-chat">在线客服</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/helpdesk">服务台</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_productivity_apps ">
+                                        <div class="o_nav_app_family">生产力</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/artificial-intelligence">人工智能</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/discuss">讨论</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/voip">电话</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/iot">IoT物联网</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/documents">文档</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/knowledge">知识库</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="o_store_link d-md-flex justify-content-md-center">
+                                <a class="mx-md-3 px-3 dropdown-item" href="https://apps.odoo.com/apps/modules"><i class="oi oi-fw me-2" data-icon="deployed_code"></i>第三方应用软件</a>
+                                <a class="mx-md-3 px-3 dropdown-item" href="http://127.0.0.1:8069/zh_CN/app/studio"><i class="oi oi-fw oi-filled me-2" data-icon="edit"></i>Odoo 定制</a>
+                                <a href="https://www.odoo.sh" class="mx-md-3 px-3"><i class="oi oi-fw me-2" data-icon="cloud"></i>Odoo云端平台</a>
+                            </span>
+                        </div>
+                    </li>
+                        
+                        <li class="dropdown">
+                                <a href="#" aria-label="行业：使用下拉菜单，查找行业相关页面的链接" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" class="dropdown-toggle x_wd_no_caret">行业</a>
+                            <div class="start-0 dropdown-menu o_secondary_nav" data-bs-parent="o_primary_nav">
+                                <div class="container pb-4">
+                                    <div class="row">
+                                        <div class="col-lg-3 o_retail_industries ">
+                                            <div class="o_nav_app_family">零售</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/book-store">书店</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/clothing-store">服装店</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/furniture-store">家具店</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/grocery-store">食品杂货店</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/hardware-store">五金店</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/toy-store">玩具店</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_food_industries ">
+                                            <div class="o_nav_app_family">餐饮与酒店服务</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/bar-pub">酒吧及酒馆</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/restaurant">餐厅</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/fast-food">快餐</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/guest-house">民宿</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/beverage-distributor">饮品分销商</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/hotel">酒店</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_real_estate_industries ">
+                                            <div class="o_nav_app_family">房地产</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/real-estate-agency">房地产代理</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/architecture-firm">建筑师事务所</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/construction/general-contractor">建造业</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/property-management">物业管理</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/gardening">园艺</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/property-owner-association">业主协会</a></li>
+
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_consulting_industries ">
+                                            <div class="o_nav_app_family">咨询</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/accounting-firm">会计师事务所 </a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/odoo-partner">Odoo合作伙伴</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/marketing-agency">市场推广公司</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/law-firm">律师事务所</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/talent-acquisition">人才招聘</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/audit-certification">审核 & 认证</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-3 o_manufacturing_industries ">
+                                            <div class="o_nav_app_family">制造</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/textile-manufacturing">纺织</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/metal-fabricator">金属</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/custom-furniture-production">家具</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/food-distribution">食品</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/micro-brewery">啤酒厂</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/corporate-gifts">企业礼品</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_health_industries ">
+                                            <div class="o_nav_app_family">保健与健身</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/sports-club">Sports Facilities</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/eyewear-store">眼镜店</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/fitness-center">健身中心</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/personal-trainer">私人教练</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/pharmacy">药房</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/hair-salon">发型屋</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_trades_industries ">
+                                            <div class="o_nav_app_family">商贸服务</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/handyman">维修人员</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/it-hardware-support">IT 硬件及支持</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/solar-energy">太阳能系统</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/electronics-store">电子商店</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/cleaning-services">清洁服务</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/hvac-services">暖通空调服务</a></li>
+
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_others_industries ">
+                                            <div class="o_nav_app_family">其他</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/nonprofit-organization">非营利组织</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/environmental-agency">环境机构</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/billboard-rental">广告牌租赁</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/photography">摄影服务</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/bike-leasing">自行车租赁</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/industries/software-reseller">软件经销商</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <span class="o_store_link d-md-flex justify-content-center text-center">
+                                    <a class="fs-6 fw-bold px-3" href="http://127.0.0.1:8069/zh_CN/all-industries">浏览所有行业&#10230</a>
+                                </span>
+                            </div>
+                        </li>
+                        
+                        <li class="dropdown">
+                            <a href="#" aria-label="社区:使用下拉菜单查找到社区相关页面的链接" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" class="dropdown-toggle x_wd_no_caret">社区</a>
+                            <div class="start-0 dropdown-menu o_secondary_nav pb-0" data-bs-parent="o_primary_nav">
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="col-lg-3 o_learn_com">
+                                            <div class="o_nav_com_family">学习</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/slides/all/tag/odoo-tutorials-9">教学视频</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/page/docs">文档</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/slides/all?slide_category=certification">认证</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/training-events">培训</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/blog">博客</a></li>
+                                                <li><a class="dropdown-item" href="https://www.odoo.fm" target="_blank">播客<span class="visually-hidden"> (Open in new tab)</span></a></li>
+                                            </ul>
+                                            <div class="o_nav_com_family mt-lg-5">赋能教育</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/education/program">教育计划</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/education/scale-up-business-game">Scale Up! 商业游戏</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/education/visit-odoo">参观Odoo</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_software_com">
+                                            <div class="o_nav_com_family">获取软件</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/page/download">下载</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/page/editions">版本对比</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/page/release-notes">发布</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_collab_com">
+                                            <div class="o_nav_com_family">合作</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="https://github.com/odoo">Github</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/forum/help-1">论坛</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/events">近期活动</a></li>
+                                                <li><a class="dropdown-item" href="https://github.com/odoo/odoo/wiki/Translations">翻译</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/become-a-partner">成为合作伙伴</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/services/partners">合作伙伴服务</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/accounting-firms/register">注册您的会计事务所</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/affiliate">联盟计划</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_services_com">
+                                            <div class="o_nav_com_family">获取服务</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/partners">寻找合作伙伴</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/accounting-firms">查找会计服务</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li>
+                <div class="o_schedule_demo ">
+                    
+                        <a target="_blank" href="http://127.0.0.1:8069/zh_CN/appointment?filter_appointment_type_ids=%255B7440%252C%2B181%252C%2B6865%252C%2B10498%252C%2B1481%252C%2B7511%252C%2B1113%255D" class="dropdown-item text-start">
+                            预约顾问咨询
+                        </a>
+                    
+                </div>
+                                                </li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/pricing-packs">安装及推行服务</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/blog/customer-reviews-6">客户参考</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/zh_CN/help">支持</a></li>
+                                                <li><a class="dropdown-item" href="https://upgrade.odoo.com">升级</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="o_header_social">
+                                    <div class="social_icons">
+                                        <a target="_blank" href="https://github.com/odoo/odoo" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_github"></i><span class="visually-hidden">Github</span></a>
+                                        <a target="_blank" href="https://www.youtube.com/channel/UCkQPikELWZFLgQNHd73jkdg" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_youtube-play"></i><span class="visually-hidden">Youtube</span></a>
+                                        <a target="_blank" href="https://twitter.com/Odoo" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_x"></i><span class="visually-hidden">Twitter</span></a>
+                                        <a target="_blank" href="https://www.linkedin.com/company/odoo" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_linkedin"></i><span class="visually-hidden">Linkedin</span></a>
+                                        <a target="_blank" href="https://www.instagram.com/odoo.official" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_instagram"></i><span class="visually-hidden">Instagram</span></a>
+                                        <a target="_blank" href="https://www.facebook.com/odoo" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_facebook"></i><span class="visually-hidden">Facebook</span></a>
+                                        <a target="_blank" href="https://www.tiktok.com/@odoo" class="d-inline dropdown-item">
+                                            <svg xmlns="http://www.w3.org/2000/svg" style="width: 15px; margin-top: -3px;" class="custom-tiktok" viewBox="0 0 2859 3333" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"><path d="M2081 0c55 473 319 755 778 785v532c-266 26-499-61-770-225v995c0 1264-1378 1659-1932 753-356-583-138-1606 1004-1647v561c-87 14-180 36-265 65-254 86-398 247-358 531 77 544 1075 705 992-358V1h551z"></path></svg>
+                                        </a>
+                                        <a target="_blank" href="https://podcast.odoo.com" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_spotify"></i><span class="visually-hidden">Spotify</span></a>
+                                    </div>
+                                    <div>
+                                        <a class="d-inline dropdown-item" href="tel:+1(650)691-3277"><i class="oi oi-filled text-muted me-1" data-icon="phone"></i>+1 (650) 691-3277</a>
+                <div class="o_schedule_demo w-auto">
+                    
+                        <a target="_blank" href="http://127.0.0.1:8069/zh_CN/appointment?filter_appointment_type_ids=%255B7440%252C%2B181%252C%2B6865%252C%2B10498%252C%2B1481%252C%2B7511%252C%2B1113%255D" class="dropdown-item d-inline text-start">
+                            <i class="oi oi-filled text-muted" data-icon="calendar_today"></i> 获取演示
+                        </a>
+                    
+                </div>
+                                    </div>
+                                </span>
+                            </div>
+                        </li>
+                        <li><a href="http://127.0.0.1:8069/zh_CN/pricing">定价</a></li>
+                        <li><a href="http://127.0.0.1:8069/zh_CN/help">技术支持</a></li>
+
+
+                </ul>
+            </div>
+    </header>
+                <main class="">
+                    
+
+            
+            <div id="wrap" class="x_wd">
+
+                
+
+                
+                <section class="pt-5 pb-6 text-center">
+                    <div class="container">
+                        <h1 class="display-1">企业<span class="x_wd_yellow_highlight_bold_05">一站式</span>管理专家</h1>
+                        <h2 class="display-3 position-relative mb-5">简单、高效、又 <span class="x_wd_blue_highlight_01 position-relative">实惠！ <em class="x_wd_doodle position-absolute top-100 end-0 d-none d-lg-inline rotate-350 mt-n3 me-n9">
+                                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fgraphics%2Farrow_doodle_1.svg" class="d-block o_rtl_flip mb-3" width="50px" alt="" loading="lazy"/>
+                                <span data-oe-type="monetary" data-oe-expression="pricing.get(&#39;yearly_standard_discounted&#39;, 25)">US$ <span class="oe_currency_value">24.90</span></span> / 月 <br/> 畅享全部应用！ </em>
+                            </span>
+                        </h2>
+                        <a href="http://127.0.0.1:8069/zh_CN/trial" class="btn btn-primary mb-2 me-3">立即使用 <span class="d-none d-md-inline"> - 完全免费</span></a>
+                <div class="o_schedule_demo ">
+                    
+                        <div class="dropdown">
+                            <a href="#" data-bs-toggle="dropdown" class="dropdown-toggle btn btn-light mb-2 x_wd_no_caret">
+                                预约顾问咨询
+                            </a>
+                            <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/zh_CN/appointment/micro-business-1-5-employees-7440">
+                                            Micro Business (1-5 employees)
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/zh_CN/appointment/small-business-6-50-employees-181">
+                                            Small Business (6-50 employees)
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/zh_CN/appointment/midsized-company-51-250-employees-6865">
+                                            Midsized company (51-250 employees)
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/zh_CN/appointment/micro-entreprise-1-5-employés-français-10498">
+                                            Micro entreprise (1-5 employés) - Français
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/zh_CN/appointment/petite-entreprise-6-50-employés-français-1481">
+                                            Petite entreprise (6-50 employés) - Français
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/zh_CN/appointment/empresas-pequeñas-50-empleados-español-7511">
+                                            Empresas Pequeñas (&lt;50 empleados) - Español 
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item fs-6 px-4 py-2" target="_blank" href="http://127.0.0.1:8069/zh_CN/appointment/large-company-250-employees-1113">
+                                            Large company (250+ employees)
+                                        <span class="visually-hidden"> (Open in new tab)</span></a>
+                                    </li>
+                            </ul>
+                        </div>
+                    
+                </div>
+                    </div>
+                </section>
+
+                
+                <section class="bg-200 o_colored_level pt-4 pt-md-6 pb-5 pb-lg-6" data-oe-shape-data="{&#39;shape&#39;:&#39;illustration/doodle/03&#39;}">
+                    <div class="o_we_shape o_illustration_doodle_03"></div>
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fhome%2Fapps_switched.svg" class="x_wd_apps_switched position-absolute start-50 translate-middle zn-2" alt="" loading="lazy"/>
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-xl-9 col-xxl-8 text-center">
+
+                                
+
+                                <div class="x_wd_notification_box position-relative rounded rounded-pill-md">
+                                    <img class="rounded-pill ms-md-2 me-1 me-md-3" height="16px" data-no-post-process="" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fus.png" alt="美国" loading="lazy"/>
+                                    <span class="align-middle fw-bold text-start">CRM &amp; Sales Academy - San Francisco, CA</span>
+                                    <div class="text-nowrap ms-md-3">12月 16, 2026</div>
+                                    <a target="_blank" class="stretched-link text-nowrap mx-md-3 ms-lg-5" href="http://127.0.0.1:8069/event/crm-sales-academy-san-francisco-ca-12928/register">报名 ⟶</a>
+                                </div>
+
+                                
+                                <div class="row x_wd_apps_row mt-5 mt-md-6">
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/accounting" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Faccountant%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 会计 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">会计</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/knowledge" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fknowledge%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 知识库 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">知识库</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/sign" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fsign%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 电子签名 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">电子签名</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/crm" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fcrm%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 客户关系管理 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">客户关系管理</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/studio" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fweb_studio%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 定制 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">定制</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/subscriptions" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fsale_subscription%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 订阅 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">订阅</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/artificial-intelligence" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fai_app%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo AI icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">人工智能</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/point-of-sale-shop" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fpoint_of_sale%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo POS icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">POS</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/discuss" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fmail%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 内部沟通 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">内部沟通</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/documents" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fdocuments%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 文件管理 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">文件管理</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/project" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fproject%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 项目 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">项目</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/timesheet" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fhr_timesheet%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 工时单 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">工时单</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/invoicing" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Faccount%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 发票 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">发票</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/planning" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fplanning%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 排期 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">排期</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/helpdesk" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fhelpdesk%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 服务台 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">服务台</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/ecommerce" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fwebsite_sale%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 电子商务 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">电子商务</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/website" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fwebsite%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 网站 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">网站</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/email-marketing" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fmass_mailing%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 电邮营销 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">电邮营销</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/purchase" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fpurchase%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 采购 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">采购</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/inventory" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fstock%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 库存 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">库存</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/manufacturing" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fmrp%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 制造业 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">制造业</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/sales" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fsale%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 销售 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">销售</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/employees" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fhr%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 员工 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">人力资源</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="mb-3 col-4 col-sm-3 col-lg-2 p-0">
+            <a href="http://127.0.0.1:8069/zh_CN/app/spreadsheet" class="x_wd_app_entry x_wd_app_entry_tiny d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3 flex-column mb-3">
+                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fspreadsheet_dashboard%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo 电子表格仪表板 icon" class="x_wd_app_entry_icon bg-white rounded-1 shadow img-thumbnail" width="80" height="80" loading="lazy"/>
+                    <div class="flex-grow-1 mw-100">
+                        <div class="my-0 text-truncate small text-o-color-5">统计面板</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6 pt40 d-none d-lg-block text-start">
+                                        <div class="form-check form-switch d-inline-block ps-3 x_wd_corner_highlight_04">
+                                            <input class="form-check-input m-0" type="checkbox" role="switch" id="x_wd_apps_switcher" style="width: 3rem; height: 1.5rem;"/>
+                                            <label class="form-check-label fw-bold text-o-color-1 px-3" for="x_wd_apps_switcher">试想一下没有 Odoo 会如何</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 pt40 text-end">
+                                        <a href="http://127.0.0.1:8069/zh_CN/page/all-apps">查看所有应用程序<img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fsecondary_arrow_sm_03.svg" width="40px" class="align-top o_rtl_flip ms-2 me-3" alt="" loading="lazy"/></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section class="bg-200 o_colored_level pb-5 pb-lg-6 text-lg-center">
+                    <div class="container">
+                        <p class="lead mb-5"><strong>想象一下，海量商业应用程序尽在您的指尖。</strong><br class="d-none d-lg-block"/>有什么需要改进吗？我们有相应的应用程序来满足您的需求。<br class="d-none d-lg-block"/>免去复杂流程，不收取额外费用，只需一键安装，即可立即使用。</p>
+                        <p class="lead">再配合原生 AI 人工智能定制化，<br class="d-none d-lg-block"/>逐一击破你的业务痛点、提升员工生产力，轻松放大公司增长潜力！</p>
+                    </div>
+                </section>
+
+                
+                <section class="bg-200 o_colored_level zn-1 pt-6">
+                    <div class="container">
+                        <div class="s_wd_persona position-relative ms-auto mb-n4">
+                            <img class="s_wd_persona_bg" alt="" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fsnippets%2Fs_wd_persona%2Fbg_yellow.svg" loading="lazy"/>
+                            <div class="position-relative bg-white rounded rounded-pill-md shadow p-3 px-md-5">
+                                <i>If you simplify everything, you can do anything!</i>
+                                <br/>
+                                <small class="text-muted">— SAP 前行政总裁 Bill McDermott</small>
+                            </div>
+                            <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fsnippets%2Fs_wd_persona%2Fbill.png" class="s_wd_persona_icon" alt="" loading="lazy"/>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section class="bg-200 o_colored-level overflow-x-hidden pb-5 pb-lg-10">
+                    <div class="container o_container">
+                        <div class="row justify-content-center x_wd_shape x_wd_shape_white x_wd_shape_rs">
+                            <div class="col-lg-10 pt-6">
+                                <h2 class="display-2 text-lg-center mb-6">
+                                    <span class="x_wd_red_highlight_bold_05">提升</span><span class="x_wd_green_highlight_03">您的工作品质</span>
+                                </h2>
+                                <div class="mb-n5 mb-lg-n10 js_wd_video_animation">
+                                    <video loop="loop" muted="muted" playsinline="playsinline" class="img-thumbnail js_wd_video_animation_player">
+                                        <source src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Fvideos%2Fodoo_com%2Fvideo_homepage.webm" type="video/webm"/>
+                                        <source src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Fvideos%2Fodoo_com%2Fvideo_homepage.mp4" type="video/mp4"/>
+                                    </video>
+
+                                    <div class="row align-items-center justify-content-md-center d-none d-md-flex">
+                                        <button type="button" class="btn col col-1 text-primary js_wd_video_animation_toggle" aria-label="播放或暂停视频">
+                                            <i class="oi js_wd_video_animation_toggle_icon" aria-hidden="true" data-icon="play_arrow"></i>
+                                        </button>
+                                        <input class="p-0 col col-6 x_wd_video_animation_progress js_wd_video_animation_progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="视频进度"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section class="bg-200 py-5 py-lg-7" data-oe-shape-data="{&#39;shape&#39;:&#39;illustration/doodle/02&#39;}" style="border-radius: 0 0 10rem 10rem">
+                    <div class="o_we_shape o_illustration_doodle_02" style="background-image: url('http://127.0.0.1:8069/zh_CN/html_editor/shape/illustration%2Fdoodle%2F02.svg?c5=%23F2BB62');"></div>
+                    <div class="container">
+                        <h2 class="display-2 text-lg-center mb-6">促进<span class="x_wd_yellow_highlight_03">生产力</span>的程序</h2>
+                        <div class="row o_grid_mode" data-row-count="16">
+                            <div class="o_grid_item d-none d-lg-block g-height-12" style="grid-area: 3 / 3 / 15 / 11;">
+                                <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fhome%2Fspeed_1.webp" class="img-thumbnail o_anim_fade_in o_animate" alt="" loading="lazy"/>
+                            </div>
+                            <div class="o_grid_item d-none d-lg-block g-col-lg-6 g-height-6" style="grid-area: 11 / 1 / 17 / 7;">
+                                <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fhome%2Fctrl-k-630.gif" alt="" class="img-thumbnail o_anim_fade_in o_animate" loading="lazy"/>
+                            </div>
+                            <div class="o_grid_item d-none d-lg-block g-height-9 g-col-lg-3" style="grid-area: 5 / 9 / 17 / 13;">
+                                <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fhome%2Fspeed_3.webp" alt="" class="img-thumbnail o_anim_fade_in o_animate" loading="lazy"/>
+                            </div>
+                            <div class="o_grid_item d-none d-lg-block g-col-lg-3 g-height-8" style="grid-area: 1 / 1 / 9 / 4;">
+                                <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fhome%2Fspeed_4.webp" alt="" class="img-thumbnail o_anim_fade_in o_animate" loading="lazy"/>
+                            </div>
+                            <div class="o_grid_item d-block d-lg-none">
+                                <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fhome%2Fmobile_productivity.webp" alt="" class="w-100 o_anim_fade_in o_animate" loading="lazy"/>
+                            </div>
+                        </div>
+                        <div class="row justify-content-center">
+                            <div class="co-lg-6 col-xl-5 pt-6 text-lg-center">
+                                <p class="lead mb-4"><strong>体验真正极速，</strong> 告别繁琐数据录入，智能 AI 助手，用户界面更快。90 毫秒内搞定全部操作——比眨眼还快。</p>
+                                <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fgraphics%2Farrow_doodle_3.svg" alt="" class="rotate-40 o_rtl_no_rotate mx-auto mb-4" loading="lazy"/>
+                                <div class="s_panel_video position-relative text-center" data-video-id="5S-1uDGD4GA">
+                                    <a href="#" class="btn_video_play display-5 text-o-color-1 rotate-350 mx-auto" aria-label="播放视频" title="播放视频">
+                                        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fgraphics%2Fyoutube.svg" width="45px" class="me-2" alt="" loading="lazy"/>与 SAP 比较</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section class="text-lg-center pb-5 pt-7">
+                    <div class="container">
+                        <h2 class="display-2 mb-4"><span class="x_wd_red_highlight_01">原生 AI</span> 智能，照顾所有业务流程</h2>
+                        <div class="row justify-content-center">
+                            <div class="col-lg-10 pt-6 js_wd_video_animation">
+                                <video loop="loop" muted="muted" playsinline="playsinline" class="img-thumbnail js_wd_video_animation_player">
+                                    <source src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Fvideos%2Fodoo_com%2Fvideo_ai_homepage.webm" type="video/webm"/>
+                                    <source src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Fvideos%2Fodoo_com%2Fvideo_ai_homepage.mp4" type="video/mp4"/>
+                                </video>
+
+                                <div class="row align-items-center justify-content-md-center d-none d-md-flex">
+                                    <button type="button" class="btn col col-1 text-primary js_wd_video_animation_toggle" aria-label="播放或暂停视频">
+                                        <i class="oi js_wd_video_animation_toggle_icon" aria-hidden="true" data-icon="play_arrow"></i>
+                                    </button>
+                                    <input class="p-0 col col-6 x_wd_video_animation_progress js_wd_video_animation_progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="视频进度"/>
+                                </div>
+                            </div>
+                            <div class="co-lg-6 col-xl-5 pt-6 text-lg-center">
+                                <p class="lead mb-4">面向 AI 时代，实现自动化工作、个性化功能、深入分析数据，<strong>逐步无限扩展</strong>。</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section class="s_wd_features py-5 py-lg-7 bg-200" data-snippet="s_wd_features" data-name="Features">
+                    <div class="container">
+                        <h2 class="display-2 mb-6">一站式 <span class="x_wd_display_circle">ERP</span> 系統<br/>就该<span class="x_wd_display_underline">如此</span><span class="text-o-color-8">！</span>
+                        </h2>
+                        <div class="row">
+                            <div class="col-lg-7">
+                                <div class="s_wd_features_item">
+                                    <h4 class="s_wd_features_title">开源</h4>
+                                    <p>系统技术的背后是一个由超过 10 万名开发者组成的全球社群。我们以开源精神为纽带，共同拥有一个愿景：“创造变革，赋能员工，将公司带入新境界”。</p>
+                                    <p class="mb-4">Odoo 提供两个版本服务：<br/> • <strong>社群版</strong>：开放源码，100% 免费。<br/> • <strong>企业版</strong>：额外应用程序、基础设施及专业服务。</p>
+                                    <a href="http://127.0.0.1:8069/zh_CN/page/editions" class="btn btn-primary">版本对比</a>
+                                </div>
+                                <div class="s_wd_features_item overflow-hidden">
+                                    <h4 class="s_wd_features_title">开放源码 + AI = ❤️</h4>
+                                    <p class="mb-4">使用 <a href="https://www.odoo.sh" target="_blank">Odoo.sh</a> 开发或 vibe-code 新功能及模块。基于 Odoo Open Source 的特性，大型语言模型（LLM）能自学 Odoo 的原始程序码。</p>
+                                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fhome%2Fclaude.webp" class="img-thumbnail pb-0 rounded-0 rounded-top mb-n6" alt="Odoo Sh AI" loading="lazy"/>
+                                </div>
+                                <div class="s_wd_features_item">
+                                    <h4 class="s_wd_features_title">4 万多款社区应用程序</h4>
+                                    <p class="mb-4">基于其开源开发模式，Odoo 成为全球最大的商业应用程序商店。试想一下，无论何种业务需求，都能轻松获取相应的应用程序。</p>
+                                    <a href="https://apps.odoo.com/apps" target="_blank" class="btn btn-primary">浏览社群应用程序</a>
+                                </div>
+                                <div class="s_wd_features_item">
+                                    <h4 class="s_wd_features_title">绝不是说说玩而已</h4>
+                                    <p class="fst-italic mb-0">"大多数软件可能只达到您期望的70%功能和效果。然而，Odoo 远远超出预期，将彻底改变市场格局，带来翻天覆地的变革。" <small>- 匿名同行</small></p>
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="s_wd_features_item">
+                                    <h4 class="s_wd_features_title">没有供应商锁定束缚</h4>
+                                    <p class="mb-4">无专有数据格式，只有 PostgreSQL：数据完全属于您！没有软件束缚：您可以拥有源代码、GitHub访问权限，自由选择在我们的基础设施上托管，或者自行搭建在本地。</p>
+                                    <a href="https://github.com/odoo" target="_blank" class="btn btn-primary">在 GitHub 关注我们</a>
+                                </div>
+                                <div class="s_wd_features_item">
+                                    <h4 class="s_wd_features_title">合理定价</h4>
+                                    <p class="mb-4">没有基于使用量的定价，没有追加销售额外功能，没有长期合约束缚，没有托管限制，更没有意外费用...每个用户只有一次性单一价格，所有服务全包。</p>
+                                    <a href="http://127.0.0.1:8069/zh_CN/pricing" class="btn btn-primary">查看定价</a>
+                                </div>
+                                <div class="s_wd_features_item overflow-hidden">
+                                    <h4 class="s_wd_features_title mb-5">独特价值主张</h4>
+                                    <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fapps%2Fhome%2Funique-value-2024.svg" class="w-100" alt="独特价值" loading="lazy"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section class="d-none d-md-block">
+                    <div class="container">
+                        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fgraphics%2Farrow_doodle_4.svg" width="120px" class="mt-n5 mb-4 rotate-340 o_rtl_flip" alt="" loading="lazy"/>
+                    </div>
+                </section>
+
+                
+        <section class="s_wd_users">
+            <div class="container position-relative" style="min-height: 20rem;">
+                <div class="position-absolute top-0 bottom-0 end-0 start-0 d-flex align-items-center justify-content-center" style="z-index: 1;">
+                    <div class="bg-white rounded-pill-md px-lg-8 p-6 text-center">
+                        <h6 class="display-2 position-relative mb-2">
+                            全球超过 2,800 万
+                            用户们
+                        </h6>
+                        <span class="fs-4">与 Odoo 携手增长业务</span>
+                    </div>
+                </div>
+                <div id="s_wd_users_mosaic" class="d-flex flex-wrap justify-content-between"></div>
+            </div>
+        </section>
+
+                
+        <section class="s_wd_testimonial">
+            <div class="container">
+                <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fgrey_arrow_loop_02.svg" width="150px" class="d-none d-md-block rotate-350 mt-n5 me-6 mb-5 ms-auto" alt="" loading="lazy"/>
+                <i class="x_wd_icon z-1 mb-n4 ms-5 d-none d-lg-block" data-wd-icon="quotation_marks" data-wd-icon-color="o-color-7" data-wd-icon-size="4" aria-hidden="true"></i>
+                <div class="row g-0 justify-content-between bg-200 rounded-2 p-4 p-md-6 position-relative">
+                    <div class="col-lg-8 pb-3 pb-lg-0">
+                        <blockquote class="blockquote border-0 p-0 fst-normal">
+                            <p class="fw-bold fs-4 mb-0">会计文件的处理时间明显缩短，在某些情况下甚至从 2 天缩短到 5 小时。因此，我们现在可以集中精力做最重要的事情：为客户提供报告和建议。</p>
+                        </blockquote>
+                    </div>
+                    <div class="col-lg-4 d-sm-flex flex-lg-column align-items-center align-items-lg-end">
+                        <img height="90px" class="d-none d-sm-block rounded-circle mt-lg-n7 mb-lg-3 me-3 me-lg-0" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fsnippets%2Fs_wd_testimonials%2Favatar%2Fvan_donink.webp" alt="Harry Van Donink 图片" loading="lazy"/>
+                        <div class="flex-grow-1 text-lg-end">
+                            <b>Harry Van Donink</b><br/><small>KPMG 比利时分部首席执行官</small>
+                        </div>
+                        <img width="100px" class="img-thumbnail rounded-1 mt-3 mt-sm-0 mt-lg-3" alt="" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fsnippets%2Fs_wd_testimonials%2Flogo%2Fkpmg_logo.svg" loading="lazy"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+                
+        <section class="s_wd_call_to_action overflow-hidden text-center pt-10 pb-7">
+            <div class="container">
+                <h3 class="display-1 mb-5">
+                    <span class="x_wd_display_fireworks_01">释放</span><br/>您的<span class="text-o-color-9">无限增长潜能</span>
+                </h3>
+                <a class="btn btn-lg btn-primary mb-3" href="http://127.0.0.1:8069/zh_CN/trial">现在开始 - 免费</a>
+                <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fgreen_arrow_sm_01.svg" class="d-block mx-auto mb-2" alt="" loading="lazy"/>
+                <small>无需信用卡，<br/>即时访问</small>
+            </div>
+        </section>
+
+            </div>
+        
+        <div id="o_shared_blocks" class="oe_unremovable"></div>
+                </main><footer id="bottom" data-anchor="true" data-name="Footer" class="o_footer o_colored_level o_cc  o_footer_slideout">
+                    <div id="footer" class="container o_not_editable ">
+                <span class="o_logo d-block mx-auto o_footer_logo my-5" data-wd-logo-variant="inverse" data-wd-logo-size="30"></span>
+                <div class="row">
+                    <div class="col-12 col-lg-7 col-xl-6">
+                        <div class="row">
+                            <div class="col-12 col-md-4 mb-3 mb-md-0">
+                                <div class="row">
+                                    <div class="col-6 col-md-12">
+                                        <span class="o_footer_title">社区</span>
+                                        <ul class="o_footer_links list-unstyled">
+                                            <li><a href="http://127.0.0.1:8069/zh_CN/slides/all/tag/odoo-tutorials-9">教学视频</a></li>
+                                            <li><a href="http://127.0.0.1:8069/zh_CN/page/docs">文档</a></li>
+                                            <li><a href="http://127.0.0.1:8069/zh_CN/forum/help-1">论坛</a></li>
+                                            
+                                        </ul>
+                                    </div>
+                                    <div class="col-6 col-md-12">
+                                        <span class="o_footer_title">开源</span>
+                                        <ul class="o_footer_links list-unstyled">
+                                            <li><a href="http://127.0.0.1:8069/zh_CN/page/download">下载</a></li>
+                                            <li class="divider"></li>
+                                            <li><a href="https://github.com/odoo/odoo">Github</a></li>
+                                            <li><a href="https://runbot.odoo.com/">Runbot</a></li>
+                                            <li><a href="https://github.com/odoo/odoo/wiki/Translations">翻译</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <span class="o_footer_title">服务</span>
+                                <ul class="o_footer_links list-unstyled">
+                                    <li><a href="https://www.odoo.sh">Odoo.sh 托管</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/zh_CN/help">支持</a></li>
+                                    <li><a href="https://upgrade.odoo.com">升级</a></li>
+                                    <li><a href="http://127.0.0.1:8069/zh_CN/page/developers-on-demand">自定义开发服务</a></li>
+                                    <li><a href="http://127.0.0.1:8069/zh_CN/education/program">教育</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/zh_CN/accounting-firms">查找会计服务</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/zh_CN/partners">寻找合作伙伴</a></li>
+                                    <li><a href="http://127.0.0.1:8069/zh_CN/become-a-partner">成为合作伙伴</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-6 col-md-4 mb-4">
+                                <span class="o_footer_title">关于我们</span>
+                                <ul class="o_footer_links list-unstyled">
+                                    <li><a href="http://127.0.0.1:8069/zh_CN/page/about-us">我们的公司</a></li>
+                                    <li><a href="http://127.0.0.1:8069/zh_CN/page/brand-assets">品牌资产</a></li>
+                                    <li><a href="http://127.0.0.1:8069/zh_CN/contactus">联系我们</a></li>
+                                    <li><a href="http://127.0.0.1:8069/zh_CN/jobs">招聘</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/zh_CN/events">近期活动</a></li>
+                                    <li><a href="https://podcast.odoo.com">播客</a></li>
+                                    <li><a href="http://127.0.0.1:8069/zh_CN/blog">博客</a></li>
+                                    <li><a href="http://127.0.0.1:8069/zh_CN/blog/6">客户</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/zh_CN/legal">法律</a> <span class="small text-muted">•</span> <a href="http://127.0.0.1:8069/zh_CN/privacy">隐私</a></li>
+                                    <li><a href="http://127.0.0.1:8069/zh_CN/security">安全</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-5 col-xl-5 offset-xl-1">
+                        <div class="d-flex align-items-center justify-content-between">
+        <div class="js_language_selector o_language_selector dropdown d-print-none o_typeahead">
+            <button type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="border-0 dropdown-toggle btn btn-sm btn-secondary">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fcn.png%3Fheight%3D25" alt="" loading="lazy"/>
+                <span class=""> 简体中文</span>
+            </button>
+            <div role="menu" class="dropdown-menu ">
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ar" data-url_code="ar" title=" الْعَرَبيّة" data-value=" الْعَرَبيّة">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fres.lang%2F23%2Fflag_image%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> الْعَرَبيّة</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ca_ES" data-url_code="ca_ES" title=" Català" data-value=" Català">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fres.lang%2F30%2Fflag_image%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Català</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang active" role="menuitem" href="http://127.0.0.1:8069/zh_CN" data-url_code="zh_CN" title=" 简体中文" data-value=" 简体中文">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fcn.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 简体中文</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/zh_TW" data-url_code="zh_TW" title=" 繁體中文 (台灣)" data-value=" 繁體中文 (台灣)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ftw.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 繁體中文 (台灣)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/cs_CZ" data-url_code="cs_CZ" title=" Čeština" data-value=" Čeština">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fcz.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Čeština</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/da_DK" data-url_code="da_DK" title=" Dansk" data-value=" Dansk">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fdk.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Dansk</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/nl_NL" data-url_code="nl_NL" title=" Nederlands" data-value=" Nederlands">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fnl.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Nederlands</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="" data-url_code="en_US" title="English" data-value="English">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fus.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class="">English</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/fi_FI" data-url_code="fi_FI" title=" Suomi" data-value=" Suomi">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ffi.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Suomi</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/fr_FR" data-url_code="fr_FR" title=" Français" data-value=" Français">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ffr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Français</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/de_DE" data-url_code="de_DE" title=" Deutsch" data-value=" Deutsch">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fde.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Deutsch</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/hi_IN" data-url_code="hi_IN" title=" हिंदी" data-value=" हिंदी">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fin.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> हिंदी</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/id_ID" data-url_code="id_ID" title=" Bahasa Indonesia" data-value=" Bahasa Indonesia">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fid.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Bahasa Indonesia</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/it_IT" data-url_code="it_IT" title=" Italiano" data-value=" Italiano">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fit.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Italiano</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ja_JP" data-url_code="ja_JP" title=" 日本語" data-value=" 日本語">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fjp.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 日本語</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ko_KR" data-url_code="ko_KR" title=" 한국어 (KR)" data-value=" 한국어 (KR)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fkr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 한국어 (KR)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/lt_LT" data-url_code="lt_LT" title=" Lietuvių kalba" data-value=" Lietuvių kalba">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Flt.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Lietuvių kalba</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/pl_PL" data-url_code="pl_PL" title=" Język polski" data-value=" Język polski">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fpl.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Język polski</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/pt_BR" data-url_code="pt_BR" title=" Português (BR)" data-value=" Português (BR)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fbr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Português (BR)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/pt_PT" data-url_code="pt_PT" title=" Português" data-value=" Português">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fpt.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Português</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ro_RO" data-url_code="ro_RO" title=" română" data-value=" română">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fro.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> română</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ru_RU" data-url_code="ru_RU" title=" русский язык" data-value=" русский язык">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fru.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> русский язык</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/sk_SK" data-url_code="sk_SK" title=" Slovenský jazyk" data-value=" Slovenský jazyk">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fsk.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Slovenský jazyk</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/sl_SI" data-url_code="sl_SI" title=" Slovenščina" data-value=" Slovenščina">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fsi.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Slovenščina</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/es" data-url_code="es" title=" Español (América Latina)" data-value=" Español (América Latina)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2F419.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Español (América Latina)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/es_ES" data-url_code="es_ES" title=" Español" data-value=" Español">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fes.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Español</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/sv_SE" data-url_code="sv_SE" title=" Svenska" data-value=" Svenska">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fse.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Svenska</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/th_TH" data-url_code="th_TH" title=" ภาษาไทย" data-value=" ภาษาไทย">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fth.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> ภาษาไทย</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/tr_TR" data-url_code="tr_TR" title=" Türkçe" data-value=" Türkçe">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ftr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Türkçe</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/uk_UA" data-url_code="uk_UA" title=" українська" data-value=" українська">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fua.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> українська</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/vi_VN" data-url_code="vi_VN" title=" Tiếng Việt" data-value=" Tiếng Việt">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fvn.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Tiếng Việt</span>
+                    </a>
+            </div>
+        </div>
+                        </div>
+                        <hr class="mt-3 mb-4"/>
+                        <p class="small text-muted">Odoo致力于为企业管理提供高效智能的开源解决方案，是全球业内高速成长的软件服务商之一，逾七百五十万用户选择Odoo进行数字化升级。通过一系列全业务链覆盖、高度集成、简单易用的商业应用，助力企业实现信息化改革、降本增效并释放公司增长潜力。</p>
+                        <p class="small text-muted mb-4">Odoo独特的价值在于是一款非常容易使用又完全集成的应用。</p>
+                        <div class="o_footer_social_media mb-4">
+                            <a target="_blank" href="https://www.facebook.com/odoo" class="me-3"><i class="oi oi-fw" data-icon="oi_facebook"></i></a>
+                            <a target="_blank" href="https://twitter.com/Odoo" class="me-3"><i class="oi oi-fw" data-icon="oi_x"></i></a>
+                            <a target="_blank" href="https://www.linkedin.com/company/odoo" class="me-3"><i class="oi oi-fw" data-icon="oi_linkedin"></i></a>
+                            <a target="_blank" href="https://github.com/odoo/odoo" class="me-3"><i class="oi oi-fw" data-icon="oi_github"></i></a>
+                            <a target="_blank" href="https://www.instagram.com/odoo.official" class="me-3"><i class="oi oi-fw" data-icon="oi_instagram"></i></a>
+                            <a target="_blank" href="https://www.tiktok.com/@odoo" class="me-3"><i class="oi oi-fw" data-icon="oi_tiktok"></i></a>
+                            <a target="_blank" class="me-3" href="tel:+1(650)691-3277"><i class="oi oi-fw oi-filled" data-icon="phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <div class="o_footer_copyright o_not_editable">
+                <div class="container py-3 text-center">
+                    <a class="small" href="http://127.0.0.1:8069/zh_CN/app/website">Website made with <span class="o_logo" data-wd-logo-variant="inverse" data-wd-logo-size="15"></span></a>
+                </div>
+            </div>
+    </footer>
+
+
+        </div>
+  
+        
+        
+        
+    
+        
+        
+        
+        
+        
+        
+        
+        
+         
+        
+        
+         
+
+
+         
+      
+      
+          
+            <div id="o_live_modal" class="modal fade" tabindex="-1" role="dialog" contentEditable="false">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="mb-0"><b>Odoo Experience</b> on YouTube</h4>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p class="text-black">
+                                <b>1.</b> Use the live chat to ask your questions.<br/>
+                                <b>2.</b> The operator answers within a few minutes.
+                            </p>
+                            <div class="bg-200 py-3">
+                                <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2F2016%2Flive-support%2Finfo.gif" class="img img-fluid" alt="Live support on Youtube" loading="lazy"/>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <a class="btn btn-primary btn-lg" target="_blank" href="http://127.0.0.1:8069/event/odoo-experience-2026-9099/track">Watch now<i class="oi oi-1x ml8" data-icon="east"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+        </body>
+</html>

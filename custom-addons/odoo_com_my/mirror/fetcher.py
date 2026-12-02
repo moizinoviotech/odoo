@@ -716,6 +716,10 @@ def _is_login_document(body: bytes) -> bool:
 
 
 def get_mirror_page(path: str, query: str, base_url: str, force_refresh: bool = False) -> tuple[bytes, str]:
+    # Appointment info pages differ only by the picked time. Use one cached
+    # copy for all times; the controller injects the chosen datetime.
+    if path.startswith("/appointment/") and "/info" in path:
+        query = ""
     # A captured, exact copy of this odoo.com page wins over any rewriting or
     # live fetch, so the local page is byte-for-byte the real site (with all
     # assets pointing at the local CDN proxy).

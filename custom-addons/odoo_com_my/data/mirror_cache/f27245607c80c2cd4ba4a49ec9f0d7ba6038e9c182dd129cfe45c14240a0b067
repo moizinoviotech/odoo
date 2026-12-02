@@ -1,0 +1,1528 @@
+
+<!DOCTYPE html>
+<html lang="en-US" data-website-id="1" data-main-object="event.event(12393,)" data-tracking-enabled="True" dir="ltr">
+
+
+<!--
+        ___  ___   ___   ___           
+       / _ \|   \ / _ \ / _ \          
+      | (_) | |) | (_) | (_) |         
+       \___/|___/ \___/ \___/          
+   ___ _         _ _                   
+  / __| |_  __ _| | |___ _ _  __ _ ___ 
+ | (__| ' \/ _` | | / -_| ' \/ _` / -_)
+  \___|_||_\__,_|_|_\___|_||_\__, \___|
+                             |___/     
+                             
+  If you're the kind of person who reads source code, you should try our challenge:
+  https://www.odoo.com/jobs/challenge
+-->
+
+
+    <head>
+        <meta charset="utf-8"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+      <meta name="mobile-web-app-capable" content="yes"/>
+        <meta name="generator" content="Odoo"/>
+      <meta name="google-site-verification" content="pgjyH0qvN69B0m_HrTKV6h8TVnbRXp5etEHo19unPy4"/>
+            
+        <meta property="og:type" content="website"/>
+        <meta property="og:title" content="AI x Odoo Academy - Buffalo, NY"/>
+        <meta property="og:site_name" content="Odoo"/>
+        <meta property="og:url" content="https://www.odoo.com/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <meta property="og:image" content="https://www.odoo.com/web/image/125740280-2bb2e7e8/Event%20%27AI%20x%20Odoo%20Academy%20-%20Buffalo%2C%20NY%27%20cover%20image.webp"/>
+        <meta property="og:description"/>
+            
+        <meta name="twitter:card" content="summary"/>
+        <meta name="twitter:image" content="https://www.odoo.com/web/image/125740280-2bb2e7e8/Event%20%27AI%20x%20Odoo%20Academy%20-%20Buffalo%2C%20NY%27%20cover%20image.webp"/>
+        
+        <link rel="alternate" hreflang="ar" href="http://127.0.0.1:8069/ar/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="ca" href="http://127.0.0.1:8069/ca_ES/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="zh" href="http://127.0.0.1:8069/zh_CN/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="zh-tw" href="http://127.0.0.1:8069/zh_TW/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="cs" href="http://127.0.0.1:8069/cs_CZ/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="da" href="http://127.0.0.1:8069/da_DK/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="nl" href="http://127.0.0.1:8069/nl_NL/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="en" href="http://127.0.0.1:8069/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="fi" href="http://127.0.0.1:8069/fi_FI/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="fr" href="http://127.0.0.1:8069/fr_FR/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="de" href="http://127.0.0.1:8069/de_DE/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="hi" href="http://127.0.0.1:8069/hi_IN/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="id" href="http://127.0.0.1:8069/id_ID/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="it" href="http://127.0.0.1:8069/it_IT/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="ja" href="http://127.0.0.1:8069/ja_JP/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="ko" href="http://127.0.0.1:8069/ko_KR/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="lt" href="http://127.0.0.1:8069/lt_LT/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="pl" href="http://127.0.0.1:8069/pl_PL/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="pt" href="http://127.0.0.1:8069/pt_BR/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="pt-pt" href="http://127.0.0.1:8069/pt_PT/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="ro" href="http://127.0.0.1:8069/ro_RO/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="ru" href="http://127.0.0.1:8069/ru_RU/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="sk" href="http://127.0.0.1:8069/sk_SK/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="sl" href="http://127.0.0.1:8069/sl_SI/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="es" href="http://127.0.0.1:8069/es/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="es-es" href="http://127.0.0.1:8069/es_ES/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="sv" href="http://127.0.0.1:8069/sv_SE/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="th" href="http://127.0.0.1:8069/th_TH/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="tr" href="http://127.0.0.1:8069/tr_TR/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="uk" href="http://127.0.0.1:8069/uk_UA/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="vi" href="http://127.0.0.1:8069/vi_VN/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="alternate" hreflang="x-default" href="http://127.0.0.1:8069/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        <link rel="canonical" href="http://127.0.0.1:8069/event/ai-x-odoo-academy-buffalo-ny-12393/register"/>
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600&amp;display=swap&amp;subset=latin,latin-ext,vietnamese"/>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Caveat:700&amp;display=swap&amp;subset=latin,latin-ext,vietnamese"/>
+        <link rel="apple-touch-icon" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fwebsite%2F1%2Ffavicon%3Funique%3Ddd95875"/>
+        
+        <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.odoo.com/#organization", "name": "Odoo", "url": "https://www.odoo.com", "logo": "https://www.odoo.com/web/image/website/1/logo"}, {"@type": "Event", "@id": "https://www.odoo.com/event/ai-x-odoo-academy-buffalo-ny-12393/#event", "name": "AI x Odoo Academy - Buffalo, NY", "url": "https://www.odoo.com/event/ai-x-odoo-academy-buffalo-ny-12393", "startDate": "2026-12-03T14:00:00+00:00", "endDate": "2026-12-03T22:00:00+00:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "Odoo Inc. (Buffalo, NY)", "address": {"@type": "PostalAddress", "streetAddress": "40 Fountain Plaza, Suite 1200", "addressLocality": "Buffalo", "postalCode": "14202", "addressRegion": "NY", "addressCountry": "US"}}, "offers": [{"@type": "Offer", "name": "Registration", "price": 0.0, "priceCurrency": "USD", "availability": "https://schema.org/InStock", "validThrough": "2026-12-03T14:00:00+00:00", "url": "https://www.odoo.com/event/ai-x-odoo-academy-buffalo-ny-12393/register"}], "description": "FREE TRAINING Training will be given in ENGLISH . Lunch is included . Participants must bring their OWN laptop for the practical exercises. For any inquiries, feel free to reach out to us at ellee@odoo.com Seats are limited, and registration is on a first-come, first-served basis. Odoo Academy is a series of one-day , free training sessions where participants can learn directly from our seasoned experts . Master a specific Odoo application or delve into industry-specific functionalities. Expert-led training Our experienced instructors will guide you through hands-on exercises and real-world scenarios, ensuring you gain practical insights and mastery over Odoo's powerful features. Tailored to your needs Whether you're a beginner or an experienced user, Odoo Academy offers sessions tailored to your skill level and interests. Choose from a variety of topics spanning different applications and industries. Purchase Invoicing Inventory eCommerce ...and much more! Interactive learning Engage in dynamic discussions, QA sessions, and networking opportunities with fellow participants and industry peers. Collaborate, share experiences, and expand your professional network. Agenda Our inaugural sessions are set to kick off soon, and spaces are limited. Be sure to secure your spot early to reserve your seat at the forefront of Odoo innovation. Welcome 09:00 am PART 1: Introduction Database Configuration PART 2: Artificial Intelligence Basics PART 3: Building Odoo AI Fields Lunch 11:30 pm PART 4: Building Smart Automations and Using AI Chat Assistants PART 5: Odoo AI Agents PART 6: QA and Conclusion End 5:00 pm Register Save the date and stay tuned!", "image": "https://www.odoo.com/web/image/125740280-2bb2e7e8/Event%20%27AI%20x%20Odoo%20Academy%20-%20Buffalo%2C%20NY%27%20cover%20image.webp", "organizer": {"@type": "Organization", "name": "Odoo Inc.", "url": "https://www.odoo.com"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.odoo.com/"}, {"@type": "ListItem", "position": 2, "name": "Events", "item": "https://www.odoo.com/event"}, {"@type": "ListItem", "position": 3, "name": "AI x Odoo Academy - Buffalo, NY", "item": "https://www.odoo.com/event/ai-x-odoo-academy-buffalo-ny-12393"}]}]}</script>
+        <title>AI x Odoo Academy - Buffalo, NY | Odoo</title>
+        <link type="image/x-icon" rel="shortcut icon" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fwebsite%2F1%2Ffavicon%3Funique%3Ddd95875"/>
+                <link type="text/css" rel="stylesheet" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F3306e96%2Fsocial_push_notifications.assets_push_notifications.min.css"/>
+        <link rel="preload" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2Fd57a7bc%2Fweb.material_symbols_outlined.min.woff2" as="font" crossorigin=""/>
+    <link rel="preload" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F422a5b4%2Fweb.odoo_ui_icons.min.woff2" as="font" crossorigin=""/>
+        <link type="text/css" rel="stylesheet" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F9733745%2Fweb.assets_frontend.min.css"/>
+        <script type="text/javascript" src="http://127.0.0.1:8069/odoo_com_my/static/src/js/livechat_cors_shim.js"></script>
+        <script id="web.layout.odooscript" type="text/javascript">
+            var odoo = {
+                csrf_token: "aea3ce3715c3dde2505b2e036dfff4403e66da2bo1827706368",
+                debug: "",
+            };
+        </script>
+        <script type="text/javascript">
+            odoo.__session_info__ = {"is_admin": false, "is_system": false, "is_public": true, "is_internal_user": false, "is_website_user": true, "uid": null, "registry_hash": "efa9fcc1249463dfa8065f3409d1d1afd6af432d704082aaf0854f3c44307794", "is_frontend": true, "profile_session": null, "profile_collectors": null, "profile_params": null, "show_effect": true, "currencies": {"1": {"name": "EUR", "symbol": "\u20ac", "position": "after", "digits": [69, 2]}, "2": {"name": "USD", "symbol": "US$", "position": "before", "digits": [69, 2]}, "4": {"name": "CAD", "symbol": "CAD", "position": "after", "digits": [69, 2]}, "5": {"name": "CHF", "symbol": "CHF", "position": "after", "digits": [69, 2]}, "6": {"name": "BRL", "symbol": "R$", "position": "before", "digits": [69, 2]}, "7": {"name": "CNY", "symbol": "CNY", "position": "after", "digits": [69, 2]}, "10": {"name": "DKK", "symbol": "kr", "position": "after", "digits": [69, 2]}, "11": {"name": "HUF", "symbol": "HUF", "position": "after", "digits": [69, 2]}, "16": {"name": "PLN", "symbol": "z\u0142", "position": "after", "digits": [69, 2]}, "18": {"name": "GBP", "symbol": "GBP", "position": "after", "digits": [69, 2]}, "19": {"name": "ARS", "symbol": "ARS", "position": "after", "digits": [69, 2]}, "20": {"name": "INR", "symbol": "Rs", "position": "after", "digits": [69, 2]}, "21": {"name": "AUD", "symbol": "AUD", "position": "after", "digits": [69, 2]}, "24": {"name": "VND", "symbol": "\u20ab", "position": "after", "digits": [69, 2]}, "25": {"name": "HKD", "symbol": "HK$", "position": "after", "digits": [69, 2]}, "26": {"name": "JPY", "symbol": "\u00a5", "position": "after", "digits": [69, 2]}, "27": {"name": "BGN", "symbol": "\u043b\u0432", "position": "after", "digits": [69, 2]}, "30": {"name": "RON", "symbol": "kr", "position": "after", "digits": [69, 2]}, "34": {"name": "KRW", "symbol": "\u20a9", "position": "after", "digits": [69, 2]}, "35": {"name": "MXN", "symbol": "Mex$", "position": "before", "digits": [69, 2]}, "36": {"name": "MYR", "symbol": "RM", "position": "after", "digits": [69, 2]}, "37": {"name": "NZD", "symbol": "$", "position": "after", "digits": [69, 2]}, "38": {"name": "PHP", "symbol": "Php", "position": "before", "digits": [69, 2]}, "39": {"name": "SGD", "symbol": "$", "position": "after", "digits": [69, 2]}, "40": {"name": "THB", "symbol": "\u0e3f", "position": "after", "digits": [69, 2]}, "41": {"name": "ZAR", "symbol": "R", "position": "after", "digits": [69, 2]}, "44": {"name": "MUR", "symbol": "Rs", "position": "after", "digits": [69, 2]}, "45": {"name": "XOF", "symbol": "CFA", "position": "after", "digits": [69, 0]}, "59": {"name": "BDT", "symbol": "\u09f3", "position": "after", "digits": [69, 2]}, "80": {"name": "EGP", "symbol": "E\u00a3", "position": "after", "digits": [69, 2]}, "93": {"name": "ISK", "symbol": "kr", "position": "after", "digits": [69, 2]}, "100": {"name": "KES", "symbol": "KSh", "position": "after", "digits": [69, 2]}, "115": {"name": "MNT", "symbol": "\u20ae", "position": "after", "digits": [69, 2]}, "116": {"name": "MAD", "symbol": " \u062f.\u0645", "position": "after", "digits": [69, 2]}, "122": {"name": "MZN", "symbol": "MT", "position": "after", "digits": [69, 2]}, "137": {"name": "AED", "symbol": "AED", "position": "after", "digits": [69, 2]}, "141": {"name": "TND", "symbol": "DT", "position": "after", "digits": [69, 2]}, "146": {"name": "TWD", "symbol": "NT$", "position": "after", "digits": [69, 2]}, "151": {"name": "LKR", "symbol": "Rs", "position": "after", "digits": [69, 2]}, "158": {"name": "SAR", "symbol": "SR", "position": "after", "digits": [69, 2]}, "166": {"name": "QAR", "symbol": "QR", "position": "after", "digits": [69, 2]}, "171": {"name": "PKR", "symbol": "Rs.", "position": "after", "digits": [69, 2]}, "178": {"name": "SEK", "symbol": "kr", "position": "after", "digits": [69, 2]}, "183": {"name": "NOK", "symbol": "kr", "position": "before", "digits": [69, 2]}, "193": {"name": "IDR", "symbol": "Rp", "position": "before", "digits": [69, 2]}, "194": {"name": "CZK", "symbol": "K\u010d", "position": "after", "digits": [69, 2]}}, "quick_login": true, "bundle_params": {"lang": "en_US", "website_id": 1}, "server_version": "20.0+e", "server_version_info": [20, 0, 0, "final", 0, "e"], "test_mode": false, "bus_info": {"last_id": null, "worker_version": "saas-19.5-1"}, "translationURL": "/website/translations", "translation_hash": "c99b8289611994524119baf2610b3b9cebc86c42", "geoip_country_code": "US", "geoip_phone_code": 1, "lang_url_code": "en_US", "turnstile_site_key": "0x4AAAAAAADwqVOUIWCeR_H8", "public_partner_id": null};
+            if (!/(^|;\s)tz=/.test(document.cookie)) {
+                const userTZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                document.cookie = `tz=${userTZ}; path=/`;
+            }
+        </script>
+        <script type="text/javascript" defer="defer" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2Fc87b067%2Fweb.assets_frontend_minimal.min.js" onerror="__odooAssetError=1"></script>
+        <script type="text/javascript" data-src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2Fec38321%2Fweb.assets_frontend_lazy.min.js" onerror="__odooAssetError=1"></script>
+                <script type="text/javascript" data-src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F1c06070%2Fsocial_push_notifications.assets_push_notifications.min.js" onerror="__odooAssetError=1"></script>
+        
+            
+    <link rel="manifest" href="http://127.0.0.1:8069/event/manifest.webmanifest" crossorigin="use-credentials"/>
+    <link rel="apple-touch-icon" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fwebsite%2F1%2Fapp_icon%2F192x192%3Funique%3Ddd95875"/>
+    <meta name="theme-color" content="#875A7B"/>
+        
+                    <script>
+            
+                if (!window.odoo) {
+                    window.odoo = {};
+                }
+                odoo.__session_info__ = Object.assign(odoo.__session_info__ || {}, {
+                    ...{"bus_info": {"last_id": 1678606053, "worker_version": "saas-19.5-1"}, "server_version": "20.0+e", "server_version_info": [20, 0, 0, "final", 0, "e"]},
+                    livechatData: {
+                        can_load_livechat: true,
+                        serverUrl: "https://www.odoo.com",
+                        options: {"header_background_color": "#714b67", "button_background_color": "#714b67", "title_color": "#FFFFFF", "button_text_color": "#FFFFFF", "button_text": "Chat with a human!", "default_message": "Welcome to Odoo. How can I help you today?", "channel_name": "Odoo Website ALL", "channel_id": 19, "review_link": false, "default_username": "Visitor"},
+                    },
+                    test_mode: false,
+                });
+            
+                    </script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+
+        </script>
+            <noscript>
+                <style>
+                    /* Prevent animated elements hiding */
+                    .o_animate_in_children > * {
+                        opacity: 1!important;
+                        -webkit-transform: scale(1)!important;
+                        -ms-transform: scale(1)!important;
+                        transform: scale(1)!important;
+                    }
+                </style>
+            </noscript>
+        
+    <style data-odoo-align>.o_main_header .o_header_buttons>.nav-item:not(.d-none),.o_main_header .o_header_buttons .nav-item:not(.d-none){display:flex!important;align-items:center!important;height:60px!important;}.o_main_header .o_header_buttons .trial_link{margin:0!important;}.o_main_header .o_wsale_my_cart{display:none!important;}</style></head>
+    <body class=" o_website_event_event_description_full o_website_url_event_ai_x_odoo_academy_buffalo_ny_12393">
+        
+
+
+
+
+
+        <div id="wrapwrap" class="event    o_ai_x_odoo_academy___buffalo,_ny ">
+            <a class="o_skip_to_content btn btn-primary rounded-0 visually-hidden-focusable position-absolute start-0" href="#wrap">Skip to Content</a>
+                <header id="top" data-anchor="true" data-name="Header" data-extra-items-toggle-aria-label="Extra items button" class="   o_no_autohide_menu o_affix_enabled o_header_fixed o_header_fade_out o_main_header o_not_editable" style=" ">
+    <span id="o_fake_header_disclaimer"></span><div class="o_main_header_main top_menu" id="top_menu">
+                <a class="float-start o_logo" href="http://127.0.0.1:8069/"><span class="visually-hidden">Odoo</span></a>
+                <a href="#" role="button" class="o_mobile_menu_toggle d-inline-block d-lg-none">
+                    <i class="oi" focusable="false" data-icon="menu"></i><span class="visually-hidden">Menu</span>
+                </a>
+                <ul class="o_header_buttons list-unstyled">
+            <li class="o_wsale_my_cart nav-item me-lg-0 d-none">
+                <a href="http://127.0.0.1:8069/shop/cart" class="nav-link px-1" aria-label="Shopping Cart">
+                    <i class="oi" data-icon="shopping_cart"></i><sup class="my_cart_quantity rounded-pill bg-o-color-1 ms-1 py-1 px-2"></sup>
+                </a>
+            </li>
+            <li class="nav-item o_no_autohide_item">
+                <a href="http://127.0.0.1:8069/web/login" class="nav-link">Sign in</a>
+            </li>
+        <li class="nav-item o_no_autohide_item"><a class="btn btn-primary btn-sm text-nowrap trial_link" href="http://127.0.0.1:8069/trial">Try it free</a>
+        </li>
+                </ul>
+                <ul class="o_primary_nav">
+                    <li class="dropdown">
+                            <a href="#" aria-label="Apps: use the dropdown menu to switch apps" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" class="dropdown-toggle x_wd_no_caret">Apps</a>
+                        <div class="start-0 dropdown-menu o_secondary_nav" data-bs-parent="o_primary_nav">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-lg-3 o_finance_apps ">
+                                        <div class="o_nav_app_family">Finance</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/accounting">Accounting</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/invoicing">Invoicing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/expenses">Expenses</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/sign">Sign</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/spreadsheet">Spreadsheet</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/esg">ESG</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_sale_apps ">
+                                        <div class="o_nav_app_family">Sales</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/crm">CRM</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/sales">Sales</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/subscriptions">Subscriptions</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/point-of-sale-shop">POS Shop</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/point-of-sale-restaurant">POS Restaurant</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/rental">Rental</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_website_apps ">
+                                        <div class="o_nav_app_family">Websites</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/website">Website Builder</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/ecommerce">eCommerce</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/events">Events</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/blog">Blog</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/elearning">eLearning</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/forum">Forum</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_inventory_apps ">
+                                        <div class="o_nav_app_family">Supply Chain</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/inventory">Inventory</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/manufacturing">Manufacturing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/maintenance">Maintenance</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/plm">PLM</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/quality">Quality</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/purchase">Purchase</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-3 o_hr_apps ">
+                                        <div class="o_nav_app_family">Human Resources</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/employees">Employees</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/payroll">Payroll</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/recruitment">Recruitment</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/time-off">Time Off</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/appraisals">Appraisals</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/fleet">Fleet</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_marketing_apps ">
+                                        <div class="o_nav_app_family">Marketing</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/social-marketing">Social Marketing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/email-marketing">Email Marketing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/sms-marketing">SMS Marketing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/marketing-automation">Marketing Automation</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/whatsapp">WhatsApp</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/surveys">Surveys</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_services_apps ">
+                                        <div class="o_nav_app_family">Services</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/project">Project</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/timesheet">Timesheets</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/planning">Planning</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/appointments">Appointments</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/live-chat">Live Chat</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/helpdesk">Helpdesk</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_productivity_apps ">
+                                        <div class="o_nav_app_family">Productivity</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/artificial-intelligence">Artificial Intelligence</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/discuss">Discuss</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/voip">Phone</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/iot">IoT</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/documents">Documents</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/knowledge">Knowledge</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="o_store_link d-md-flex justify-content-md-center">
+                                <a class="mx-md-3 px-3 dropdown-item" href="https://apps.odoo.com/apps/modules"><i class="oi oi-fw me-2" data-icon="deployed_code"></i>Third party apps</a>
+                                <a class="mx-md-3 px-3 dropdown-item" href="http://127.0.0.1:8069/app/studio"><i class="oi oi-fw oi-filled me-2" data-icon="edit"></i>Odoo Studio</a>
+                                <a href="https://www.odoo.sh" class="mx-md-3 px-3"><i class="oi oi-fw me-2" data-icon="cloud"></i>Odoo Cloud Platform</a>
+                            </span>
+                        </div>
+                    </li>
+                        
+                        <li class="dropdown">
+                                <a href="#" aria-label="Industries: use the dropdown menu to find links to industries related pages" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" class="dropdown-toggle x_wd_no_caret">Industries</a>
+                            <div class="start-0 dropdown-menu o_secondary_nav" data-bs-parent="o_primary_nav">
+                                <div class="container pb-4">
+                                    <div class="row">
+                                        <div class="col-lg-3 o_retail_industries ">
+                                            <div class="o_nav_app_family">Retail</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/book-store">Book Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/clothing-store">Clothing Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/furniture-store">Furniture Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/grocery-store">Grocery Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hardware-store">Hardware Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/toy-store">Toy Store</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_food_industries ">
+                                            <div class="o_nav_app_family">Food & Hospitality</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/bar-pub">Bar and Pub</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/restaurant">Restaurant</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/fast-food">Fast Food</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/guest-house">Guest House</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/beverage-distributor">Beverage Distributor</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hotel">Hotel</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_real_estate_industries ">
+                                            <div class="o_nav_app_family">Real Estate</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/real-estate-agency">Real Estate Agency</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/architecture-firm">Architecture Firm</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/construction/general-contractor">Construction</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/property-management">Property Management</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/gardening">Gardening</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/property-owner-association">Property Owner Association</a></li>
+
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_consulting_industries ">
+                                            <div class="o_nav_app_family">Consulting</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/accounting-firm">Accounting Firm </a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/odoo-partner">Odoo Partner</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/marketing-agency">Marketing Agency</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/law-firm">Law firm</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/talent-acquisition">Talent Acquisition</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/audit-certification">Audit & Certification</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-3 o_manufacturing_industries ">
+                                            <div class="o_nav_app_family">Manufacturing</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/textile-manufacturing">Textile</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/metal-fabricator">Metal</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/custom-furniture-production">Furnitures</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/food-distribution">Food</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/micro-brewery">Brewery</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/corporate-gifts">Corporate Gifts</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_health_industries ">
+                                            <div class="o_nav_app_family">Health & Fitness</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/sports-club">Sports Facilities</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/eyewear-store">Eyewear Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/fitness-center">Fitness Center</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/personal-trainer">Personal Trainer</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/pharmacy">Pharmacy</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hair-salon">Hair Salon</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_trades_industries ">
+                                            <div class="o_nav_app_family">Trades</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/handyman">Handyman</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/it-hardware-support">IT Hardware & Support</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/solar-energy">Solar Energy Systems</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/electronics-store">Electronic Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/cleaning-services">Cleaning Services</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hvac-services">HVAC Services</a></li>
+
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_others_industries ">
+                                            <div class="o_nav_app_family">Others</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/nonprofit-organization">Nonprofit Organization</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/environmental-agency">Environmental Agency</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/billboard-rental">Billboard Rental</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/photography">Photography</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/bike-leasing">Bike Leasing</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/software-reseller">Software Reseller</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <span class="o_store_link d-md-flex justify-content-center text-center">
+                                    <a class="fs-6 fw-bold px-3" href="http://127.0.0.1:8069/all-industries">Browse all Industries &#10230</a>
+                                </span>
+                            </div>
+                        </li>
+                        
+                        <li class="dropdown">
+                            <a href="#" aria-label="Community: use the dropdown menu to find links to community related pages" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" class="dropdown-toggle x_wd_no_caret">Community</a>
+                            <div class="start-0 dropdown-menu o_secondary_nav pb-0" data-bs-parent="o_primary_nav">
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="col-lg-3 o_learn_com">
+                                            <div class="o_nav_com_family">Learn</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/slides/all/tag/odoo-tutorials-9">Tutorials</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/docs">Documentation</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/slides/all?slide_category=certification">Certifications</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/training-events">Training</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/blog">Blog</a></li>
+                                                <li><a class="dropdown-item" href="https://www.odoo.fm" target="_blank">Podcast<span class="visually-hidden"> (Open in new tab)</span></a></li>
+                                            </ul>
+                                            <div class="o_nav_com_family mt-lg-5">Empower Education</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/education/program">Education Program</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/education/scale-up-business-game">Scale Up! Business Game</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/education/visit-odoo">Visit Odoo</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_software_com">
+                                            <div class="o_nav_com_family">Get the Software</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/download">Download</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/editions">Compare Editions</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/release-notes">Releases</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_collab_com">
+                                            <div class="o_nav_com_family">Collaborate</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="https://github.com/odoo">Github</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/forum/help-1">Forum</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/events">Events</a></li>
+                                                <li><a class="dropdown-item" href="https://github.com/odoo/odoo/wiki/Translations">Translations</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/become-a-partner">Become a Partner</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/services/partners">Services for Partners</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/accounting-firms/register">Register your Accounting Firm</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/affiliate">Affiliate Program</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_services_com">
+                                            <div class="o_nav_com_family">Get Services</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/partners">Find a Partner</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/accounting-firms">Find an Accountant</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li>
+                <div class="o_schedule_demo ">
+                    
+                        <a target="_blank" href="http://127.0.0.1:8069/appointment?filter_appointment_type_ids=%255B7440%252C%2B181%252C%2B6865%252C%2B10498%252C%2B1481%252C%2B7511%252C%2B1113%255D" class="dropdown-item text-start">
+                            Meet an advisor
+                        </a>
+                    
+                </div>
+                                                </li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/pricing-packs">Implementation Services</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/blog/customer-reviews-6">Customer References</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/help">Support</a></li>
+                                                <li><a class="dropdown-item" href="https://upgrade.odoo.com">Upgrades</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="o_header_social">
+                                    <div class="social_icons">
+                                        <a target="_blank" href="https://github.com/odoo/odoo" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_github"></i><span class="visually-hidden">Github</span></a>
+                                        <a target="_blank" href="https://www.youtube.com/channel/UCkQPikELWZFLgQNHd73jkdg" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_youtube-play"></i><span class="visually-hidden">Youtube</span></a>
+                                        <a target="_blank" href="https://twitter.com/Odoo" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_x"></i><span class="visually-hidden">Twitter</span></a>
+                                        <a target="_blank" href="https://www.linkedin.com/company/odoo" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_linkedin"></i><span class="visually-hidden">Linkedin</span></a>
+                                        <a target="_blank" href="https://www.instagram.com/odoo.official" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_instagram"></i><span class="visually-hidden">Instagram</span></a>
+                                        <a target="_blank" href="https://www.facebook.com/odoo" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_facebook"></i><span class="visually-hidden">Facebook</span></a>
+                                        <a target="_blank" href="https://www.tiktok.com/@odoo" class="d-inline dropdown-item">
+                                            <svg xmlns="http://www.w3.org/2000/svg" style="width: 15px; margin-top: -3px;" class="custom-tiktok" viewBox="0 0 2859 3333" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"><path d="M2081 0c55 473 319 755 778 785v532c-266 26-499-61-770-225v995c0 1264-1378 1659-1932 753-356-583-138-1606 1004-1647v561c-87 14-180 36-265 65-254 86-398 247-358 531 77 544 1075 705 992-358V1h551z"></path></svg>
+                                        </a>
+                                        <a target="_blank" href="https://podcast.odoo.com" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_spotify"></i><span class="visually-hidden">Spotify</span></a>
+                                    </div>
+                                    <div>
+                                        <a class="d-inline dropdown-item" href="tel:+1(650)691-3277"><i class="oi oi-filled text-muted me-1" data-icon="phone"></i>+1 (650) 691-3277</a>
+                <div class="o_schedule_demo w-auto">
+                    
+                        <a target="_blank" href="http://127.0.0.1:8069/appointment?filter_appointment_type_ids=%255B7440%252C%2B181%252C%2B6865%252C%2B10498%252C%2B1481%252C%2B7511%252C%2B1113%255D" class="dropdown-item d-inline text-start">
+                            <i class="oi oi-filled text-muted" data-icon="calendar_today"></i> Get a demo
+                        </a>
+                    
+                </div>
+                                    </div>
+                                </span>
+                            </div>
+                        </li>
+                        <li><a href="http://127.0.0.1:8069/pricing">Pricing</a></li>
+                        <li><a href="http://127.0.0.1:8069/help">Help</a></li>
+
+
+                </ul>
+            </div>
+    </header>
+                <main class="">
+                    
+        
+        <div id="wrap" class="o_wevent_event js_event d-flex flex-column h-100 ">
+            <div class="oe_structure oe_empty" id="oe_structure_website_event_layout_0" data-editor-message="Drag blocks here to add them on all events"></div>
+            
+        <div class="h-100" name="event">
+            
+
+            
+                
+                
+                <section class="x_wd py-3 pt-lg-7 pb-lg-5">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-9">
+                                <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fgraphics%2Fevent_odoo_academy_banner.svg" class="position-absolute top-0 end-0 w-50 translate-middle-y d-none d-lg-block" style="z-index: -1;" alt="" loading="lazy"/>
+                                <h2 class="display-1 mb-2 o_not_editable"><span class="x_wd_blue_highlight_bold_05 px-4">Academy</span></h2>
+                                <h1 class="display-3" itemprop="name" placeholder="Event Title">AI x Odoo Academy - Buffalo, NY</h1>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            
+            
+        <section id="o_wevent_event_main">
+            <div class="container pb-5 ">
+                <div class="row">
+                    <div class="col pe-xxl-5 me-lg-4 me-xl-7">
+        
+        
+        
+
+    <section id="o_wevent_event_submenu">
+        
+        <div id="o_wevent_submenu_mobile" class="container d-flex d-lg-none align-items-center py-3 pb-lg-2">
+            <a href="http://127.0.0.1:8069/event" title="All Events">
+                <i class="oi" data-icon="chevron_backward"></i>
+                <span>All Events</span>
+            </a>
+            
+
+        </div>
+
+        
+        <div id="o_wevent_submenu_desktop" class="d-none d-lg-block mt-1 py-3 py-lg-2">
+            <div class="container">
+                <div class="d-flex align-items-center justify-content-between">
+                    <nav class="d-flex flex-wrap justify-content-between align-items-center gap-2 flex-grow-1">
+                        <ul class="breadcrumb p-0 m-0">
+                            <li class="breadcrumb-item">
+                                <a href="http://127.0.0.1:8069/event" title="Back to All Events">All Events</a>
+                            </li>
+                                <li aria-current="page" class="breadcrumb-item active "><span class="pe-3">AI x Odoo Academy - Buffalo, NY</span></li>
+                        </ul>
+                        <ul class="nav">
+        <li id="event_wishlist_counter" class="d-none">
+            <a class="d-inline-block text-decoration-none" href="http://127.0.0.1:8069/event/ai-x-odoo-academy-buffalo-ny-12393/track?search_wishlist=1">
+                <i data-icon="star" class="oi oi-filled text-primary"></i>
+                <span class="badge bg-secondary position-relative track_count" style="top: -10px;left: -10px;font-size: 0.7em;padding: 2px 3px;">
+                    0
+                </span>
+            </a>
+        </li>
+                        </ul>
+                    </nav>
+
+                    
+                    <span aria-hidden="true" class="btn invisible w-0 px-0"> </span>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    
+                        <div class="o_wevent_event_main_cta_block d-lg-none mb-3">
+    <button type="button" data-bs-toggle="modal" class="btn btn-primary w-100 py-sm-3 mt-sm-2" data-bs-target="#modal_ticket_registration">
+        Register
+    </button>
+                        </div>
+                        
+                        <div id="o_wevent_event_main_col">
+        <div class="o_wevent_event_main_dates_mobile d-lg-none mt-3">
+    <div class="o_wevent_dates_block mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="flex-wrap gap-3 w-lg-100">
+            
+            <span itemprop="startDate" class="d-none">2026-12-03T14:00:00</span>
+            <span itemprop="endDate" class="d-none">2026-12-03T22:00:00</span>
+            
+            <div class="card bg-transparent d-inline-flex align-items-end flex-row flex-grow-1 w-lg-100 gap-2 p-2 p-md-3">
+                <time class="o_wevent_day_header_number lh-1" datetime="2026-12-03 14:00:00">03</time>
+                <div class="small">
+                    <time class="d-block lh-1" datetime="2026-12-03 14:00:00">December 2026</time>
+                    <time class="fw-bold lh-1" datetime="2026-12-03 14:00:00" data-oe-type="datetime" data-oe-expression="event.date_begin">9:00 AM</time>
+                    <i class="oi mx-1 text-muted" role="img" data-icon="east"></i>
+                    <time class="fw-bold lh-1" datetime="2026-12-03 22:00:00" data-oe-type="datetime" data-oe-expression="event.date_end">5:00 PM</time>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center flex-wrap gap-2 flex-basis-50 flex-basis-md-auto">
+            <small class="text-muted">Add to calendar:</small>
+            <div class="d-flex align-items-center flex-shrink-0 flex-grow-1 gap-1 gap-md-2">
+                <a class="btn btn-light" title="Add to iCal" href="http://127.0.0.1:8069/event/12393/ics">
+                    <i role="img" class="oi" data-icon="oi_apple"></i>
+                </a>
+                <a class="btn btn-light" title="Add to Outlook" href="http://127.0.0.1:8069/event/12393/ics">
+                    <i role="img" class="oi" data-icon="oi_windows"></i>
+                </a>
+                <a class="btn btn-light" title="Add to Google" target="_blank" href="https://www.google.com/calendar/render?action=TEMPLATE&amp;text=AI+x+Odoo+Academy+-+Buffalo%2C+NY&amp;dates=20261203T090000%2F20261203T170000&amp;ctz=US%2FEastern&amp;details=%3Ca+href%3D%22https%3A%2F%2Fwww.odoo.com%2Fevent%2Fai-x-odoo-academy-buffalo-ny-12393%22%3EAI+x+Odoo+Academy+-+Buffalo%2C+NY%3C%2Fa%3E%0A&amp;location=40+Fountain+Plaza%2C+Suite+1200%2C+Buffalo%2C+NY+14202%2C+United+States">
+                    <i role="img" class="oi" data-icon="oi_google"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+                            </div>
+                            <div class="mt-4"><section class="s_text_block o_colored_level pb-4" data-name="Text" data-snippet="s_text_block">
+    <div class="container">
+        <div class="s_alert s_alert_md alert alert-info w-100 border-0 p-4" data-name="Alert" data-snippet="s_alert">
+            <div class="s_alert_content">
+                <p><strong>FREE TRAINING</strong><br>
+                Training will be given in <b>ENGLISH</b>. Lunch is <b>included</b>.<br>
+                Participants must bring their <b>OWN laptop</b> for the practical exercises.<br>
+                For any inquiries, feel free to reach out to us at <strong><a href="mailto:ellee@odoo.com" class="o_translate_inline">ellee@odoo.com</a></strong></p><p><strong><b>Seats are limited, and registration is on a first-come, first-served basis.</b></strong></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="s_text_block o_colored_level pb-4" data-name="Text" data-snippet="s_text_block">
+    <div class="container">
+        <p class="lead">Odoo Academy is a series of <strong>one-day</strong>, <strong>free training</strong> sessions where participants can learn directly from our <strong>seasoned experts</strong>. Master a specific <strong>Odoo application</strong> or delve into <strong>industry-specific</strong> functionalities.</p>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="s_title o_colored_level pb-3" data-name="Title" data-snippet="s_title" data-vcss="001">
+    <div class="container">
+        <h2 class="x_wd_ff_script display-3-fs">Expert-led <span class="x_wd_blue_highlight_02">training</span></h2>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="s_text_block o_colored_level pb-5" data-name="Text" data-snippet="s_text_block">
+    <div class="container">
+        <p class="lead">Our experienced instructors will guide you through hands-on exercises and real-world scenarios, ensuring you gain practical insights and mastery over Odoo's powerful features.</p>
+        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fevent%2Fodoo_academy_01.webp" alt="Odoo Academy session" class="img-fluid d-block rounded-2 my-4" loading="lazy">
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="s_title o_colored_level pb-3" data-name="Title" data-snippet="s_title" data-vcss="001">
+    <div class="container">
+        <h2 class="x_wd_ff_script display-3-fs"><span class="x_wd_blue_highlight_03">Tailored</span> to your needs</h2>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="s_text_block o_colored_level pb-3" data-name="Text" data-snippet="s_text_block">
+    <div class="container">
+        <p class="lead">Whether you're a beginner or an experienced user, Odoo Academy offers sessions tailored to your skill level and interests. Choose from a variety of topics spanning different applications and industries.</p>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="s_features o_colored_level pb-6" data-name="Apps" data-snippet="s_features">
+    <div class="container">
+        <div class="row g-0 align-items-center justify-content-center text-center rounded bg-200 p-4">
+            <div class="col-6 col-md-3 col-lg py-3 o_colored_level">
+                <img class="bg-white shadow-sm rounded-1 p-2 mb-3" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fpurchase%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo MRP icon" loading="lazy" style="width: 60px; height: 60px;">
+                <h6 class="small my-0">Purchase</h6>
+            </div>
+            <div class="col-6 col-md-3 col-lg py-3 o_colored_level">
+                <img class="bg-white shadow-sm rounded-1 p-2 mb-3" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Faccount%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo Accounting icon" loading="lazy" style="width: 60px; height: 60px;">
+                <h6 class="small my-0">Invoicing</h6>
+            </div>
+            <div class="col-6 col-md-3 col-lg py-3 o_colored_level">
+                <img class="bg-white shadow-sm rounded-1 p-2 mb-3" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fstock%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo Inventory icon" loading="lazy" style="width: 60px; height: 60px;">
+                <h6 class="small my-0">Inventory</h6>
+            </div>
+            <div class="col-6 col-md-3 col-lg py-3 o_colored_level">
+                <img class="bg-white shadow-sm rounded-1 p-2 mb-3" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fwebsite_sale%2Fstatic%2Fdescription%2Ficon.svg" alt="Odoo eCommerce icon" loading="lazy" style="width: 60px; height: 60px;">
+                <h6 class="small my-0">eCommerce</h6>
+            </div>
+            <div class="col-xl-3 py-3 o_colored_level">
+                <div class="text-nowrap x_wd_ff_script display-6-fs">...and much more!</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="s_title o_colored_level pb-3" data-name="Title" data-snippet="s_title" data-vcss="001">
+    <div class="container">
+        <h2 class="x_wd_ff_script display-3-fs">Interactive <span class="x_wd_blue_highlight_01">learning</span></h2>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="s_text_block o_colored_level pb-5" data-name="Text" data-snippet="s_text_block">
+    <div class="container">
+        <p class="lead">Engage in dynamic discussions, Q&amp;A sessions, and networking opportunities with fellow participants and industry peers. Collaborate, share experiences, and expand your professional network.</p>
+        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Fevent%2Fodoo_academy_02.webp" alt="Odoo Academy expert" class="img-fluid d-block rounded-2 my-4" loading="lazy">
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="s_title o_colored_level pb-3" data-vcss="001" data-name="Title" data-snippet="s_title">
+    <div class="container">
+        <h2 class="x_wd_ff_script display-3-fs"><span class="x_wd_blue_highlight_05">Agenda</span></h2>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="s_text_block o_colored_level pb-4" data-name="Text" data-snippet="s_text_block">
+    <div class="container">
+        <p class="lead">Our inaugural sessions are set to kick off soon, and spaces are limited. Be sure to secure your spot early to reserve your seat at the forefront of Odoo innovation.</p>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="s_product_catalog o_colored_level pb0" data-vcss="001" data-snippet="s_product_catalog" data-name="Agenda">
+    <div class="container">
+        <ul class="list-unstyled">
+            <li class="s_product_catalog_dish" data-name="Item"><span class="s_product_catalog_dish_title d-flex align-items-center pb-3">
+                    <p class="s_product_catalog_dish_name s_product_catalog_dish_dot_leaders text-o-color-8 mb-0">Welcome<br><br></p>
+                    <span class="s_product_catalog_dish_price text-o-color-8 ms-auto ps-2">09:00 am</span>
+                </span></li>
+            <li class="s_product_catalog_dish" data-name="Item"><span class="s_product_catalog_dish_title d-flex align-items-center pb-3">
+                    <h5 class="s_product_catalog_dish_name s_product_catalog_dish_dot_leaders mb-0">PART 1: Introduction &amp; Database Configuration</h5>
+                    <span class="s_product_catalog_dish_price fs-5 ms-auto ps-2"><br></span>
+                </span></li><li class="s_product_catalog_dish" data-name="Item"><span class="s_product_catalog_dish_title d-flex align-items-center pb-3">
+                    <h5 class="s_product_catalog_dish_name s_product_catalog_dish_dot_leaders mb-0">PART 2: Artificial Intelligence Basics</h5>
+                    <span class="s_product_catalog_dish_price fs-5 ms-auto ps-2"><br></span>
+                </span></li><li class="s_product_catalog_dish" data-name="Item"><span class="s_product_catalog_dish_title d-flex align-items-center pb-3">
+                    <h5 class="s_product_catalog_dish_name s_product_catalog_dish_dot_leaders mb-0">PART 3: Building Odoo AI Fields</h5>
+                    <span class="s_product_catalog_dish_price fs-5 ms-auto ps-2"><br></span>
+                </span></li><li class="s_product_catalog_dish" data-name="Item"><span class="s_product_catalog_dish_title d-flex align-items-center pb-3">
+                    <h5 class="s_product_catalog_dish_name s_product_catalog_dish_dot_leaders mb-0"><br></h5>
+                    <span class="s_product_catalog_dish_price fs-5 ms-auto ps-2"><br></span>
+                </span></li>
+            <li class="s_product_catalog_dish" data-name="Item"><span class="s_product_catalog_dish_title d-flex align-items-center pb-3">
+                    <p class="s_product_catalog_dish_name s_product_catalog_dish_dot_leaders text-o-color-8 mb-0">Lunch</p>
+                    <span class="s_product_catalog_dish_price text-o-color-8 ms-auto ps-2">11:30 pm</span>
+                </span></li>
+            <li class="s_product_catalog_dish" data-name="Item"><span class="s_product_catalog_dish_title d-flex align-items-center pb-3">
+                    <h5 class="s_product_catalog_dish_name s_product_catalog_dish_dot_leaders mb-0"><br></h5><span class="s_product_catalog_dish_price fs-5 ms-auto ps-2"><br></span>
+                </span></li><li class="s_product_catalog_dish" data-name="Item"><span class="s_product_catalog_dish_title d-flex align-items-center pb-3">
+                    <h5 class="s_product_catalog_dish_name s_product_catalog_dish_dot_leaders mb-0">PART 4: Building Smart Automations and Using AI Chat Assistants </h5>
+                    <span class="s_product_catalog_dish_price fs-5 ms-auto ps-2"><br></span>
+                </span></li><li class="s_product_catalog_dish" data-name="Item"><span class="s_product_catalog_dish_title d-flex align-items-center pb-3">
+                    <h5 class="s_product_catalog_dish_name s_product_catalog_dish_dot_leaders mb-0">PART 5: Odoo AI Agents</h5>
+                    <span class="s_product_catalog_dish_price fs-5 ms-auto ps-2"><br></span>
+                </span></li><li class="s_product_catalog_dish" data-name="Item"><span class="s_product_catalog_dish_title d-flex align-items-center pb-3">
+                    <h5 class="s_product_catalog_dish_name s_product_catalog_dish_dot_leaders mb-0">PART 6: Q&amp;A and Conclusion </h5>
+                    <span class="s_product_catalog_dish_price fs-5 ms-auto ps-2"><br></span>
+                </span></li><li class="s_product_catalog_dish" data-name="Item"><span class="s_product_catalog_dish_title d-flex align-items-center pb-3">
+                    <p class="s_product_catalog_dish_name s_product_catalog_dish_dot_leaders mb-0"><br></p>
+                    <span class="s_product_catalog_dish_price fs-5 ms-auto ps-2"><br></span>
+                </span></li>
+            
+            
+            <li class="s_product_catalog_dish" data-name="Item"><span class="s_product_catalog_dish_title d-flex align-items-center pb-3">
+                    <p class="s_product_catalog_dish_name s_product_catalog_dish_dot_leaders text-o-color-8 mb-0">End</p>
+                    <span class="s_product_catalog_dish_price text-o-color-8 ms-auto ps-2">5:00 pm</span>
+                </span></li>
+        </ul>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section t-if="event.event_registrations_open" class="s_call_to_action text-center o_colored_level pt200 pb40 o_not_editable" data-name="Call to Action" data-snippet="s_call_to_action">
+    <div class="container">
+        <span class="x_wd_display_fireworks_01">
+            <button type="button" data-bs-toggle="modal" data-bs-target="#modal_ticket_registration" class="btn btn-primary btn-lg mt-n6">Register</button>
+        </span>
+        <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2Farrows%2Fgrey_arrow_md_02.svg" class="d-block mx-auto mb-2" alt="" loading="lazy" style="width: 50px;">
+        <em class="x_wd_doodle text-900 rotate-350">Save the date<br> and stay tuned! <i class="x_wd_icon" data-wd-icon="emoji_smiling_funny" data-wd-icon-color="o-color-7" data-wd-icon-size="2" aria-hidden="true"></i></em>
+    </div>
+</section></div>
+                        </div>
+                    </div>
+
+                    
+                    <aside id="o_wevent_event_main_sidebar" class="col-lg-4 py-3 pb-lg-0 d-print-none sticky-top align-self-start">
+                        
+                        <div class="d-none d-lg-block mb-3">
+    <button type="button" data-bs-toggle="modal" class="btn btn-primary w-100" data-bs-target="#modal_ticket_registration">
+        Register
+    </button>
+                        </div>
+                        
+                        <div class="o_wevent_bordered_block pb-3 mb-4 d-none d-lg-block">
+    <div class="o_wevent_dates_block mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="flex-wrap gap-3 w-lg-100">
+            
+            <span itemprop="startDate" class="d-none">2026-12-03T14:00:00</span>
+            <span itemprop="endDate" class="d-none">2026-12-03T22:00:00</span>
+            
+            <div class="card bg-transparent d-inline-flex align-items-end flex-row flex-grow-1 w-lg-100 gap-2 p-2 p-md-3">
+                <time class="o_wevent_day_header_number lh-1" datetime="2026-12-03 14:00:00">03</time>
+                <div class="small">
+                    <time class="d-block lh-1" datetime="2026-12-03 14:00:00">December 2026</time>
+                    <time class="fw-bold lh-1" datetime="2026-12-03 14:00:00" data-oe-type="datetime" data-oe-expression="event.date_begin">9:00 AM</time>
+                    <i class="oi mx-1 text-muted" role="img" data-icon="east"></i>
+                    <time class="fw-bold lh-1" datetime="2026-12-03 22:00:00" data-oe-type="datetime" data-oe-expression="event.date_end">5:00 PM</time>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center flex-wrap gap-2 flex-basis-50 flex-basis-md-auto">
+            <small class="text-muted">Add to calendar:</small>
+            <div class="d-flex align-items-center flex-shrink-0 flex-grow-1 gap-1 gap-md-2">
+                <a class="btn btn-light" title="Add to iCal" href="http://127.0.0.1:8069/event/12393/ics">
+                    <i role="img" class="oi" data-icon="oi_apple"></i>
+                </a>
+                <a class="btn btn-light" title="Add to Outlook" href="http://127.0.0.1:8069/event/12393/ics">
+                    <i role="img" class="oi" data-icon="oi_windows"></i>
+                </a>
+                <a class="btn btn-light" title="Add to Google" target="_blank" href="https://www.google.com/calendar/render?action=TEMPLATE&amp;text=AI+x+Odoo+Academy+-+Buffalo%2C+NY&amp;dates=20261203T090000%2F20261203T170000&amp;ctz=US%2FEastern&amp;details=%3Ca+href%3D%22https%3A%2F%2Fwww.odoo.com%2Fevent%2Fai-x-odoo-academy-buffalo-ny-12393%22%3EAI+x+Odoo+Academy+-+Buffalo%2C+NY%3C%2Fa%3E%0A&amp;location=40+Fountain+Plaza%2C+Suite+1200%2C+Buffalo%2C+NY+14202%2C+United+States">
+                    <i role="img" class="oi" data-icon="oi_google"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+                        </div>
+                        <header class="d-lg-none mt-4 mb-2 py-3 border-top">
+                            <h5 class="my-0">Event Info</h5>
+                        </header>
+                        
+                        <div class="o_wevent_sidebar_block o_wevent_bordered_block pb-3 mb-4">
+                            <div>
+                                <h6 class="o_wevent_sidebar_title">Location</h6>
+                            </div>
+                            <div class="mb-1">Odoo Inc. (Buffalo, NY)</div>
+                            <small class="d-block mb-2">
+    <address class="o_portal_address mb-0">
+        <div class="gap-2" itemscope="itemscope" itemtype="http://schema.org/PostalAddress">
+
+            <div class="d-flex align-items-baseline gap-1">
+                <span class="w-100 lh-sm text-break d-block" itemprop="streetAddress">40 Fountain Plaza<br/>Suite 1200<br/>Buffalo, NY 14202<br/>United States</span>
+            </div>
+            
+            <div itemprop="telephone"></div>
+        </div>
+        <div>
+
+        </div>
+    </address></small>
+                            <small class="d-block mb-2">
+    <address class="o_portal_address mb-0">
+        <div class="css_non_editable_mode_hidden">
+            --<span class="text-muted">Odoo Inc. (Buffalo, NY)</span>--
+        </div>
+        <div class="gap-2" itemscope="itemscope" itemtype="http://schema.org/PostalAddress">
+
+            
+            <div itemprop="telephone"></div>
+        </div>
+        <div>
+
+        </div>
+    </address></small>
+                            <a target="_blank" class="btn btn-light" title="Get directions" href="https://maps.google.com/maps?q=40+Fountain+Plaza%2C+Buffalo+14202%2C+United+States&amp;z=8">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="align-text-top" role="img" style="height: 1em; width: 1em">
+                                    <rect width="24" height="24" opacity="0"></rect>
+                                    <path role="presentation" fill="currentColor" d="M13.67 22h-.06a1 1 0 0 1-.92-.8l-1.54-7.57a1 1 0 0 0-.78-.78L2.8 11.31a1 1 0 0 1-.12-1.93l16-5.33A1 1 0 0 1 20 5.32l-5.33 16a1 1 0 0 1-1 .68z"></path>
+                                </svg>
+                                Get directions
+                            </a>
+                        </div>
+                        
+                
+                
+                <div class="o_wevent_sidebar_block border-bottom pb-4 mb-4">
+                    <h6 class="o_wevent_sidebar_title">Contact</h6>
+                    <i class="oi oi-fw oi-filled" role="img" aria-label="Email" title="Email" data-icon="mail"></i>
+                    <span itemprop="email">ellee@odoo.com</span>
+                </div>
+        </aside>
+                </div>
+            </div>
+        </section>
+    
+        </div>
+    
+            <div class="oe_structure oe_empty" id="oe_structure_website_event_layout_1" data-editor-sub-message="Following content will appear on all events." data-editor-message="DRAG BUILDING BLOCKS HERE"></div>
+  </div>
+
+        
+    
+    <div id="modal_ticket_registration" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabelTicket" aria-hidden="true" class="modal fade ">
+        <div class="modal-dialog">
+            <div class="modal-content">
+            <div class="modal-header">
+                <div class="o_wevent_registration_title modal-title fs-5" id="staticBackdropLabelTicket">Tickets</div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form id="registration_form" method="post" action="http://127.0.0.1:8069/event/ai-x-odoo-academy-buffalo-ny-12393/registration/new">
+                <input type="hidden" name="csrf_token" value="aea3ce3715c3dde2505b2e036dfff4403e66da2bo1827706368"/>
+                <div id="o_wevent_tickets" class="shadow-sm o_wevent_js_ticket_details">
+                    <div class="o_wevent_registration_single">
+                        <div class="modal-body row px-3 py-2 mx-0">
+                            <div class="col-12 col-md-6 p-0 pe-3">
+                                <h5 class="my-0 pe-3 o_wevent_single_ticket_name">
+                                    <span>Registration</span>
+                                </h5>
+                                <small class="text-muted">
+                                    Sales end on
+                                    <span data-oe-type="datetime" data-oe-expression="tickets.end_sale_datetime">12/3/26, 9:00 AM</span>
+                                    <span>(US/Eastern)</span>
+                                </small>
+                            </div>
+                            <div class="col-md-6 d-flex justify-content-between p-0">
+        <div class="flex-md-grow-1 mt-1 me-2 text-end"><span class="badge text-bg-secondary fs-6 text-uppercase">Free</span>
+        </div>
+                                    <div class="o_wevent_registration_single_select w-auto ms-auto">
+                                        <div class="rounded input-group d-inline-flex border" style="width: 120px;">
+                                            <button class="btn d-md-inline-block border-0 pe-2" data-increment-type="minus" type="button" data-input-name="nb_register-13757">
+                                                <i class="oi text-600" data-icon="remove"></i>
+                                            </button>
+                                            <input class="o_wevent_input_nb_tickets form-control quantity text-center border-0 p-0" inputmode="numeric" pattern="[0-9]*" size="2" type="text" value="1" max="30" name="nb_register-13757"/>
+                                            <button class="btn d-md-inline-block border-0 ps-2" data-increment-type="plus" type="button" data-input-name="nb_register-13757">
+                                                <i class="oi text-600" data-icon="add"></i>
+                                            </button>
+                                        </div>
+                                        <div>
+                                            <p class="text-muted text-center mb-0" name="nb_register-13757" hidden="True">
+                                                (Max. 30)
+                                            </p>
+                                        </div>
+                                    </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer flex-lg-row border-top">
+                            <button type="button" class="btn btn-light js_goto_event" data-bs-dismiss="modal">
+                                Close
+                            </button>
+                            <button type="submit" class="btn btn-primary a-submit" disabled="disabled" id="12393">
+                                Register
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            </div>
+        </div>
+    </div>
+    
+        <div id="o_shared_blocks" class="oe_unremovable"></div>
+                </main><footer id="bottom" data-anchor="true" data-name="Footer" class="o_footer o_colored_level o_cc  o_footer_slideout">
+                    <div id="footer" class="container o_not_editable ">
+                <span class="o_logo d-block mx-auto o_footer_logo my-5" data-wd-logo-variant="inverse" data-wd-logo-size="30"></span>
+                <div class="row">
+                    <div class="col-12 col-lg-7 col-xl-6">
+                        <div class="row">
+                            <div class="col-12 col-md-4 mb-3 mb-md-0">
+                                <div class="row">
+                                    <div class="col-6 col-md-12">
+                                        <span class="o_footer_title">Community</span>
+                                        <ul class="o_footer_links list-unstyled">
+                                            <li><a href="http://127.0.0.1:8069/slides/all/tag/odoo-tutorials-9">Tutorials</a></li>
+                                            <li><a href="http://127.0.0.1:8069/page/docs">Documentation</a></li>
+                                            <li><a href="http://127.0.0.1:8069/forum/help-1">Forum</a></li>
+                                            
+                                        </ul>
+                                    </div>
+                                    <div class="col-6 col-md-12">
+                                        <span class="o_footer_title">Open Source</span>
+                                        <ul class="o_footer_links list-unstyled">
+                                            <li><a href="http://127.0.0.1:8069/page/download">Download</a></li>
+                                            <li class="divider"></li>
+                                            <li><a href="https://github.com/odoo/odoo">Github</a></li>
+                                            <li><a href="https://runbot.odoo.com/">Runbot</a></li>
+                                            <li><a href="https://github.com/odoo/odoo/wiki/Translations">Translations</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <span class="o_footer_title">Services</span>
+                                <ul class="o_footer_links list-unstyled">
+                                    <li><a href="https://www.odoo.sh">Odoo.sh Hosting</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/help">Support</a></li>
+                                    <li><a href="https://upgrade.odoo.com">Upgrade</a></li>
+                                    <li><a href="http://127.0.0.1:8069/page/developers-on-demand">Custom Developments</a></li>
+                                    <li><a href="http://127.0.0.1:8069/education/program">Education</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/accounting-firms">Find an Accountant</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/partners">Find a Partner</a></li>
+                                    <li><a href="http://127.0.0.1:8069/become-a-partner">Become a Partner</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-6 col-md-4 mb-4">
+                                <span class="o_footer_title">About us</span>
+                                <ul class="o_footer_links list-unstyled">
+                                    <li><a href="http://127.0.0.1:8069/page/about-us">Our company</a></li>
+                                    <li><a href="http://127.0.0.1:8069/page/brand-assets">Brand Assets</a></li>
+                                    <li><a href="http://127.0.0.1:8069/contactus">Contact us</a></li>
+                                    <li><a href="http://127.0.0.1:8069/jobs">Jobs</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/events">Events</a></li>
+                                    <li><a href="https://podcast.odoo.com">Podcast</a></li>
+                                    <li><a href="http://127.0.0.1:8069/blog">Blog</a></li>
+                                    <li><a href="http://127.0.0.1:8069/blog/6">Customers</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://127.0.0.1:8069/legal">Legal</a> <span class="small text-muted">•</span> <a href="http://127.0.0.1:8069/privacy">Privacy</a></li>
+                                    <li><a href="http://127.0.0.1:8069/security">Security</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-5 col-xl-5 offset-xl-1">
+                        <div class="d-flex align-items-center justify-content-between">
+        <div class="js_language_selector o_language_selector dropdown d-print-none o_typeahead">
+            <button type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="border-0 dropdown-toggle btn btn-sm btn-secondary">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fus.png%3Fheight%3D25" alt="" loading="lazy"/>
+                <span class="">English</span>
+            </button>
+            <div role="menu" class="dropdown-menu ">
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ar/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="ar" title=" الْعَرَبيّة" data-value=" الْعَرَبيّة">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fres.lang%2F23%2Fflag_image%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> الْعَرَبيّة</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ca_ES/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="ca_ES" title=" Català" data-value=" Català">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fres.lang%2F30%2Fflag_image%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Català</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/zh_CN/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="zh_CN" title=" 简体中文" data-value=" 简体中文">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fcn.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 简体中文</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/zh_TW/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="zh_TW" title=" 繁體中文 (台灣)" data-value=" 繁體中文 (台灣)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ftw.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 繁體中文 (台灣)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/cs_CZ/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="cs_CZ" title=" Čeština" data-value=" Čeština">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fcz.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Čeština</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/da_DK/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="da_DK" title=" Dansk" data-value=" Dansk">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fdk.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Dansk</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/nl_NL/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="nl_NL" title=" Nederlands" data-value=" Nederlands">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fnl.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Nederlands</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang active" role="menuitem" href="http://127.0.0.1:8069/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="en_US" title="English" data-value="English">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fus.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class="">English</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/fi_FI/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="fi_FI" title=" Suomi" data-value=" Suomi">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ffi.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Suomi</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/fr_FR/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="fr_FR" title=" Français" data-value=" Français">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ffr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Français</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/de_DE/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="de_DE" title=" Deutsch" data-value=" Deutsch">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fde.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Deutsch</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/hi_IN/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="hi_IN" title=" हिंदी" data-value=" हिंदी">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fin.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> हिंदी</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/id_ID/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="id_ID" title=" Bahasa Indonesia" data-value=" Bahasa Indonesia">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fid.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Bahasa Indonesia</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/it_IT/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="it_IT" title=" Italiano" data-value=" Italiano">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fit.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Italiano</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ja_JP/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="ja_JP" title=" 日本語" data-value=" 日本語">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fjp.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 日本語</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ko_KR/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="ko_KR" title=" 한국어 (KR)" data-value=" 한국어 (KR)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fkr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> 한국어 (KR)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/lt_LT/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="lt_LT" title=" Lietuvių kalba" data-value=" Lietuvių kalba">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Flt.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Lietuvių kalba</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/pl_PL/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="pl_PL" title=" Język polski" data-value=" Język polski">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fpl.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Język polski</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/pt_BR/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="pt_BR" title=" Português (BR)" data-value=" Português (BR)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fbr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Português (BR)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/pt_PT/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="pt_PT" title=" Português" data-value=" Português">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fpt.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Português</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ro_RO/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="ro_RO" title=" română" data-value=" română">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fro.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> română</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/ru_RU/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="ru_RU" title=" русский язык" data-value=" русский язык">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fru.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> русский язык</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/sk_SK/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="sk_SK" title=" Slovenský jazyk" data-value=" Slovenský jazyk">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fsk.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Slovenský jazyk</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/sl_SI/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="sl_SI" title=" Slovenščina" data-value=" Slovenščina">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fsi.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Slovenščina</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/es/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="es" title=" Español (América Latina)" data-value=" Español (América Latina)">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2F419.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Español (América Latina)</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/es_ES/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="es_ES" title=" Español" data-value=" Español">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fes.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Español</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/sv_SE/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="sv_SE" title=" Svenska" data-value=" Svenska">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fse.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Svenska</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/th_TH/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="th_TH" title=" ภาษาไทย" data-value=" ภาษาไทย">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fth.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> ภาษาไทย</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/tr_TR/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="tr_TR" title=" Türkçe" data-value=" Türkçe">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Ftr.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Türkçe</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/uk_UA/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="uk_UA" title=" українська" data-value=" українська">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fua.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> українська</span>
+                    </a>
+                    <a class="dropdown-item js_change_lang " role="menuitem" href="http://127.0.0.1:8069/vi_VN/event/ai-x-odoo-academy-buffalo-ny-12393/register" data-url_code="vi_VN" title=" Tiếng Việt" data-value=" Tiếng Việt">
+    <img class="o_lang_flag " src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fbase%2Fstatic%2Fimg%2Fcountry_flags%2Fvn.png%3Fheight%3D25" alt="" loading="lazy"/>
+                        <span class=""> Tiếng Việt</span>
+                    </a>
+            </div>
+        </div>
+                        </div>
+                        <hr class="mt-3 mb-4"/>
+                        <p class="small text-muted">Odoo is a suite of open source business apps that cover all your company needs: CRM, eCommerce, accounting, inventory, point of sale, project management, etc.</p>
+                        <p class="small text-muted mb-4">Odoo's unique value proposition is to be at the same time very easy to use and fully integrated.</p>
+                        <div class="o_footer_social_media mb-4">
+                            <a target="_blank" href="https://www.facebook.com/odoo" class="me-3"><i class="oi oi-fw" data-icon="oi_facebook"></i></a>
+                            <a target="_blank" href="https://twitter.com/Odoo" class="me-3"><i class="oi oi-fw" data-icon="oi_x"></i></a>
+                            <a target="_blank" href="https://www.linkedin.com/company/odoo" class="me-3"><i class="oi oi-fw" data-icon="oi_linkedin"></i></a>
+                            <a target="_blank" href="https://github.com/odoo/odoo" class="me-3"><i class="oi oi-fw" data-icon="oi_github"></i></a>
+                            <a target="_blank" href="https://www.instagram.com/odoo.official" class="me-3"><i class="oi oi-fw" data-icon="oi_instagram"></i></a>
+                            <a target="_blank" href="https://www.tiktok.com/@odoo" class="me-3"><i class="oi oi-fw" data-icon="oi_tiktok"></i></a>
+                            <a target="_blank" class="me-3" href="tel:+1(650)691-3277"><i class="oi oi-fw oi-filled" data-icon="phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <div class="o_footer_copyright o_not_editable">
+                <div class="container py-3 text-center">
+                    <a class="small" href="http://127.0.0.1:8069/app/website">Website made with <span class="o_logo" data-wd-logo-variant="inverse" data-wd-logo-size="15"></span></a>
+                </div>
+            </div>
+    </footer>
+
+
+        </div>
+  
+        
+        
+        
+    
+        
+        
+        
+        
+        
+        
+        
+        
+         
+        
+        
+         
+
+
+         
+      
+      
+          
+            <div id="o_live_modal" class="modal fade" tabindex="-1" role="dialog" contentEditable="false">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="mb-0"><b>Odoo Experience</b> on YouTube</h4>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p class="text-black">
+                                <b>1.</b> Use the live chat to ask your questions.<br/>
+                                <b>2.</b> The operator answers within a few minutes.
+                            </p>
+                            <div class="bg-200 py-3">
+                                <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2F2016%2Flive-support%2Finfo.gif" class="img img-fluid" alt="Live support on Youtube" loading="lazy"/>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <a class="btn btn-primary btn-lg" target="_blank" href="http://127.0.0.1:8069/event/odoo-experience-2026-9099/track">Watch now<i class="oi oi-1x ms-1" data-icon="east"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+        </body>
+</html>
