@@ -662,6 +662,8 @@ class OdooComAiBuilder(http.Controller):
             "domain": domain,
             "apps": ",".join(apps),
             "company": company_name,
+            # Full auto: no configurator wizard, land on the finished site.
+            "auto": "1",
         }
         user = request.env.user
         if user and not user._is_public():

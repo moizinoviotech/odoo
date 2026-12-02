@@ -417,7 +417,7 @@ def _install_modules_blocking(dbname, wanted):
             missing.button_immediate_install()
 
 
-def _post_setup(dbname, name="", company="", email=""):
+def _post_setup(dbname, name="", company="", email="", auto=False):
     """Apply the signup identity and full feature access, like an
     odoo.com trial database has."""
     registry = odoo.modules.registry.Registry(dbname)
@@ -438,6 +438,11 @@ def _post_setup(dbname, name="", company="", email=""):
                 website.name = company
                 if website.company_id:
                     website.company_id.name = company
+            if auto:
+                # AI Builder trials are fully automatic: mark the
+                # configurator done so the visitor lands straight on the
+                # finished website instead of the setup wizard.
+                website.configurator_done = True
             # Do NOT reset this: re-entering an existing trial would reopen
             # the configurator and create another website with the same name.
         # odoo.com trials run with full feature access; Odoo 20's
@@ -531,7 +536,7 @@ def _clone_from_template(dbname):
         shutil.copytree(src, dst, dirs_exist_ok=True)
 
 
-def _build_trial_db(dbname, wanted, name, company, email, apps=""):
+def _build_trial_db(dbname, wanted, name, company, email, apps="", auto=False):
     state = _TRIAL_BUILDS[dbname]
     try:
         if TEMPLATE_DB in odoo.modules.db.list_dbs(force=True):
@@ -556,7 +561,7 @@ def _build_trial_db(dbname, wanted, name, company, email, apps=""):
             _install_modules_blocking(dbname, wanted)
         _ensure_localhost_alias(dbname)
         record_trial_creation(dbname, email, apps, enter_key=state.get("enter_key", ""))
-        _post_setup(dbname, name=name, company=company, email=email)
+        _post_setup(dbname, name=name, company=company, email=email, auto=auto)
         state["status"] = "ready"
         _logger.info("local_demo: trial database %s ready", dbname)
     except Exception as exc:
@@ -670,10 +675,11 @@ def _login_and_redirect(dbname, apps):
     return request.redirect(f"/web/login?redirect={quote(landing, safe='')}")
 
 
-def _auto_enter(dbname, apps):
+def _auto_enter(dbname, apps, auto=""):
     """Open a trial for the person who just created it (valid one-time key
     already checked by the caller): authenticate as the trial admin and go
-    straight to the first screen, like odoo.com does."""
+    straight to the first screen, like odoo.com does. AI Builder trials
+    (auto=1) skip the configurator and land on the finished website."""
     registry = odoo.modules.registry.Registry(dbname)
     with registry.cursor() as cr:
         env = api.Environment(cr, None, {})
@@ -685,7 +691,10 @@ def _auto_enter(dbname, apps):
         request.session.db = dbname
         env = api.Environment(cr, request.session.uid, env.context)
         selected = [a.strip() for a in (apps or "").split(",") if a.strip()]
-        landing = _landing_url(env, selected)
+        if auto == "1" and _installed_website(env):
+            landing = "/"
+        else:
+            landing = _landing_url(env, selected)
     return request.redirect(landing)
 
 
@@ -1061,7 +1070,7 @@ class LocalDemo(http.Controller):
     """
 
     @http.route("/demo/go", type="http", auth="none", csrf=False, sitemap=False)
-    def go(self, domain="", apps="", name="", company="", email="", **kw):
+    def go(self, domain="", apps="", name="", company="", email="", auto="", **kw):
         if not _is_local():
             return request.not_found()
         domain = (domain or "").strip().lower()
@@ -1089,7 +1098,7 @@ class LocalDemo(http.Controller):
             wanted = _wanted_modules(apps) or {"website"}
             threading.Thread(
                 target=_build_trial_db,
-                args=(dbname, wanted, name, company, email, apps),
+                args=(dbname, wanted, name, company, email, apps, auto == "1"),
                 daemon=True,
             ).start()
         else:
@@ -1101,15 +1110,16 @@ class LocalDemo(http.Controller):
                 update_trial_enter_key(dbname, enter_key)
             _TRIAL_BUILDS[dbname]["enter_key"] = enter_key
         status_url = "/demo/status?" + urlencode({"domain": domain})
-        enter_url = "/demo/enter?" + urlencode(
-            {
-                "domain": domain,
-                "apps": apps,
-                "name": name,
-                "company": company,
-                "key": enter_key,
-            }
-        )
+        enter_params = {
+            "domain": domain,
+            "apps": apps,
+            "name": name,
+            "company": company,
+            "key": enter_key,
+        }
+        if auto:
+            enter_params["auto"] = auto
+        enter_url = "/demo/enter?" + urlencode(enter_params)
         import json as _json
 
         page = _PROGRESS_PAGE.replace("__STATUS_URL__", _json.dumps(status_url))
@@ -1147,7 +1157,7 @@ class LocalDemo(http.Controller):
         )
 
     @http.route("/demo/enter", type="http", auth="none", csrf=False, sitemap=False)
-    def enter(self, domain="", apps="", key="", **kw):
+    def enter(self, domain="", apps="", key="", auto="", **kw):
         if not _is_local():
             return request.not_found()
         domain = (domain or "").strip().lower()
@@ -1162,7 +1172,7 @@ class LocalDemo(http.Controller):
         _, _owner, _apps, saved_key = registry_entry(dbname)
         if key and saved_key and hmac.compare_digest(key, saved_key):
             request.session.db = dbname
-            return _auto_enter(dbname, apps)
+            return _auto_enter(dbname, apps, auto=auto)
         # Bind the anonymous session to this database so the login page and
         # everything after it routes here (two DBs match the trial host's
         # dbfilter, so monodb cannot pick one). This grants no access:
