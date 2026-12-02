@@ -288,7 +288,12 @@ class OdooComMirror(http.Controller):
                 body = text.encode("utf-8")
         if "text/html" in ctype:
             if is_trial_path(path):
+                from odoo.addons.odoo_com_my.controllers.ai_builder import (
+                    inject_ai_builder_button,
+                )
+
                 body = localize_trial_page(body.decode("utf-8", errors="replace")).encode("utf-8")
+                body = inject_ai_builder_button(body)
             user = request.env.user
             logged_in = bool(user) and not user._is_public()
             body = reflect_local_login(body, logged_in)
