@@ -420,6 +420,22 @@ def _rewrite_extra_media(html: str, base_url: str) -> str:
 
 _HEADER_ALIGN_CSS = (
     "<style data-odoo-align>"
+    # Some captured pages (e.g. appointment) load a CSS bundle without the
+    # FontAwesome rules, so the injected profile glyph renders as 0x0. Carry
+    # the font and glyph with the icon itself on every page.
+    "@font-face{font-family:'FontAwesome';"
+    "src:url('/mirror-asset?u=https%3A//odoocdn.com/web/assets/1/0f8a7f3/web.fontawesome.min.woff2') format('woff2'),"
+    "url('/mirror-asset?u=https%3A//odoocdn.com/web/assets/1/01be684/web.fontawesome.min.woff') format('woff');"
+    "font-weight:normal;font-style:normal;font-display:block}"
+    ".o_header_buttons>.nav-item.dropdown>a.dropdown-toggle.nav-link i.fa{"
+    "display:inline-block!important;font-style:normal!important;font-variant:normal!important;"
+    "text-transform:none!important;font-family:'FontAwesome'!important;"
+    "font-size:14px!important;line-height:1!important;-webkit-font-smoothing:antialiased}"
+    ".o_header_buttons>.nav-item.dropdown>a.dropdown-toggle.nav-link i.fa-user-circle-o::before{"
+    "content:'\\f2be'}"
+    ".o_header_buttons>.nav-item.dropdown>a.dropdown-toggle.nav-link{"
+    "display:flex!important;align-items:center!important;justify-content:center!important;"
+    "width:44px!important;height:60px!important;padding:0!important;margin:0!important}"
     ".o_main_header .o_header_buttons>.nav-item:not(.d-none),"
     ".o_main_header .o_header_buttons .nav-item:not(.d-none){"
     "display:flex!important;align-items:center!important;height:60px!important;"
