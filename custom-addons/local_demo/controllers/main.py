@@ -439,10 +439,10 @@ def _post_setup(dbname, name="", company="", email="", auto=False):
                 if website.company_id:
                     website.company_id.name = company
             if auto:
-                # AI Builder trials are fully automatic: mark the
-                # configurator done so the visitor lands straight on the
-                # finished website instead of the setup wizard.
-                website.configurator_done = True
+                # AI Builder trials configure the website at first entry
+                # (the configurator needs a live request); leave
+                # configurator_done alone here so that apply still runs.
+                pass
             # Do NOT reset this: re-entering an existing trial would reopen
             # the configurator and create another website with the same name.
         # odoo.com trials run with full feature access; Odoo 20's
@@ -675,11 +675,51 @@ def _login_and_redirect(dbname, apps):
     return request.redirect(f"/web/login?redirect={quote(landing, safe='')}")
 
 
+def _pick_theme(selected):
+    """Website theme for fully-automatic trials, by business type."""
+    if "app_pos_restaurant" in selected:
+        return "theme_bistro"
+    if "app_website_slides" in selected:
+        return "theme_aviato"
+    return "theme_default"
+
+
+def _auto_configure_website(env, cr, selected):
+    """Run the website configurator server-side for AI Builder trials, so
+    the generated homepage (hero, snippets, theme) exists without the
+    visitor clicking through the wizard. Must be called with the request's
+    own env: theme installation asserts on it. Best effort: any failure
+    leaves the plain default site, which still works."""
+    website = _installed_website(env)
+    if not website or website.configurator_done:
+        return
+    try:
+        env["website"].with_context(website_id=website.id).configurator_apply(
+            theme_name=_pick_theme(selected),
+            industry_id=0,
+            industry_name=website.company_id.name or "",
+            website_purpose="sell" if "app_website_sale" in selected else "",
+            skip_ai=True,
+        )
+        cr.commit()
+    except Exception:
+        _logger.exception("local_demo: auto configurator failed")
+        try:
+            cr.rollback()
+            website = _installed_website(env)
+            if website:
+                website.configurator_done = True
+                cr.commit()
+        except Exception:
+            _logger.exception("local_demo: configurator fallback failed")
+
+
 def _auto_enter(dbname, apps, auto=""):
     """Open a trial for the person who just created it (valid one-time key
     already checked by the caller): authenticate as the trial admin and go
     straight to the first screen, like odoo.com does. AI Builder trials
-    (auto=1) skip the configurator and land on the finished website."""
+    (auto=1) go through /demo/configure first, which generates the website
+    inside a real request, then lands on the finished site."""
     registry = odoo.modules.registry.Registry(dbname)
     with registry.cursor() as cr:
         env = api.Environment(cr, None, {})
@@ -691,8 +731,11 @@ def _auto_enter(dbname, apps, auto=""):
         request.session.db = dbname
         env = api.Environment(cr, request.session.uid, env.context)
         selected = [a.strip() for a in (apps or "").split(",") if a.strip()]
-        if auto == "1" and _installed_website(env):
-            landing = "/"
+        website_selected = not selected or any(a in WEBSITE_APP_KEYS for a in selected)
+        if auto == "1" and website_selected and _installed_website(env):
+            from urllib.parse import quote
+
+            landing = "/demo/configure?apps=" + quote(apps or "", safe="")
         else:
             landing = _landing_url(env, selected)
     return request.redirect(landing)
@@ -1128,6 +1171,19 @@ class LocalDemo(http.Controller):
             "__APPS_JSON__", _json.dumps(_trial_app_titles(apps))
         )
         return request.make_response(page, headers=[("Content-Type", "text/html")])
+
+    @http.route("/demo/configure", type="http", auth="user", website=True,
+                multilang=False, sitemap=False)
+    def configure(self, apps="", **kw):
+        """First entry of an AI Builder trial: generate the website (theme,
+        homepage snippets, menus) exactly like the configurator wizard
+        would, then land on the finished site. Runs as a real authenticated
+        request because theme installation requires the request's env."""
+        if not _is_local():
+            return request.not_found()
+        selected = [a.strip() for a in (apps or "").split(",") if a.strip()]
+        _auto_configure_website(request.env, request.env.cr, selected)
+        return request.redirect("/")
 
     @http.route("/demo/status", type="http", auth="none", csrf=False, sitemap=False)
     def status(self, domain="", **kw):
