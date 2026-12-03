@@ -1,48 +1,123 @@
 # Odoo for Your PC — Local odoo.com Replica
 
-A fully **local, offline** Odoo setup that mirrors how odoo.com works: a main
-CRM site plus a demo/trial site where every visitor gets a fresh database on
-its own `<domain>.localhost` subdomain — like `<domain>.odoo.com`, but
-everything runs on your own machine. No cloud, no credits, no internet
-needed after setup.
+> A fully local, offline Odoo 20 environment that mirrors the odoo.com experience
+> and adds an OpenAI-powered **AI Builder**. No cloud credits, no IAP calls,
+> no external services — everything runs on your own machine.
 
-## What's inside
+---
 
-| Piece | Port | Purpose |
-|---|---|---|
-| Main site | `127.0.0.1:8069` | CRM + local clone of odoo.com (`/trial`, `/my/databases`, docs, apps pages) |
-| Demo/trial site | `127.0.0.1:8070` | Trial builder: creates a fresh database per domain in ~10 s |
-| Community PC site | `127.0.0.1:8081` | Extra instance (`odoopc.conf`) |
-| PostgreSQL | `127.0.0.1:5432` | Database (role `odoo` / `1234`) |
-| Mail sink | `127.0.0.1:1025` | Outgoing mail is captured locally, never sent |
+## Table of contents
 
-Login on every site and every trial database: **admin / admin**.
+- [Overview](#overview)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Requirements](#requirements)
+- [Quick start](#quick-start)
+- [Daily start](#daily-start)
+- [Configuration](#configuration)
+- [Users & credentials](#users--credentials)
+- [AI Builder](#ai-builder)
+- [Trial & standalone sites](#trial--standalone-sites)
+- [Keeping it 100% local](#keeping-it-100-local)
+- [Project layout](#project-layout)
+- [Notable fixes](#notable-fixes)
+- [Troubleshooting](#troubleshooting)
+- [Security](#security)
 
-Custom addons (in `custom-addons/`):
+---
 
-- `odoo_com_my` — local mirror of odoo.com (portal, trial page, app pages,
-  docs). Its API proxy answers odoo.com-style JSON-RPC **locally** instead of
-  forwarding to odoo.com (cloud answers used to fail with
-  *"You do not have enough credits to submit this request"*).
-- `local_demo` — trial builder (`/demo/go`, `/demo/enter`, `/demo/drop`,
-  `/demo/dbs`). New trials are cloned from the `trial_template` database in
-  seconds.
-- `x_enterprise_apps` — local, simplified editions of enterprise-only apps
-  (Helpdesk, Knowledge, Documents, Planning, Sign, Payroll, ...).
-- `local_custom`, `local_demo` data hooks.
+## Overview
+
+This project is a **local Odoo 20 (Community) clone** that reproduces odoo.com's
+public pages, trial flow, and `/my/databases` portal on your own hardware, plus a
+custom **AI Builder** that turns one line of natural language into a ready site.
+
+Two servers run side by side:
+
+| Service        | URL                        | Purpose                                                                 |
+|----------------|----------------------------|-------------------------------------------------------------------------|
+| Main site      | `http://127.0.0.1:8069`    | odoo.com clone (`db_name = odoo`), CRM, portal, `/trial`, `/my/databases`, **AI Builder** |
+| Demo/trial site| `http://127.0.0.1:8070`    | Trial builder; one database or standalone static site per domain; server-wide `local_demo` |
+| PostgreSQL     | `127.0.0.1:5432`           | Database (role `odoo` / `1234`)                                          |
+| Mail sink      | `127.0.0.1:1025`           | Outgoing mail captured locally, never sent                              |
+| pgAdmin 4      | separate                   | Optional; **not** bundled with Odoo                                     |
+
+## Features
+
+- **odoo.com-exact mirror** — homepage, apps, pricing, trial, portal, docs served
+  locally (`odoo_com_my`); Turnstile disabled; local CSRF; local login reflection.
+- **AI Builder** (`/ai-builder`) — natural-language → app picking, content,
+  images, page detection, and a ready site; **OpenAI** with an automatic
+  **offline local parser** fallback; **Edit with AI** after building.
+- **AI Builder button** on the 8069 homepage hero, next to *Start now – It's
+  free / Try it free* and *Meet an advisor*.
+- **Trial flow** — pick from **45 apps**, or let AI pick (max 12 in one AI
+  build; manual selection has no cap); per-domain databases; expiry cleanup.
+- **Standalone static sites** — website-only `new` builds produce a pure
+  HTML/CSS/JS site (no Odoo DB); still listed in `/my/databases`.
+- **`new` vs `odoo` templates** — `new` = standalone / fresh; `odoo` = keep the
+  local Odoo template pages **and** add pages detected in the prompt.
+- **Enterprise apps** — 18 enterprise-only apps are provided locally by the
+  `x_enterprise_apps` placeholder module (simplified, no real enterprise code).
+- **Image handling** — generated images are compressed (JPEG, ≤1200 px, q≈82)
+  to conserve disk.
+- **Local-only** — no odoo.com writes, no credits, no IAP; cloud-billing
+  modules are not installed; `iap.odoo.com` can be sinked via hosts.
+
+## Architecture
+
+```
+Browser
+  └── 8069 OdooComMirror + odoo_com_my   →  local odoo.com clone
+        └── /ai-builder                  →  apps + content + images + pages
+              └── 8070 local_demo        →  trial DB  OR  standalone static site
+                    ├── PostgreSQL 16    →  one DB per trial
+                    └── data/standalone/ →  static sites (HTML/CSS/JS + site.json)
+```
+
+### Custom addons (`custom-addons/`)
+
+| Addon               | Role                                                                                 |
+|---------------------|--------------------------------------------------------------------------------------|
+| `odoo_com_my`       | Local odoo.com mirror, portal `/my`, trial page, app pages, docs, API proxy, **AI Builder** |
+| `local_demo`        | Trial builder (`/demo/*`), `/site/<dbname>`, `/ai-edit`, trial cleanup cron          |
+| `x_enterprise_apps` | Simplified local editions of enterprise-only apps                                    |
+| `local_custom`, `local_demo` hooks | Local data / bootstrap hooks                                          |
+
+### AI Builder specifics
+
+- App picking: **OpenAI** when `.env` has a key, else a strict **keyword parser**;
+  exactly the apps asked for (no companion apps); **CRM only when
+  leads/pipeline are mentioned**; website-first; `app_website` default.
+- **Page detection**: OpenAI (`PAGE_LIST_SYSTEM`) + local fallback; `pages[]`
+  and `page_count`.
+- **Content + images**: `SITE_SYSTEM`, per-page `PAGES_SYSTEM`; OpenAI image
+  API (`OPENAI_IMAGES=0` disables); JPEG compression before storage.
+- **Standalone** (`new`, website-only apps): pure static site; registered in
+  `data/standalone/`; served at `/site/<dbname>/`; `Edit with AI` widget
+  injected at serve time; `site.json` keeps full page list + images.
+- **Full-site edit**: `EDIT_SYSTEM`; `POST /site/<dbname>/ai-edit` returns a
+  complete updated site; omitted pages are not re-added; `site.json` persisted.
 
 ## Requirements
 
-- Windows 10/11
-- Python 3.12 (with "Add python.exe to PATH")
-- PostgreSQL 16 (Windows installer from postgresql.org)
-- Git
+- **Windows 10/11**
+- **Python 3.12** (with `python.exe` on `PATH`)
+- **PostgreSQL 16** (Windows installer; binaries commonly under
+  `C:\Program Files\PostgreSQL\16\bin` or `C:\pg16fresh\pgsql\bin`)
+- **Git**
+- **Odoo 20** vendored under `vendor/odoo` (see `start-backend.cmd`)
+- *(Optional)* **pgAdmin 4** as a standalone PostgreSQL admin tool
 
-## First-time setup
+## Quick start
+
+### First-time setup
 
 ```bat
-start-backend.cmd      :: clones Odoo into vendor\, creates .venv, installs deps
+start-backend.cmd
 ```
+
+This clones Odoo into `vendor\`, creates `.venv`, and installs dependencies.
 
 Then restore the database (from the `odoo-for-your-pc` bundle):
 
@@ -50,74 +125,240 @@ Then restore the database (from the `odoo-for-your-pc` bundle):
 ..\odoo-for-your-pc\restore.cmd
 ```
 
-or place `odoo.dump` + `filestore.tar.gz` in `local-db\` and use
+or place `odoo.dump` + `filestore.tar.gz` in `local-db\` and run
 `db-dumps\restore-all.cmd`.
+
+### Start PostgreSQL (if not running)
+
+```powershell
+C:\pg16fresh\pgsql\bin\pg_ctl.exe start -D C:\pgmain -o "-p 5432" -w -t 60
+```
+
+Use `psql.exe`, `PGPASSWORD=1234`, user `odoo`, port `5432` for manual DB work.
 
 ## Daily start
 
-Double-click **`RUN_ALL.ps1`** — it starts PostgreSQL (if needed), then all
-three Odoo sites. Or run a single site:
+Double-click **`RUN_ALL.ps1`** (or `RUN_ALL.cmd`) — it starts PostgreSQL if
+needed, then the Odoo sites. Or run a single site:
 
 ```bat
-start-backend.cmd      :: main site  -> http://127.0.0.1:8069/odoo
-start-demo.cmd         :: demo site  -> http://127.0.0.1:8070/odoo
+start-backend.cmd      :: main site -> http://127.0.0.1:8069/odoo
+start-demo.cmd         :: demo site -> http://127.0.0.1:8070/odoo
 ```
 
-## Using the trial flow
+Or manually:
 
-1. Open `http://127.0.0.1:8069/trial`, pick apps, submit.
-2. A fresh database is created on `http://<your-domain>.localhost:8070`
-   (progress page, then the login page — trials log in with admin / admin).
-3. Manage all trials at `http://127.0.0.1:8069/my/databases`
-   (Connect / Delete per database).
-4. Overview of every trial DB with expiry dates:
-   `http://127.0.0.1:8070/demo/dbs`. Trials expire after a TTL, like odoo.com.
+```powershell
+$wd = 'C:\Users\devops-ops\odoo-backend\odoo-app'
+& "$wd\.venv\Scripts\python.exe" vendor\odoo\odoo-bin -c odoo.conf        # 8069
+& "$wd\.venv\Scripts\python.exe" vendor\odoo\odoo-bin -c odoo-demo.conf   # 8070
+```
+
+**Only restart when code changes.** 8069 keeps `db_name = odoo`.
+
+## Configuration
+
+### `odoo.conf` (8069)
+
+```ini
+[options]
+admin_passwd = admin
+db_host = 127.0.0.1
+db_port = 5432
+db_user = odoo
+db_password = 1234
+db_name = odoo
+dbfilter =
+addons_path = vendor/odoo/addons,custom-addons
+data_dir = data
+http_interface = 127.0.0.1
+http_port = 8069
+list_db = True
+workers = 0
+db_maxconn = 90
+```
+
+### `odoo-demo.conf` (8070)
+
+```ini
+[options]
+admin_passwd = admin
+db_host = 127.0.0.1
+db_port = 5432
+db_user = odoo
+db_password = 1234
+dbfilter = ^.*$
+server_wide_modules = base,web,local_demo
+addons_path = vendor/odoo/addons,vendor/design-themes,custom-addons
+data_dir = data
+http_interface = 127.0.0.1
+http_port = 8070
+smtp_server = 127.0.0.1
+smtp_port = 1025
+list_db = True
+workers = 0
+db_maxconn = 16
+```
+
+### `.env` (secrets, not committed)
+
+Created at `odoo-app/.env`. **Nothing is hardcoded in source.** Keys are read
+at runtime from this file and re-read on every request (no restart needed):
+
+```ini
+OPENAI_API_KEY=<your-openai-key>      # empty -> offline local parser
+OPENAI_MODEL=gpt-6-sol                # optional; default falls back to gpt-4o-mini
+OPENAI_IMAGES=1                       # set 0 to disable image generation (saves credits/disk)
+```
+
+- API key is **not** hardcoded in any `.py` file; never commit or share `.env`.
+- Keep `.env` gitignored. Do not paste secrets into logs or READMEs.
+
+## Users & credentials
+
+| Role        | Login                                 | Password    |
+|-------------|---------------------------------------|-------------|
+| Odoo admin  | `admin` (and every trial DB / site)   | `admin`     |
+| Odoo user   | `moiz@inoviotech.com`                 | `moiz1234.` |
+| PostgreSQL  | `odoo`                                | `1234`      |
+
+- 8069 homepage `admin_passwd = admin`.
+- **Everything local; no odoo.com writes, no credits, no IAP.**
 
 ## AI Builder
 
-`http://127.0.0.1:8069/ai-builder` (or the **AI Builder** button at the top
-of the trial page): describe your business in one line — the AI picks the
-matching apps out of the 45, extracts the company name, reserves a free
-database domain and builds the trial automatically (demo data included).
+Entry points:
 
-Two brains, picked automatically:
+- **8069 homepage** hero → **✨ Build with AI Builder** (also next to
+  *Try it free / Start now* and *Meet an advisor*)
+- **`http://127.0.0.1:8069/ai-builder`**
+- **`http://127.0.0.1:8069/trial`** inline **AI Builder** button
 
-- **OpenAI** — put your API key in `.env` (`OPENAI_API_KEY=sk-...`,
-  optional `OPENAI_MODEL`, default `gpt-6-sol`) and the prompt is
-  understood by OpenAI. No restart needed; the file is re-read per request.
-- **Local parser** — with no key (or no internet / API error) a built-in
-  keyword parser does the same job fully offline. The page shows which one
-  answered (`OpenAI` / `local AI` badge).
+Flow:
 
-`.env` is gitignored — the key never gets committed.
+1. Describe your business in one line.
+2. Choose **`new`** (standalone static site / fresh) or **`odoo`** (keep local
+   Odoo template pages + add detected pages).
+3. AI picks apps (strict, no extras; CRM only when leads/pipeline is implied),
+   writes content, generates + compresses images, detects requested pages.
+4. Build → site/database is created.
+5. **Edit with AI** remains available after building; describe a change; the
+   AI returns a complete updated site; pages/images persist in `site.json`.
+
+Website-only `new` builds → standalone static site at `/site/<dbname>/`.
+Any backend app (CRM, Inventory, Sales, HR, etc.) → Odoo DB clone path so the
+app actually installs. `odoo` mode keeps template pages and appends detected
+pages.
+
+## Trial & standalone sites
+
+### Trial databases (8070)
+
+1. Open `http://127.0.0.1:8069/trial` **or** `/ai-builder`.
+2. Pick apps (45 available) or let AI pick; submit.
+3. Fresh DB created (trials cloned from `trial_template`; standalone needs no DB).
+4. Manage all sites at `http://127.0.0.1:8069/my/databases`
+   (**Connect / Delete**; standalone Connect → `http://127.0.0.1:8070/site/<dbname>/`;
+   trials → `http://127.0.0.1:8070/demo/backend/<dbname>`).
+5. Overview + expiry: `http://127.0.0.1:8070/demo/dbs`. Trials expire after TTL.
+
+### Standalone static sites
+
+- Stored in `data/standalone/<dbname>/` (`index.html`, `*.html`, `style.css`,
+  `app.js`, `assets/img`, `site.json`).
+- Served traversal-safe at `http://127.0.0.1:8070/site/<dbname>/`
+  (pretty URLs, trailing-slash redirect, correct MIME; HTML gets `Edit with AI`
+  injected at serve time).
+- Registered in `data/trial_registry.json` (`kind="standalone"`); listed in
+  `/my/databases`; `enter` / `status` / `drop` handled; cleanup deletes the
+  static folder instead of dropping a PostgreSQL database.
+- `POST /site/<dbname>/ai-edit` performs a full-site AI replace; returns
+  `{"ok": true}` or `{"ok": false, "error": "..."}`; empty edits rejected.
 
 ## Keeping it 100% local
 
-- Cloud-billing modules (`iap`, `sms`, `partner_autocomplete`, ...) are
-  **not installed** — nothing phones home to `iap.odoo.com`.
-- `api_proxy.py` in `odoo_com_my` stubs odoo.com's JSON-RPC API locally.
-- For extra safety, `127.0.0.1 iap.odoo.com` is added to the Windows `hosts`
-  file so no module can reach Odoo's IAP service.
+- No cloud writes to odoo.com; no odoo.com credits; no IAP.
+- Cloud-billing modules (`iap`, `sms`, `partner_autocomplete`, ...) **not
+  installed**; nothing phones home to `iap.odoo.com`.
+- `api_proxy.py` in `odoo_com_my` answers odoo.com-style JSON-RPC **locally**
+  (the cloud used to fail with *"You do not have enough credits to submit this
+  request"*); Turnstile site key is blanked locally.
+- Optional hardening: `127.0.0.1 iap.odoo.com` in the Windows `hosts` file.
+- Outgoing mail goes to the local sink `127.0.0.1:1025`; nothing is sent.
+- Trial/standalone artifacts are local; expired trials are cleaned up; images
+  are compressed; DB filestores can be pruned after dropping databases.
 
-## Notable fixes in this repo
+## Project layout
+
+```
+custom-addons/    our modules (odoo_com_my, local_demo, x_enterprise_apps, local_custom, ...)
+vendor/           Odoo 20 Community source + design themes (vendored)
+data/             filestore, session store, standalone sites, trial registry
+data/standalone/  generated static sites (HTML/CSS/JS + site.json + assets/img)
+db-dumps/         restore scripts + dumps
+local-db/         machine-specific PostgreSQL helpers (not in git)
+odoo.conf         main site (8069, db: odoo)
+odoo-demo.conf    demo/trial site (8070, dbfilter ^.*$, server_wide_modules base,web,local_demo)
+odoopc.conf       optional third site (db: odoopc, 8081)
+.env              OPENAI_API_KEY / OPENAI_MODEL / OPENAI_IMAGES (not committed)
+```
+
+### Key files
+
+- `custom-addons/odoo_com_my/controllers/mirror.py` — odoo.com mirror; homepage
+  **AI Builder** injection; trial handling.
+- `custom-addons/odoo_com_my/controllers/ai_builder.py` — `/ai-builder`,
+  app picking (45 apps, `_MAX_APPS = 12`), OpenAI + offline parser, page
+  detection, `/ai-builder/suggest`, `/ai-builder/build`, inline button injection.
+- `custom-addons/odoo_com_my/controllers/portal_mirror.py` — `/my/databases`
+  merge + standalone Connect; trial registry.
+- `custom-addons/local_demo/controllers/main.py` — trial DB build; standalone
+  build; `_apply_site_edit`; `/site`, `/ai-edit`, `/demo/*`.
+- `custom-addons/local_demo/controllers/standalone.py` — static site generator;
+  `save_image`; `Edit with AI` widget; `inject_editor`; `site.json`.
+- `custom-addons/local_demo/controllers/site_gen.py` — `SITE_SYSTEM`,
+  `PAGES_SYSTEM`, `PAGE_LIST_SYSTEM`, `EDIT_SYSTEM`, `render_homepage`.
+- `custom-addons/local_demo/models/trial_cleanup.py` — expiry; standalone folder
+  deletion.
+
+## Notable fixes
 
 - **`odoo-demo.conf` dbfilter**: without it, Odoo 20's `list_dbs()` only
-  exposes `db_name`, so the trial builder couldn't see existing trial
-  databases (spurious "database already exists", trials that never open).
-  `dbfilter = ^(%d|odoo_demo)$` maps `<domain>.localhost` to its database
-  and keeps `127.0.0.1:8070` on the shared `odoo_demo` DB.
-- **`/demo/drop`**: `DROP DATABASE` can't run inside Odoo's transaction, so
-  trial deletion silently failed; it now uses a raw autocommit connection.
+  exposes `db_name`, blinding the trial builder; now `dbfilter = ^.*$` on 8070
+  and `db_name = odoo` + no dbfilter on 8069.
+- **8070 server-wide `local_demo`**: `/demo/*` and `/site/*` work with no bound DB.
+- **`/demo/drop`**: `DROP DATABASE` can't run inside Odoo's transaction; uses a
+  raw autocommit connection; PG16 `pg_terminate_backend(pid::int, 0)`.
+- **Edit-with-AI page removal**: old pages are only used when AI omits the page
+  list; removed pages are not re-merged; `site.json` is authoritative.
+- **Odoo 20 details**: `ir.attachment` needs `raw` bytes; `website.page.url` /
+  `ir.ui.view.arch_db` are JSONB; `website.menu.url` is computed.
+- **No-credit local AI**: cloud-billing modules disabled; IAP endpoints stubbed.
 
-## Layout
+## Troubleshooting
 
-```
-custom-addons/    our modules (odoo_com_my, local_demo, x_enterprise_apps, ...)
-vendor/           Odoo 20 community source + design themes (vendored)
-data/             filestore, session store, trial registry
-db-dumps/         restore scripts + dumps
-local-db/         machine-specific PG helpers (not in git)
-odoo.conf         main site (db: odoo)
-odoo-demo.conf    demo/trial site (db: odoo_demo + one DB per trial domain)
-odoopc.conf       third site (db: odoopc)
-```
+| Symptom | Fix |
+|---|---|
+| 8069 homepage empty / errors | Ensure PostgreSQL is up; `db_name = odoo`; restart only after code changes. |
+| 8070 trial DB not found | `dbfilter = ^.*$` on 8070; `server_wide_modules = base,web,local_demo`. |
+| AI Builder offline | `.env` `OPENAI_API_KEY` empty/unreachable → local parser; `source` badge shows `local`. |
+| No images | Check `OPENAI_IMAGES` not `0`, key set, network to `api.openai.com`; images JPEG-compressed. |
+| Standalone not in `/my/databases` | Check `data/standalone/<dbname>/` + `data/trial_registry.json`; `kind="standalone"`. |
+| `Edit with AI` missing | HTML responses only; CSS/JS not injected; empty edit rejected; check `/site/<dbname>/ai-edit`. |
+| Windows quoting errors in shell | Prefer a temp `.py` script over inline `python -c` with complex quotes. |
+| Low disk | Compress images; drop unused DBs; prune filestore; cleanup expired trials. |
+
+## Security
+
+- Secrets (`OPENAI_API_KEY`, DB passwords) live in `.env` / Odoo config, **never
+  hardcoded in source**; `.env` is not committed; secrets are not printed in
+  logs or docs.
+- Standalone `/site/<dbname>/` is **traversal-safe**.
+- `/site/<dbname>/ai-edit` validates non-empty input; malformed AI JSON rejected.
+- Only **your own** key is used; nothing is sent anywhere except OpenAI when a
+  key is configured; everything else stays local.
+- Trial apps are sandboxed per database; enterprise apps are local placeholders.
+
+---
+
+*Project: Odoo for Your PC — Local odoo.com Replica (Odoo 20).*
