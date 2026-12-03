@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//PYVOBJECT//NONSGML Version 1//EN
+BEGIN:VEVENT
+UID:20261202T200157Z - 63388@AI-03
+DTSTART:20261222T000000
+DTEND:20261222T000000
+ATTENDEE:MAILTO:azure.Interior24@example.com
+ATTENDEE:MAILTO:admin@example.com
+CREATED:20261202T200157Z
+DESCRIPTION:*Organized by*\nMitchell Admin\nadmin@example.com [1]\n+1 555-5
+ 55-5555 [2]\n*Contact Details*\nAzure Interior\nazure.Interior24@example.c
+ om [3]\n(870)-931-0505 [4]\n\n[1] mailto:admin@example.com\n[2] tel:+1%205
+ 55-555-5555\n[3] mailto:azure.Interior24@example.com\n[4] tel:(870)-931-05
+ 05
+DTSTAMP:20261202T200157Z
+ORGANIZER;CN=Mitchell Admin:MAILTO:admin@example.com
+SUMMARY:Changes in Designing
+END:VEVENT
+END:VCALENDAR

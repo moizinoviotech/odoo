@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//PYVOBJECT//NONSGML Version 1//EN
+BEGIN:VEVENT
+UID:20261202T200156Z - 90784@AI-03
+DTSTART:20261205T120000Z
+DTEND:20261205T190000Z
+ATTENDEE:MAILTO:odoobot@example.com
+ATTENDEE:MAILTO:gemini_furniture@fake.geminifurniture.com
+ATTENDEE:MAILTO:ready.mat28@example.com
+CREATED:20261202T200156Z
+DESCRIPTION:Discussion with partner for product.\n*Organized by*\nMarc Demo
+ \nmark.brown23@example.com [1]\n(441)-695-2334 [2]\n\n[1] mailto:mark.brow
+ n23@example.com\n[2] tel:(441)-695-2334
+DTSTAMP:20261202T200156Z
+ORGANIZER;CN=Marc Demo:MAILTO:mark.brown23@example.com
+SUMMARY:Initial discussion
+BEGIN:VALARM
+ACTION:AUDIO
+DESCRIPTION:Notification - 15 Minutes
+TRIGGER;related=START:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

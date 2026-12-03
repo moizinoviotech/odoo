@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//PYVOBJECT//NONSGML Version 1//EN
+BEGIN:VEVENT
+UID:20261202T200156Z - 11277@AI-03
+DTSTART:20261203T102000Z
+DTEND:20261203T163000Z
+ATTENDEE:MAILTO:wood.corner26@example.com
+CREATED:20261202T200156Z
+DESCRIPTION:Meeting to discuss project plan and hash out the details of imp
+ lementation.\n*Organized by*\nMitchell Admin\nadmin@example.com [1]\n+1 55
+ 5-555-5555 [2]\n*Contact Details*\nWood Corner\nwood.corner26@example.com 
+ [3]\n(623)-853-7197 [4]\n\n[1] mailto:admin@example.com\n[2] tel:+1%20555-
+ 555-5555\n[3] mailto:wood.corner26@example.com\n[4] tel:(623)-853-7197
+DTSTAMP:20261202T200156Z
+ORGANIZER;CN=Mitchell Admin:MAILTO:admin@example.com
+SUMMARY:Follow-up for Project proposal
+BEGIN:VALARM
+ACTION:AUDIO
+DESCRIPTION:Notification - 15 Minutes
+TRIGGER;related=START:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

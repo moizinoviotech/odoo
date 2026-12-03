@@ -279,26 +279,16 @@ _COMPANY_CUT_RE = re.compile(
 
 
 def _with_companions(picked, text):
-    """Add the obvious companion apps and put Website first."""
-    picked = list(picked)
-    website_family = [k for k in picked if k.startswith("app_website")]
-    if website_family and "app_website" not in picked:
-        picked.append("app_website")
-    if "app_pos_restaurant" in picked and "app_point_of_sale" not in picked:
-        picked.append("app_point_of_sale")
-    if "app_mass_mailing_sms" in picked and "app_mass_mailing" not in picked:
-        picked.append("app_mass_mailing")
-    # Online booking needs a customer-facing page to book on.
-    if "app_appointment" in picked and "app_website" not in picked \
-            and re.search(r"\b(online|website|site)\b", text):
-        picked.append("app_website")
+    """Strict mode: keep exactly what the prompt asked for - no companion
+    apps are added. Nothing extra is created."""
+    picked = [k for k in picked if k in APP_TITLES]
     if not picked:
         picked = ["app_website"]
     # Website first when present: it is the shell the other apps plug into.
     if "app_website" in picked:
         picked.remove("app_website")
         picked.insert(0, "app_website")
-    return picked[: _MAX_APPS + 2]
+    return picked[:_MAX_APPS]
 
 
 def _ai_pick_apps(prompt):
@@ -340,8 +330,15 @@ _OPENAI_SYSTEM = (
     "- Pick 1 to 12 apps, most relevant first.\n"
     "- Include app_website whenever the business needs a public site or any "
     "online presence (online shop, online booking, online ordering, ...).\n"
+    "- Pick ONLY the apps directly required by the description. Never add "
+    "CRM, Sales, HR or Accounting as generic business apps: add app_crm only "
+    "when the prompt mentions leads, pipeline, prospects or customer "
+    "relationship management.\n"
     "- If the user mentions a company or business name, extract it.\n"
-    '- Reply with ONLY JSON: {"apps": ["app_...", ...], "company": "<name or empty>"}'
+    '- Also detect EVERY website page requested. Reply with ONLY JSON: '
+    '{"apps": ["app_...", ...], "company": "<name or empty>", '
+    '"pages": [{"title": "Home", "slug": "/"}, ...], "page_count": N}. '
+    "Only include pages explicitly requested; never invent extra pages.\n"
 )
 
 # prompt -> (apps, company): the live suggest box re-asks on every keystroke,
@@ -375,9 +372,9 @@ def _ai_pick_apps_openai(prompt, api_key, model):
         json=payload,
         timeout=30,
     )
-    if resp.status_code == 400:
-        # Some models reject response_format/temperature: retry plain and
-        # pull the JSON object out of the text answer.
+    if resp.status_code in (400, 404):
+        # Some models reject response_format/temperature; an unknown model
+        # returns 404. Retry plain, then with a known-good model.
         for drop in ("response_format", "temperature"):
             payload.pop(drop, None)
         resp = requests.post(
@@ -386,6 +383,14 @@ def _ai_pick_apps_openai(prompt, api_key, model):
             json=payload,
             timeout=30,
         )
+        if resp.status_code == 404 and model != "gpt-4o-mini":
+            payload["model"] = "gpt-4o-mini"
+            resp = requests.post(
+                "https://api.openai.com/v1/chat/completions",
+                headers={"Authorization": f"Bearer {api_key}"},
+                json=payload,
+                timeout=30,
+            )
     resp.raise_for_status()
     content = resp.json()["choices"][0]["message"]["content"]
     try:
@@ -398,9 +403,64 @@ def _ai_pick_apps_openai(prompt, api_key, model):
     apps = [a for a in data.get("apps", []) if a in APP_TITLES]
     if not apps:
         raise ValueError("OpenAI returned no valid app keys")
+    # A blog PAGE does not require the backend Blog app; honour frontend-only
+    # and "no backend" prompts.
+    if re.search(
+        r"no backend|frontend only|frontend website|only the frontend|"
+        r"do not create backend|do not create.{0,20}backend|no blog app|no extra",
+        prompt or "", re.I,
+    ):
+        apps = [a for a in apps if a != "app_website_blog"] or ["app_website"]
     company = str(data.get("company") or "").strip()[:40]
     text = " " + (prompt or "").lower() + " "
     return _with_companions(apps[:_MAX_APPS], text), company
+
+
+def _ai_pages_openai(prompt, api_key, model):
+    """Ask OpenAI which website pages are requested. Returns a list of
+    {title, slug}; empty if none. Never invents extra pages."""
+    import requests
+
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": (
+                "Detect every website page requested in the user's prompt. "
+                'Reply ONLY JSON: {"pages": [{"title": "Home", "slug": "/"}, '
+                '...], "page_count": N}. Only explicitly requested pages; '
+                "never invent extras."
+            )},
+            {"role": "user", "content": prompt or ""},
+        ],
+        "response_format": {"type": "json_object"},
+    }
+    if re.match(r"(gpt-[5-9]|o\d)", model):
+        payload["max_completion_tokens"] = 800
+    else:
+        payload["max_tokens"] = 600
+        payload["temperature"] = 0
+    resp = requests.post(
+        "https://api.openai.com/v1/chat/completions",
+        headers={"Authorization": f"Bearer {api_key}"},
+        json=payload, timeout=30,
+    )
+    resp.raise_for_status()
+    content = resp.json()["choices"][0]["message"]["content"]
+    try:
+        data = json.loads(content)
+    except ValueError:
+        match = re.search(r"\{.*\}", content, re.S)
+        data = json.loads(match.group(0)) if match else {}
+    pages = data.get("pages") or []
+    out = []
+    for p in pages:
+        if not isinstance(p, dict):
+            continue
+        title = str(p.get("title") or "").strip()
+        slug = str(p.get("slug") or "").strip()
+        if title:
+            out.append({"title": title, "slug": slug or ("/" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-"))})
+    return out
 
 
 def _extract_company(prompt):
@@ -469,6 +529,24 @@ def _ai_suggestion(prompt, company=""):
         "company": company,
         "source": source,
     }
+    # Page detection: OpenAI first, local parser fallback. Report the count.
+    pages = []
+    if api_key and prompt:
+        try:
+            pages = _ai_pages_openai(prompt, api_key, model)
+        except Exception:
+            _logger.info("ai_builder: OpenAI page detection failed", exc_info=True)
+    if not pages:
+        try:
+            from odoo.addons.local_demo.controllers.main import _extract_requested_pages
+            pages = _extract_requested_pages(prompt)
+        except Exception:
+            pages = []
+    if pages:
+        result["pages"] = pages
+        result["page_count"] = len(pages)
+    else:
+        result["page_count"] = 0
     if prompt:
         result["domain"] = _ai_domain(company or "My Company")
     return result
@@ -486,8 +564,8 @@ _AI_BUILDER_BUTTON = (
     'box-shadow:0 6px 18px rgba(113,75,103,.35);">'
     '<span style="font-size:1.15rem;">&#10024;</span> AI Builder</a>'
     '<div style="font-size:.9rem;color:#6c757d;margin-top:.6rem;">'
-    'Describe your business in one line &mdash; AI picks the apps and '
-    'builds your Odoo for you.</div>'
+    'Describe your business in one line &mdash; OpenAI picks the apps, '
+    'writes the content and builds your site.</div>'
     '</div>'
 )
 
@@ -501,6 +579,61 @@ def inject_ai_builder_button(body: bytes) -> bytes:
         return body
     text = text.replace(anchor, anchor + _AI_BUILDER_BUTTON, 1)
     return text.encode("utf-8")
+
+
+# "Build with AI Builder" pill on the mirrored odoo.com homepage, placed in
+# the hero row beside "Start now - It's free" and "Meet an advisor".
+_INLINE_AI_STYLE = (
+    '<style>'
+    '#o_home_ai_inline{background:linear-gradient(135deg,#714B67,#a86aa4);'
+    'color:#fff!important;border:0;font-weight:600;'
+    'box-shadow:0 4px 14px rgba(113,75,103,.35);transition:transform .16s ease,'
+    'box-shadow .16s ease}'
+    '#o_home_ai_inline:hover{color:#fff!important;transform:translateY(-2px);'
+    'box-shadow:0 8px 20px rgba(113,75,103,.5);'
+    'background:linear-gradient(135deg,#714B67,#a86aa4)!important}'
+    '#o_home_ai_inline .spark{margin-right:.4rem}'
+    '</style>'
+)
+_INLINE_AI_BUTTON = (
+    '<a id="o_home_ai_inline" class="btn mb-2 me-3" href="/ai-builder" '
+    'aria-label="Build a website with AI Builder">'
+    '<span class="spark">&#10024;</span>Build with AI Builder</a>'
+)
+
+# Hero CTA pair "Start now - It's free" + "Meet an advisor"; allow any
+# absolute local host in the href and any spacing.
+_HERO_START_RE = re.compile(
+    r'<a href="[^"]*/trial" class="btn btn-primary mb-2 me-3">'
+    r'\s*Start now.*?</a>',
+    re.S,
+)
+# Header "Try it free" button (fallback placement).
+_HEADER_TRIAL_RE = re.compile(
+    r'<a class="btn btn-primary btn-sm text-nowrap trial_link"[^>]*>'
+    r'\s*Try it free\s*</a>',
+    re.S | re.I,
+)
+
+
+def inject_home_ai_button(body: bytes) -> bytes:
+    """Add the AI Builder entry point to the mirrored odoo.com homepage,
+    right next to the "Try it free"/"Start now" and "Meet an advisor"
+    buttons instead of a floating pill."""
+    if b"o_home_ai_inline" in body:
+        return body
+    text = body.decode("utf-8", errors="replace")
+    for pattern in (_HERO_START_RE, _HEADER_TRIAL_RE):
+        match = pattern.search(text)
+        if match:
+            text = (
+                _INLINE_AI_STYLE
+                + text[:match.end()]
+                + _INLINE_AI_BUTTON
+                + text[match.end():]
+            )
+            return text.encode("utf-8")
+    return body
 
 
 _PAGE = """<!DOCTYPE html>
@@ -548,24 +681,29 @@ input[type=text] { width: 100%; padding: 10px 12px; border: 1px solid #ced4da; b
 <main>
   <div class="hero">
     <h1><span class="spark">&#10024; AI Builder</span></h1>
-    <p>Describe your business in one line. AI picks the right apps and builds your Odoo.</p>
+    <p>Describe your business in one line. OpenAI picks the right apps, writes the content, creates the images and builds your site.</p>
   </div>
   <div class="card">
     <form id="ai-form" method="post" action="/ai-builder/build">
       <textarea id="prompt" name="prompt" placeholder="e.g. I run a restaurant called Bella Italia and I want a website with online ordering, plus invoicing for my accountant" autofocus></textarea>
       <div class="examples" id="examples">
+        <button type="button">Modern furniture store UrbanNest, sell sofas chairs and tables online with delivery scheduling</button>
+        <button type="button">Modern gym FitCore with class booking, membership plans and a fitness blog</button>
+        <button type="button">Hair salon with online appointment booking and service packages</button>
         <button type="button">Restaurant with online ordering and a website</button>
-        <button type="button">Online clothing store with inventory and invoicing</button>
-        <button type="button">Marketing agency: CRM, projects, timesheets and invoicing</button>
-        <button type="button">Salon with online appointment booking</button>
-        <button type="button">Manufacturing company with quality control and maintenance</button>
+        <button type="button">CRM for a real estate agency with lead pipeline and follow-ups</button>
       </div>
+      <label for="template">Template <span style="font-weight:400;color:#868e96;">(new = create exactly what you say &middot; Odoo = use my local Odoo template, add nothing)</span></label>
+      <select id="template" name="template" style="width:100%;padding:10px 12px;border:1px solid #ced4da;border-radius:6px;font-size:14px;font-family:inherit;background:#fff;">
+        <option value="new" selected>New template &mdash; build exactly per my prompt</option>
+        <option value="odoo">Use my local Odoo template &mdash; don't create from scratch</option>
+      </select>
       <label for="company">Company name <span style="font-weight:400;color:#868e96;">(optional &mdash; AI can pick it from your text)</span></label>
       <input type="text" id="company" name="company" placeholder="Your company"/>
       <div class="chips" id="chips"></div>
       <div class="dbline" id="dbline"></div>
       <button class="build" id="build" type="submit" disabled>Build my Odoo</button>
-      <div class="note">100% local &mdash; the prompt never leaves this machine. The build takes a few seconds.</div>
+      <div class="note">Powered by OpenAI &mdash; your apps, copy and images are generated for this exact business. The build takes about a minute.</div>
     </form>
   </div>
 </main>
@@ -595,6 +733,10 @@ function suggest() {
           : ' <span style="background:#868e96;color:#fff;border-radius:8px;padding:1px 7px;font-size:10px;">local AI</span>')
         + '</div>';
       (data.apps || []).forEach(function (a) { html += '<span class="chip">' + esc(a.title) + "</span>"; });
+      if (data.page_count) {
+        html += '<div class="lbl" style="margin-top:12px">' + data.page_count + ' page' + (data.page_count > 1 ? 's' : '') + ' detected</div>';
+        (data.pages || []).forEach(function (pg) { html += '<span class="chip" style="background:#f1f0f4;color:#495057">' + esc(pg.title) + "</span>"; });
+      }
       chipsEl.innerHTML = html;
       var line = "";
       if (data.company) { line += "Company: <b>" + esc(data.company) + "</b> &middot; "; }
@@ -667,6 +809,9 @@ class OdooComAiBuilder(http.Controller):
             # The prompt rides along so the website content and demo
             # products can be generated for this exact business.
             "prompt": prompt,
+            # new = create exactly per prompt; odoo = use local Odoo template,
+            # add nothing.
+            "template": (kw.get("template") or "new").strip().lower(),
         }
         user = request.env.user
         if user and not user._is_public():

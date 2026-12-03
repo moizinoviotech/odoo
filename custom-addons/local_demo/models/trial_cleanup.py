@@ -33,11 +33,14 @@ def _save_registry(data):
         json.dump(data, f)
 
 
-def record_trial_creation(dbname, email="", apps="", enter_key=""):
+def record_trial_creation(dbname, email="", apps="", enter_key="", kind="odoo"):
     """Remember when a trial database was created (and by whom), for the
     expiry cron, the taken-domain check and the My Databases page. Older
     entries hold just the creation timestamp as a string; all shapes are
     read back fine.
+
+    kind is 'odoo' for a real database trial, or 'standalone' for a static
+    site generated without any Odoo database behind it.
 
     enter_key is a one-time secret handed to whoever just created the
     trial: /demo/enter with a matching key opens the database without
@@ -49,6 +52,7 @@ def record_trial_creation(dbname, email="", apps="", enter_key=""):
         "email": (email or "").strip().lower(),
         "apps": apps or "",
         "enter_key": enter_key or "",
+        "kind": kind or "odoo",
     }
     _save_registry(data)
 
@@ -92,22 +96,34 @@ class LocalDemoTrial(models.AbstractModel):
         existing = set(odoo.modules.db.list_dbs(force=True))
         cutoff = datetime.utcnow() - timedelta(days=TRIAL_TTL_DAYS)
         changed = False
-        for dbname, created in list(data.items()):
-            if dbname not in existing:
+        for dbname, entry in list(data.items()):
+            standalone = isinstance(entry, dict) and entry.get("kind") == "standalone"
+            site = os.path.join(config["data_dir"], "standalone", dbname)
+            if standalone:
+                # Static trial: only its folder on disk represents it.
+                if not os.path.isfile(os.path.join(site, "index.html")):
+                    del data[dbname]
+                    changed = True
+                    continue
+            elif dbname not in existing:
                 del data[dbname]
                 changed = True
                 continue
-            if isinstance(created, dict):
-                created = created.get("created", "")
+            created = entry.get("created", "") if isinstance(entry, dict) else entry
             try:
                 created_dt = datetime.fromisoformat(created)
             except (TypeError, ValueError):
                 continue
             if created_dt >= cutoff:
                 continue
-            _logger.info("local_demo: dropping expired trial database %s", dbname)
+            _logger.info("local_demo: dropping expired trial %s", dbname)
             try:
-                odoo.modules.db.drop(dbname)
+                if standalone:
+                    import shutil
+
+                    shutil.rmtree(site, ignore_errors=True)
+                else:
+                    odoo.modules.db.drop(dbname)
             except Exception:
                 _logger.exception("local_demo: failed to drop %s", dbname)
             del data[dbname]

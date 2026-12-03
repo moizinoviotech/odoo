@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//PYVOBJECT//NONSGML Version 1//EN
+BEGIN:VEVENT
+UID:20261202T200157Z - 55541@AI-03
+DTSTART:20261216T000000
+DTEND:20261216T000000
+ATTENDEE:MAILTO:ready.mat28@example.com
+CREATED:20261202T200157Z
+DESCRIPTION:*Organized by*\nMarc Demo\nmark.brown23@example.com [1]\n(441)-
+ 695-2334 [2]\n*Contact Details*\nReady Mat\nready.mat28@example.com [3]\n(
+ 803)-873-6126 [4]\n\n[1] mailto:mark.brown23@example.com\n[2] tel:(441)-69
+ 5-2334\n[3] mailto:ready.mat28@example.com\n[4] tel:(803)-873-6126
+DTSTAMP:20261202T200157Z
+ORGANIZER;CN=Marc Demo:MAILTO:mark.brown23@example.com
+SUMMARY:Presentation of the new Calendar
+END:VEVENT
+END:VCALENDAR

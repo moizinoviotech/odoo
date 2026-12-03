@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//PYVOBJECT//NONSGML Version 1//EN
+BEGIN:VEVENT
+UID:20261202T200157Z - 61503@AI-03
+DTSTART:20261220T080000Z
+DTEND:20261220T103000Z
+ATTENDEE:MAILTO:wood.corner26@example.com
+ATTENDEE:MAILTO:mark.brown23@example.com
+CREATED:20261202T200157Z
+DESCRIPTION:*Organized by*\nMarc Demo\nmark.brown23@example.com [1]\n(441)-
+ 695-2334 [2]\n*Contact Details*\nWood Corner\nwood.corner26@example.com [3
+ ]\n(623)-853-7197 [4]\n\n[1] mailto:mark.brown23@example.com\n[2] tel:(441
+ )-695-2334\n[3] mailto:wood.corner26@example.com\n[4] tel:(623)-853-7197
+DTSTAMP:20261202T200157Z
+ORGANIZER;CN=Marc Demo:MAILTO:mark.brown23@example.com
+SUMMARY:Requirements review
+BEGIN:VALARM
+ACTION:AUDIO
+DESCRIPTION:Notification - 15 Minutes
+TRIGGER;related=START:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

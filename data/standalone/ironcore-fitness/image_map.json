@@ -1,0 +1,9 @@
+{
+ "hero": "assets/img/hero.jpg",
+ "facility": "assets/img/facility.jpg",
+ "weights": "assets/img/weights.jpg",
+ "cardio": "assets/img/cardio.jpg",
+ "crossfit": "assets/img/crossfit.jpg",
+ "yoga": "assets/img/yoga.jpg",
+ "boxing": "assets/img/boxing.jpg"
+}

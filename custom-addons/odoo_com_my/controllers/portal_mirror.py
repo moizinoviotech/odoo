@@ -1,5 +1,6 @@
 import json
 import logging
+import os
 import re
 import urllib.error
 import uuid
@@ -481,6 +482,15 @@ class OdooComPortalMirror(CustomerPortal):
                 trials = json.load(f)
         except (OSError, ValueError):
             pass
+        if os.path.isfile(
+            os.path.join(
+                config["data_dir"], "standalone", dbname, "index.html"
+            )
+        ):
+            # From-scratch static site: no Odoo database involved.
+            return request.redirect(
+                f"http://127.0.0.1:8070/site/{dbname}/", local=False
+            )
         if dbname in trials:
             entry = trials[dbname]
             apps = entry.get("apps", "") if isinstance(entry, dict) else ""
@@ -562,6 +572,22 @@ class OdooComPortalMirror(CustomerPortal):
             conn.close()
         except Exception:
             existing = set(ports)
+        # From-scratch trials are static folders, not PostgreSQL databases,
+        # but they still show up in My Databases like any other site.
+        try:
+            existing |= {
+                name
+                for name, entry in registry.items()
+                if isinstance(entry, dict)
+                and entry.get("kind") == "standalone"
+                and os.path.isfile(
+                    os.path.join(
+                        config["data_dir"], "standalone", name, "index.html"
+                    )
+                )
+            }
+        except Exception:
+            pass
         rows = []
         for dbname in sorted(existing - hidden):
             # odoo.com behaviour: a trial is listed for the account that

@@ -460,6 +460,24 @@ def _db_exists(dbname):
     return dbname in odoo.modules.db.list_dbs(force=True)
 
 
+def _standalone_dir(dbname):
+    """Static sites generated for from-scratch trials live outside Odoo's
+    filestore, one folder per site: data/standalone/<dbname>."""
+    import os
+
+    from odoo.tools import config as _conf
+
+    return os.path.join(_conf["data_dir"], "standalone", dbname or "")
+
+
+def _standalone_exists(dbname):
+    import os
+
+    return bool(dbname) and os.path.isfile(
+        os.path.join(_standalone_dir(dbname), "index.html")
+    )
+
+
 def _wanted_modules(apps):
     """Trial page app keys -> community module names to install."""
     wanted = set()
@@ -607,10 +625,25 @@ def _clone_from_template(dbname):
         shutil.copytree(src, dst, dirs_exist_ok=True)
 
 
-def _build_trial_db(dbname, wanted, name, company, email, apps="", auto=False):
+def _build_trial_db(dbname, wanted, name, company, email, apps="", auto=False, template="new", prompt=""):
+    selected = [a.strip() for a in (apps or "").split(",") if a.strip()]
+    if (
+        (template or "new").lower() != "odoo"
+        and (prompt or "").strip()
+        and not (set(selected) - WEBSITE_APP_KEYS)
+    ):
+        # From-scratch website: no Odoo database, views or models. The
+        # finished site is a folder of plain HTML/CSS/JS files.
+        return _build_standalone_site(
+            dbname, prompt, selected, name=name, company=company, email=email,
+        )
     state = _TRIAL_BUILDS[dbname]
     try:
         if TEMPLATE_DB in odoo.modules.db.list_dbs(force=True):
+            # Clone the ready template at PostgreSQL speed. For 'new' this is
+            # only a skeleton: _auto_configure_website(strict=True) then
+            # replaces the homepage and removes every template page, so the
+            # finished site contains ONLY the pages the prompt asked for.
             state["step"] = "Creating your database..."
             _logger.info("local_demo: cloning %s from %s", dbname, TEMPLATE_DB)
             _clone_from_template(dbname)
@@ -775,7 +808,7 @@ def _load_openai_conf():
     return conf
 
 
-def _openai_json(system, user):
+def _openai_json(system, user, max_tokens=1200):
     """One JSON-mode chat call with the key from .env; None without a key."""
     conf = _load_openai_conf()
     api_key = conf.get("OPENAI_API_KEY", "")
@@ -793,9 +826,9 @@ def _openai_json(system, user):
         "response_format": {"type": "json_object"},
     }
     if re.match(r"(gpt-[5-9]|o\d)", model):
-        payload["max_completion_tokens"] = 1500
+        payload["max_completion_tokens"] = max(max_tokens, 1500)
     else:
-        payload["max_tokens"] = 1200
+        payload["max_tokens"] = max_tokens
         payload["temperature"] = 0.7
     resp = requests.post(
         "https://api.openai.com/v1/chat/completions",
@@ -803,7 +836,7 @@ def _openai_json(system, user):
         json=payload,
         timeout=60,
     )
-    if resp.status_code == 400:
+    if resp.status_code in (400, 404):
         payload.pop("response_format", None)
         payload.pop("temperature", None)
         resp = requests.post(
@@ -812,6 +845,14 @@ def _openai_json(system, user):
             json=payload,
             timeout=60,
         )
+        if resp.status_code == 404 and model != "gpt-4o-mini":
+            payload["model"] = "gpt-4o-mini"
+            resp = requests.post(
+                "https://api.openai.com/v1/chat/completions",
+                headers={"Authorization": f"Bearer {api_key}"},
+                json=payload,
+                timeout=60,
+            )
     resp.raise_for_status()
     content = resp.json()["choices"][0]["message"]["content"]
     try:
@@ -836,40 +877,43 @@ def _openai_image(prompt_text):
     import requests
 
     attempts = (
-        ("gpt-image-2.5-flare", {"quality": "low"}),
+        ("gpt-image-2", {}),
         ("gpt-image-2", {"quality": "low"}),
-        ("gpt-image-2.6-flare", {}),
     )
     for model, extra in attempts:
-        try:
-            payload = {
-                "model": model,
-                "prompt": prompt_text,
-                "n": 1,
-                "size": "1024x1024",
-                **extra,
-            }
-            resp = requests.post(
-                "https://api.openai.com/v1/images/generations",
-                headers={"Authorization": f"Bearer {api_key}"},
-                json=payload,
-                timeout=180,
-            )
-            if resp.status_code != 200:
-                _logger.info(
-                    "local_demo: image model %s failed: %s",
-                    model, resp.text[:200],
+        for attempt in (1, 2):
+            try:
+                payload = {
+                    "model": model,
+                    "prompt": prompt_text,
+                    "n": 1,
+                    "size": "1024x1024",
+                    **extra,
+                }
+                resp = requests.post(
+                    "https://api.openai.com/v1/images/generations",
+                    headers={"Authorization": f"Bearer {api_key}"},
+                    json=payload,
+                    timeout=180,
                 )
-                continue
-            item = resp.json()["data"][0]
-            if item.get("b64_json"):
-                return item["b64_json"]
-            if item.get("url"):
-                img = requests.get(item["url"], timeout=60)
-                if img.ok:
-                    return base64.b64encode(img.content).decode()
-        except Exception:
-            _logger.info("local_demo: image model %s errored", model, exc_info=True)
+                if resp.status_code != 200:
+                    _logger.info(
+                        "local_demo: image model %s attempt %s failed: %s",
+                        model, attempt, resp.text[:200],
+                    )
+                    continue
+                item = resp.json()["data"][0]
+                if item.get("b64_json"):
+                    return item["b64_json"]
+                if item.get("url"):
+                    img = requests.get(item["url"], timeout=60)
+                    if img.ok:
+                        return base64.b64encode(img.content).decode()
+            except Exception:
+                _logger.info(
+                    "local_demo: image model %s attempt %s errored",
+                    model, attempt, exc_info=True,
+                )
     return None
 
 
@@ -885,31 +929,30 @@ _SUB_PLACEHOLDERS = [
 
 
 def _personalize_website(env, prompt, selected):
+    shop_enabled = any(
+        a in ("app_website_sale", "app_point_of_sale", "app_pos_restaurant")
+        for a in (selected or [])
+    )
     """Fill the generated website with content for THIS business: headline
     and texts from the prompt (OpenAI), plus the products/menu the business
     sells, so the trial opens with relevant data instead of placeholders."""
     if not (prompt or "").strip():
-        return
+        return None, {}
+    from odoo.addons.local_demo.controllers.site_gen import (
+        SITE_SYSTEM,
+        render_homepage,
+        store_image,
+    )
+
     try:
-        data = _openai_json(
-            "You create launch content for a new business's Odoo website. "
-            "Reply with ONLY JSON: {"
-            '"hero_title": "catchy headline, max 6 words", '
-            '"hero_subtitle": "one sentence about the business, max 22 words", '
-            '"about_text": "two sentences about the business", '
-            '"category": "one short shop category name for the products, '
-            'e.g. Watches, Cakes, Gym Memberships", '
-            '"products": [{"name": "...", "price": 0.0, "description": "one line"}]'
-            "} with 8 realistic products or menu items this business sells, "
-            "with realistic prices.",
-            f"Business description: {prompt}",
-        )
+        data = _openai_json(SITE_SYSTEM, f"Business description: {prompt}")
     except Exception:
         _logger.exception("local_demo: OpenAI content generation failed")
-        return
+        return None, {}
     if not isinstance(data, dict):
-        return
+        return None, {}
     website = _installed_website(env)
+    images = {}
     if website:
         try:
             page = env["website.page"].sudo().search([
@@ -917,33 +960,13 @@ def _personalize_website(env, prompt, selected):
             ], limit=1)
             view = page.view_id if page else None
             if view:
-                arch = view.with_context(website_id=website.id).arch_db or ""
-                hero_title = str(data.get("hero_title") or "").strip()
-                hero_sub = str(data.get("hero_subtitle") or "").strip()
-                about = str(data.get("about_text") or "").strip()
-                from html import escape as _esc
-
-                if hero_title:
-                    arch = re.sub(
-                        r"(<h1[^>]*>).*?(</h1>)",
-                        lambda m: m.group(1) + _esc(hero_title) + m.group(2),
-                        arch, count=1, flags=re.S,
-                    )
-                for placeholder in _HERO_PLACEHOLDERS:
-                    if placeholder in arch:
-                        arch = arch.replace(
-                            placeholder, _esc(hero_sub or about or placeholder), 1
-                        )
-                        break
-                for placeholder in _SUB_PLACEHOLDERS:
-                    if placeholder in arch:
-                        arch = arch.replace(
-                            placeholder, _esc(about or hero_sub or placeholder), 1
-                        )
-                        break
+                arch = render_homepage(
+                    data, images, data.get("products") or [], shop_enabled=shop_enabled
+                )
                 view.with_context(website_id=website.id).write({"arch_db": arch})
         except Exception:
             _logger.exception("local_demo: homepage personalization failed")
+    _prune_to_selection(env, website, selected)
     try:
         products = data.get("products") or []
         if products:
@@ -998,96 +1021,898 @@ def _personalize_website(env, prompt, selected):
                 except Exception:
                     _logger.exception("local_demo: shop cleanup failed")
             if created:
-                # Product photos from OpenAI's image API, a few in parallel;
-                # without a key/quota the products simply keep no picture.
-                # Threads only do HTTP - the ORM stays on this thread.
-                from concurrent.futures import ThreadPoolExecutor
-
-                jobs = [
-                    (p.id, p.name, p.description_sale or "") for p in created
-                ]
-
-                def _photo(job):
-                    product_id, name, desc = job
-                    return product_id, _openai_image(
-                        "Professional e-commerce product photograph of "
-                        f"{name}. {desc} Clean simple background, "
-                        "studio lighting, no text or watermark."
-                    )
-
-                try:
-                    with ThreadPoolExecutor(max_workers=4) as pool:
-                        for product_id, b64 in pool.map(_photo, jobs):
-                            if b64:
-                                Product.browse(product_id).write(
-                                    {"image_1920": b64}
-                                )
-                    # website_sale serves the shop from product.image
-                    # records; sync them from the template images, else the
-                    # gallery entries stay empty.
-                    ProductImage = env["product.image"].sudo()
-                    for product in created:
-                        if not product.image_1920:
-                            continue
-                        for pic in ProductImage.search([
-                            ("product_tmpl_id", "=", product.id),
-                        ]):
-                            if not pic.image_1024:
-                                pic.write({"image_1920": product.image_1920})
-                    # Windows has no libmagic, so the PNG uploads can be
-                    # misdetected as SVG and browsers refuse to render them.
-                    env.cr.execute(
-                        "SELECT id FROM ir_attachment WHERE res_model IN "
-                        "('product.template', 'product.image') "
-                        "AND mimetype = 'image/svg+xml'"
-                    )
-                    att_ids = [row[0] for row in env.cr.fetchall()]
-                    if att_ids:
-                        env["ir.attachment"].sudo().browse(att_ids).write(
-                            {"mimetype": "image/png"}
+                # One photo per product, from the image prompt OpenAI wrote
+                # for that exact item. Sequential: parallel calls get rejected.
+                for index, (product, item) in enumerate(zip(created, products[:10])):
+                    if not isinstance(item, dict):
+                        continue
+                    visual = str(item.get("image_prompt") or "").strip()
+                    if not visual:
+                        visual = (
+                            f"{product.name}. {product.description_sale or ''} "
+                            "Simple clean background, natural light."
                         )
-                except Exception:
-                    _logger.exception("local_demo: product photos failed")
+                    try:
+                        b64 = _openai_image(visual)
+                    except Exception:
+                        _logger.exception("local_demo: photo failed for %s", product.name)
+                        b64 = None
+                    if b64:
+                        # Write a compact JPEG, not the raw 1024px PNG, so a
+                        # product photo can't fill the disk.
+                        png = b64
+                        try:
+                            import base64 as _b64
+                            import io as _io
+
+                            from PIL import Image as _Image
+
+                            _img = _Image.open(_io.BytesIO(_b64.b64decode(png))).convert("RGB")
+                            _img.thumbnail((800, 800))
+                            _buf = _io.BytesIO()
+                            _img.save(_buf, format="JPEG", quality=80, optimize=True)
+                            b64 = _b64.b64encode(_buf.getvalue()).decode()
+                        except Exception:
+                            pass
+                        Product.browse(product.id).write({"image_1920": b64})
+                        images["product_%s" % index] = store_image(
+                            env, b64, "product_%s.png" % index
+                        )
+                # website_sale serves the shop from product.image records;
+                # sync them from the template images, else the gallery stays
+                # empty.
+                ProductImage = env["product.image"].sudo()
+                for product in created:
+                    if not product.image_1920:
+                        continue
+                    for pic in ProductImage.search([
+                        ("product_tmpl_id", "=", product.id),
+                    ]):
+                        if not pic.image_1024:
+                            pic.write({"image_1920": product.image_1920})
+                # Windows has no libmagic, so PNG uploads can be misdetected
+                # as SVG and browsers refuse to render them.
+                env.cr.execute(
+                    "SELECT id FROM ir_attachment WHERE res_model IN "
+                    "('product.template', 'product.image') "
+                    "AND mimetype = 'image/svg+xml'"
+                )
+                att_ids = [row[0] for row in env.cr.fetchall()]
+                if att_ids:
+                    env["ir.attachment"].sudo().browse(att_ids).write(
+                        {"mimetype": "image/png"}
+                    )
+                # Re-render the homepage now that product photos exist.
+                if website:
+                    try:
+                        page = env["website.page"].sudo().search([
+                            ("url", "=", "/"), ("website_id", "=", website.id),
+                        ], limit=1)
+                        if page and page.view_id:
+                            page.view_id.with_context(
+                                website_id=website.id
+                            ).write({
+                                "arch_db": render_homepage(
+                                    data, images, data.get("products") or [],
+                                    shop_enabled=shop_enabled,
+                                )
+                            })
+                    except Exception:
+                        _logger.exception("local_demo: homepage images refresh failed")
     except Exception:
         _logger.exception("local_demo: product generation failed")
+    return data, images
 
 
-def _auto_configure_website(env, cr, selected, prompt=""):
+# Menu URL prefix -> app key, so navbar entries for apps the prompt did not
+# pick are removed instead of lingering from the cloned full template.
+_APP_MENU_PREFIXES = {
+    "/shop": ("app_website_sale", "app_pos_restaurant", "app_point_of_sale"),
+    "/appointment": ("app_appointment",),
+    "/blog": ("app_website_blog",),
+    "/event": ("app_website_event",),
+    "/forum": ("app_website_forum",),
+    "/slides": ("app_website_slides",),
+    "/jobs": ("app_hr_recruitment",),
+    "/subscription": ("app_sale_subscription",),
+    "/rentals": ("app_sale_renting",),
+}
+
+# Pages the full template ships that are never part of a prompt-built site.
+_JUNK_PAGES = {
+    "/website/demo/bootstrap",
+    "/website/demo/color-combinations",
+    "/website/demo/snippets",
+    "/your-task-has-been-submitted",
+    "/job-thank-you",
+    "/contactus-thank-you",
+}
+
+
+# Common page titles -> canonical URL. Anything else is slugified so any
+# business (gym, restaurant, furniture store, agency...) gets real pages.
+_CANONICAL_SLUGS = {
+    "home": "/", "homepage": "/", "home page": "/",
+    "about": "/about", "about us": "/about", "our story": "/about",
+    "story": "/about", "mission": "/about",
+    "services": "/services", "service": "/services",
+    "our services": "/services",
+    "products": "/products", "product": "/products",
+    "our products": "/products",
+    "programs": "/programs", "program": "/programs",
+    "classes": "/classes", "class schedule": "/schedule",
+    "trainers": "/trainers", "trainer": "/trainers",
+    "team": "/team", "our team": "/team", "staff": "/team",
+    "membership": "/membership", "memberships": "/membership",
+    "pricing": "/pricing", "plans": "/pricing", "packages": "/packages",
+    "gallery": "/gallery", "portfolio": "/portfolio", "our work": "/portfolio",
+    "work": "/portfolio",
+    "blog": "/blog", "news": "/news", "articles": "/blog",
+    "contact": "/contact", "contact us": "/contact",
+    "get in touch": "/contact",
+    "shop": "/shop", "store": "/shop", "menu": "/menu",
+    "food menu": "/menu", "drinks": "/drinks",
+    "booking": "/booking", "book": "/booking", "book now": "/booking",
+    "appointment": "/appointment", "appointments": "/appointment",
+    "schedule": "/schedule", "faq": "/faq", "faqs": "/faq",
+    "testimonials": "/testimonials", "reviews": "/testimonials",
+    "events": "/events", "rooms": "/rooms", "treatments": "/treatments",
+    "reservations": "/reservations", "order": "/order",
+    "order online": "/order", "delivery": "/delivery",
+    "locations": "/locations", "location": "/locations",
+}
+
+_PAGE_TITLE_BLOCK = re.compile(
+    r"design|branding|typography|instruction|goal|important|theme|colou?r|"
+    r"image|photo|animation|layout|frontend|backend|database|\bapi\b|"
+    r"responsive",
+    re.I,
+)
+
+
+def _page_from_title(raw):
+    """Turn one heading/bullet into {'title', 'slug'}, or None if it is not
+    a page heading (brand name, design instruction, section title...)."""
+    title = re.sub(r"^\s*\d+[.)]\s*", "", str(raw or "")).strip()
+    title = title.strip(":*-").strip()
+    title = re.sub(r"\s+", " ", title)
+    if not title or len(title) > 40:
+        return None
+    words = title.split()
+    if len(words) > 5:
+        return None
+    low = title.lower()
+    slug = _CANONICAL_SLUGS.get(low)
+    if not slug:
+        # Unknown titles must look like a page name, not a brand/instruction.
+        if _PAGE_TITLE_BLOCK.search(title):
+            return None
+        if title.isupper() and len(words) >= 2:
+            return None
+        slug = "/" + re.sub(r"[^a-z0-9]+", "-", low).strip("-")
+        if slug.strip("/") == "":
+            return None
+    return {"title": title, "slug": slug}
+
+
+def _extract_requested_pages(prompt):
+    """Detect every page the prompt names. Understands bold headings
+    ('**1. Home**'), numbered headings, and bullet lists under a Pages
+    heading. Returns [{'title','slug'}], Home first; [] if fewer than two
+    pages are named. Never invents extra pages."""
+    text = prompt or ""
+    found = []
+    seen = set()
+
+    def add(raw):
+        page = _page_from_title(raw)
+        if not page or page["slug"] in seen:
+            return
+        seen.add(page["slug"])
+        found.append(page)
+
+    # 1) Bold headings: **1. Home**, **About Us**, **Contact**
+    for match in re.finditer(r"\*\*\s*([^*\n]{1,40}?)\s*\*\*", text):
+        add(match.group(1))
+
+    # 2) Numbered headings on their own line: 1. Home / 2) About Us
+    if len(found) < 2:
+        for match in re.finditer(r"(?m)^\s*(\d+[.)]\s*[A-Z][^\n]{1,40})\s*$", text):
+            add(match.group(1))
+
+    # 3) Bullet list under a "Pages" heading: - Home / - About Us
+    if len(found) < 2:
+        pages_match = re.search(r"(?im)^#{1,6}\s*.*\bpages?\b.*$", text)
+        if pages_match:
+            for line in text[pages_match.end():].splitlines():
+                stripped = line.strip()
+                if not stripped:
+                    continue
+                if stripped.startswith("#"):
+                    break
+                bullet = re.match(r"^[-*]\s+([A-Za-z][^\n]{1,40})$", stripped)
+                if bullet:
+                    add(bullet.group(1))
+
+    # 4) Inline list: "Pages: Home, Services, About, Contact"
+    if len(found) < 2:
+        inline = re.search(r"(?i)\bpages?\s*[:\-]\s*([^\n]{2,240})", text)
+        if inline:
+            for part in re.split(r",|/|\band\b|&", inline.group(1)):
+                add(part)
+
+    if len(found) < 2:
+        return []
+    found.sort(key=lambda page: (page["slug"] != "/", page["slug"]))
+    return found
+
+
+def _ai_requested_pages(prompt):
+    """Ask OpenAI for the page list when the prompt has no explicit list, so
+    an arbitrary business still gets a small, relevant multi-page site."""
+    from odoo.addons.local_demo.controllers.site_gen import PAGE_LIST_SYSTEM
+
+    try:
+        data = _openai_json(PAGE_LIST_SYSTEM, (prompt or "")[:4000])
+    except Exception:
+        _logger.info("local_demo: OpenAI page list failed", exc_info=True)
+        return []
+    if not isinstance(data, dict):
+        return []
+    found = []
+    seen = set()
+    for item in (data.get("pages") or [])[:8]:
+        if isinstance(item, dict):
+            page = _page_from_title(item.get("title") or "")
+            if page and item.get("slug"):
+                slug = "/" + str(item["slug"]).strip().strip("/")
+                page["slug"] = "/" if slug == "/" else slug
+        else:
+            page = _page_from_title(item)
+        if not page or page["slug"] in seen:
+            continue
+        seen.add(page["slug"])
+        found.append(page)
+    found.sort(key=lambda page: (page["slug"] != "/", page["slug"]))
+    return found
+
+
+def _prune_to_selection(env, website, selected):
+    """Remove template leftovers so the site contains ONLY what the prompt
+    asked for: no extra pages, no extra navbar entries, nothing on a second
+    website."""
+    selected = set(selected or [])
+    Menu = env["website.menu"].sudo()
+    Page = env["website.page"].sudo()
+    Website = env["website"].sudo()
+    website_id = website.id if website else None
+    try:
+        # No second website.
+        for other in Website.search([("id", "!=", website_id or -1)]):
+            Page.search([("website_id", "=", other.id)]).unlink()
+            Menu.search([("website_id", "=", other.id)]).unlink()
+            other.unlink()
+    except Exception:
+        _logger.exception("local_demo: prune second website failed")
+    try:
+        # Remove junk pages and anything on websites other than ours.
+        junk = Page.search([("url", "in", list(_JUNK_PAGES))])
+        if junk:
+            junk.unlink()
+    except Exception:
+        _logger.exception("local_demo: prune junk pages failed")
+    try:
+        keep_prefixes = [p for p, apps in _APP_MENU_PREFIXES.items()
+                         if any(a in selected for a in apps)]
+        menus = Menu.search([("website_id", "=", website_id or -1)])
+        for menu in menus:
+            url = (menu.manual_url or "").strip()
+            name = ""
+            try:
+                raw = menu.name
+                name = raw.get("en_US") if isinstance(raw, dict) else (raw or "")
+            except Exception:
+                name = ""
+            if name == "Top Menu for Website 1":
+                continue
+            if url in ("", "/"):
+                continue
+            if any(url.startswith(p) for p in keep_prefixes):
+                continue
+            menu.unlink()
+    except Exception:
+        _logger.exception("local_demo: prune menus failed")
+
+
+def _build_multipage(env, prompt, spec=None, images=None, strict=False, selected=None):
+    """Create every page the prompt names (besides Home) as a real
+    website.page plus navbar entry, with OpenAI-written copy and AI images.
+
+    strict=True (the from-scratch 'new' template) also deletes any template
+    page/menu that was not requested, so the finished site has ONLY the
+    detected pages. Returns the set of URLs that exist after the build."""
+    from odoo.addons.local_demo.controllers.site_gen import (
+        PAGES_SYSTEM,
+        SITE_SYSTEM,
+        render_page,
+        store_image,
+    )
+
+    website = _installed_website(env)
+    if not website or not (prompt or "").strip():
+        return set()
+    images = dict(images or {})
+    pages = _extract_requested_pages(prompt)
+    if not pages:
+        pages = _ai_requested_pages(prompt)
+    if not pages:
+        return set()
+
+    # Need the site colours/hero headline for consistent branding; reuse the
+    # homepage spec when _personalize_website already produced one.
+    if not isinstance(spec, dict):
+        try:
+            data = _openai_json(SITE_SYSTEM, f"Business description: {prompt}")
+            spec = data if isinstance(data, dict) else {}
+        except Exception:
+            _logger.info("local_demo: multipage spec failed", exc_info=True)
+            spec = {}
+    primary = str(spec.get("primary_color") or "#1f2430")[:16]
+
+    inner = [p for p in pages if p["slug"] != "/"]
+    content = {}
+    if inner:
+        request_pages = [{"slug": p["slug"], "title": p["title"]} for p in inner]
+        try:
+            generated = _openai_json(
+                PAGES_SYSTEM,
+                "Business description:\n%s\n\nWrite exactly these pages:\n%s"
+                % ((prompt or "")[:2500], json.dumps(request_pages)),
+                max_tokens=3500,
+            )
+        except Exception:
+            _logger.exception("local_demo: OpenAI page copy failed")
+            generated = None
+        for item in ((generated or {}).get("pages") or []):
+            if not isinstance(item, dict):
+                continue
+            slug = str(item.get("slug") or "").strip()
+            if slug and not slug.startswith("/"):
+                slug = "/" + slug
+            if not slug:
+                page_guess = _page_from_title(item.get("title") or "")
+                slug = page_guess["slug"] if page_guess else ""
+            if slug:
+                content[slug] = item
+
+    View = env["ir.ui.view"].sudo()
+    Page = env["website.page"].sudo()
+    Menu = env["website.menu"].sudo()
+    business = str(spec.get("business_type") or spec.get("hero_title") or "")[:80]
+    generated_images = 0
+    urls = {"/"}
+
+    # Routes already served by an installed app must not get a second
+    # website.page (the controller route owns them); only the menu is kept.
+    try:
+        installed = set(
+            env["ir.module.module"].sudo().search([
+                ("state", "=", "installed"),
+            ]).mapped("name")
+        )
+    except Exception:
+        installed = set()
+    app_routes = {}
+    if "website_blog" in installed:
+        app_routes["/blog"] = True
+    if "website_sale" in installed:
+        app_routes["/shop"] = True
+
+    for index, page in enumerate(pages):
+        slug = page["slug"]
+        urls.add(slug)
+        if slug == "/":
+            continue
+        if slug in app_routes:
+            # App-provided page: just make sure it is in the navbar.
+            try:
+                menu = Menu.search([
+                    ("website_id", "=", website.id), ("url", "=", slug),
+                ], limit=1)
+                if not menu:
+                    Menu.create({
+                        "name": page["title"],
+                        "url": slug,
+                        "website_id": website.id,
+                        "sequence": 10 + index,
+                    })
+            except Exception:
+                _logger.exception("local_demo: app menu failed for %s", slug)
+            continue
+        item = content.get(slug) or {}
+        merged = {
+            "title": item.get("title") or page["title"],
+            "intro": item.get("intro") or "",
+            "sections": item.get("sections") or [],
+            "bullets": item.get("bullets") or [],
+        }
+        # Reuse the site's AI hero photo; only spend a new image call on the
+        # first few pages that explicitly ask for their own visual.
+        image_url = images.get("hero") or ""
+        visual = str(item.get("image_prompt") or "").strip()
+        if visual and generated_images < 3:
+            try:
+                b64 = _openai_image(
+                    "%s. %s. Natural light, clean composition." % (visual, business)
+                )
+            except Exception:
+                _logger.exception("local_demo: page image failed for %s", slug)
+                b64 = None
+            if b64:
+                image_url = store_image(
+                    env, b64, "page_%s" % re.sub(r"[^a-z0-9]+", "_", slug)
+                ) or image_url
+                generated_images += 1
+        arch = render_page(spec, merged, image_url=image_url)
+        key = "website.page_%s" % (re.sub(r"[^a-z0-9]+", "_", slug.strip("/")) or "home")
+        try:
+            view = View.search([("key", "=", key)], limit=1)
+            if not view:
+                view = View.create({
+                    "name": merged["title"],
+                    "type": "qweb",
+                    "key": key,
+                    "website_id": website.id,
+                    "mode": "primary",
+                })
+            view.with_context(website_id=website.id).write({
+                "arch_db": arch,
+                "name": merged["title"],
+            })
+            record = Page.search([
+                ("url", "=", slug), ("website_id", "=", website.id),
+            ], limit=1)
+            if record:
+                record.write({"view_id": view.id, "is_published": True})
+            else:
+                record = Page.create({
+                    "name": merged["title"],
+                    "url": slug,
+                    "view_id": view.id,
+                    "website_id": website.id,
+                    "is_published": True,
+                    "website_indexed": True,
+                })
+            menu = Menu.search([
+                ("website_id", "=", website.id), ("url", "=", slug),
+            ], limit=1)
+            if menu:
+                menu.write({"name": merged["title"]})
+            else:
+                Menu.create({
+                    "name": merged["title"],
+                    "website_id": website.id,
+                    "page_id": record.id,
+                    "sequence": 10 + index,
+                })
+        except Exception:
+            _logger.exception("local_demo: could not create page %s", slug)
+
+    if strict:
+        # From scratch: nothing from the template may survive. Keep only the
+        # requested pages, their navbar entries, and apps the prompt asked for.
+        keep_prefixes = [
+            prefix for prefix, apps in _APP_MENU_PREFIXES.items()
+            if any(app in (selected or []) for app in apps)
+        ]
+        try:
+            for record in Page.search([("website_id", "=", website.id)]):
+                if record.url and record.url != "/" and record.url not in urls:
+                    record.unlink()
+        except Exception:
+            _logger.exception("local_demo: strict page cleanup failed")
+        try:
+            for menu in Menu.search([("website_id", "=", website.id)]):
+                # Effective URL: page menus compute it from page_id, external
+                # menus keep it in manual_url.
+                url = (menu.url or "").strip()
+                raw = menu.name
+                name = raw.get("en_US") if isinstance(raw, dict) else (raw or "")
+                if url in ("", "#", "/"):
+                    continue
+                if name == "Top Menu for Website 1":
+                    continue
+                if any(url.startswith(prefix) for prefix in keep_prefixes):
+                    continue
+                if url not in urls:
+                    menu.unlink()
+        except Exception:
+            _logger.exception("local_demo: strict menu cleanup failed")
+    return urls
+
+
+def _build_standalone_site(dbname, prompt, selected, name="", company="", email=""):
+    """Generate a pure static website (HTML/CSS/JS) for a from-scratch
+    trial. Nothing is written to Odoo models: the files live in
+    data/standalone/<dbname> and are served by /site/<dbname>/."""
+    import os
+    import shutil
+
+    from odoo.addons.local_demo.controllers import standalone as sa
+    from odoo.addons.local_demo.controllers.site_gen import PAGES_SYSTEM, SITE_SYSTEM
+
+    state = _TRIAL_BUILDS[dbname]
+    try:
+        state["step"] = "Designing your website..."
+        data = {}
+        try:
+            generated = _openai_json(SITE_SYSTEM, f"Business description: {prompt}")
+            if isinstance(generated, dict):
+                data = generated
+        except Exception:
+            _logger.exception("local_demo: standalone spec failed")
+
+        pages = _extract_requested_pages(prompt)
+        if not pages:
+            pages = _ai_requested_pages(prompt)
+        if not pages:
+            pages = [
+                {"title": "Home", "slug": "/"},
+                {"title": "Contact", "slug": "/contact"},
+            ]
+        if not any(p.get("slug") == "/" for p in pages):
+            pages.insert(0, {"title": "Home", "slug": "/"})
+        pages.sort(key=lambda p: p.get("slug") != "/")
+
+        inner = [p for p in pages if p.get("slug") != "/"]
+        contents = {}
+        if inner:
+            state["step"] = "Writing your pages..."
+            request_pages = [
+                {"slug": p["slug"], "title": p["title"]} for p in inner
+            ]
+            try:
+                generated = _openai_json(
+                    PAGES_SYSTEM,
+                    "Business description:\n%s\n\nWrite exactly these pages:\n%s"
+                    % ((prompt or "")[:2500], json.dumps(request_pages)),
+                    max_tokens=3500,
+                )
+            except Exception:
+                _logger.exception("local_demo: standalone pages failed")
+                generated = None
+            for item in ((generated or {}).get("pages") or []):
+                if not isinstance(item, dict):
+                    continue
+                slug = str(item.get("slug") or "").strip()
+                if slug and not slug.startswith("/"):
+                    slug = "/" + slug
+                if not slug:
+                    guess = _page_from_title(item.get("title") or "")
+                    slug = guess["slug"] if guess else ""
+                if slug:
+                    contents[slug] = item
+
+        brand = (company or data.get("business_type") or name or dbname).strip()
+        root = _standalone_dir(dbname)
+        if os.path.isdir(root):
+            shutil.rmtree(root, ignore_errors=True)
+        os.makedirs(os.path.join(root, "assets", "img"), exist_ok=True)
+
+        images = {}
+
+        def make_image(key, visual):
+            if not str(visual or "").strip() or len(images) >= 6:
+                return
+            business = data.get("business_type") or brand
+            try:
+                b64 = _openai_image(
+                    "%s. %s. Natural light, clean composition."
+                    % (str(visual).strip(), business)
+                )
+            except Exception:
+                _logger.exception("local_demo: standalone image failed for %s", key)
+                b64 = None
+            if not b64:
+                return
+            target = os.path.join(root, "assets", "img", "%s.jpg" % key)
+            try:
+                sa.save_image(b64, target)
+                images[key] = "assets/img/%s.jpg" % key
+            except Exception:
+                _logger.exception("local_demo: standalone image write failed for %s", key)
+
+        state["step"] = "Creating your images..."
+        make_image(
+            "hero",
+            data.get("hero_image_prompt") or ("Wide hero photo for %s" % brand),
+        )
+        make_image(
+            "about",
+            data.get("about_image_prompt") or ("Supporting photo for %s" % brand),
+        )
+        generated_pages = 0
+        for page in inner:
+            if generated_pages >= 2:
+                break
+            visual = (contents.get(page["slug"]) or {}).get("image_prompt")
+            if visual:
+                key = "page_" + (
+                    re.sub(r"[^a-z0-9]+", "-", page["slug"].strip("/")) or "page"
+                )
+                make_image(key, visual)
+                generated_pages += 1
+        for index, item in enumerate((data.get("products") or [])[:3]):
+            if isinstance(item, dict) and item.get("image_prompt"):
+                make_image("product_%s" % index, item.get("image_prompt"))
+
+        state["step"] = "Building your pages..."
+        sa.build_site(
+            root, brand, data, pages, contents, images, data.get("products") or []
+        )
+        with open(os.path.join(root, "site.json"), "w", encoding="utf-8") as handle:
+            json.dump(
+                {
+                    "brand": brand,
+                    "spec": data,
+                    "pages": pages,
+                    "contents": contents,
+                    "images": images,
+                    "products": data.get("products") or [],
+                },
+                handle,
+                ensure_ascii=False,
+            )
+
+        record_trial_creation(
+            dbname,
+            email=email,
+            apps=",".join(selected or []),
+            enter_key=state.get("enter_key", ""),
+            kind="standalone",
+        )
+        state["status"] = "ready"
+        state["pages"] = [p.get("slug") for p in pages]
+        _logger.info(
+            "local_demo: standalone site %s ready (%s pages)", dbname, len(pages)
+        )
+    except Exception as exc:
+        _logger.exception("local_demo: standalone build failed for %s", dbname)
+        state["status"] = "error"
+        state["error"] = str(exc)[:500]
+
+
+def _apply_site_edit(dbname, edit_prompt):
+    """Apply a natural-language edit to an already-built standalone site.
+
+    The AI returns the COMPLETE final site (not a diff); we rebuild the files
+    from it, keeping images that were not asked to change and dropping HTML
+    files for removed pages. Older sites without site.json are reconstructed
+    from their HTML files first, so the button also works on those.
+    """
+    import os
+
+    from odoo.addons.local_demo.controllers import standalone as sa
+    from odoo.addons.local_demo.controllers.site_gen import EDIT_SYSTEM
+
+    root = _standalone_dir(dbname)
+    meta_path = os.path.join(root, "site.json")
+    if os.path.isfile(meta_path):
+        with open(meta_path, encoding="utf-8") as handle:
+            meta = json.load(handle)
+    else:
+        from html import unescape
+
+        meta = {
+            "brand": dbname,
+            "spec": {},
+            "pages": [],
+            "contents": {},
+            "images": {},
+            "products": [],
+        }
+        for name in sorted(os.listdir(root)):
+            if not name.endswith(".html"):
+                continue
+            with open(os.path.join(root, name), encoding="utf-8", errors="replace") as fh:
+                raw = fh.read()
+            match = re.search(r"<title[^>]*>(.*?)</title>", raw, re.S | re.I)
+            title = unescape(match.group(1)).split("|")[0].strip() if match else name[:-5]
+            meta["pages"].append(
+                {"title": title or name[:-5], "slug": "/" if name == "index.html" else "/" + name[:-5]}
+            )
+        meta["pages"].sort(key=lambda p: p.get("slug") != "/")
+
+    old_pages = [p for p in (meta.get("pages") or []) if isinstance(p, dict)]
+    old_spec = meta.get("spec") if isinstance(meta.get("spec"), dict) else {}
+    old_contents = meta.get("contents") if isinstance(meta.get("contents"), dict) else {}
+    old_products = [p for p in (meta.get("products") or []) if isinstance(p, dict)]
+    old_slugs = {p.get("slug") for p in old_pages if p.get("slug") != "/"}
+    payload = {
+        "brand": meta.get("brand") or dbname,
+        "spec": old_spec,
+        "pages": old_pages,
+        "contents": old_contents,
+        "products": old_products,
+    }
+
+    result = _openai_json(
+        EDIT_SYSTEM,
+        "Requested edit:\n%s\n\nCurrent site:\n%s"
+        % (
+            (edit_prompt or "")[:2500],
+            json.dumps(payload, ensure_ascii=False)[:14000],
+        ),
+        max_tokens=4000,
+    )
+    if not isinstance(result, dict) or not result:
+        raise ValueError("AI could not produce an updated site. Please try again.")
+
+    brand = str(result.get("brand") or payload["brand"] or dbname).strip()
+    spec = result.get("spec") if isinstance(result.get("spec"), dict) else {}
+    for key, value in old_spec.items():
+        # Keep visual details (image prompts, colours) when the AI left them
+        # out of its answer: an edit of one page must not reset the design.
+        if key not in spec or spec[key] in (None, "", []):
+            spec[key] = value
+
+    pages = []
+    seen = set()
+    requested = [p for p in (result.get("pages") or []) if isinstance(p, dict)]
+    if not requested:
+        # The AI answered without a page list: keep the current structure.
+        requested = old_pages
+    for item in requested:
+        if not isinstance(item, dict) or len(pages) >= 8:
+            continue
+        slug = str(item.get("slug") or "").strip().lower()
+        if slug != "/":
+            if not slug.startswith("/"):
+                slug = "/" + slug
+            slug = re.sub(r"[?#].*$", "", slug).rstrip("/")
+        title = str(item.get("title") or "").strip()
+        if not title:
+            title = "Home" if slug == "/" else slug.strip("/").replace("-", " ").title()
+        if slug in seen:
+            continue
+        seen.add(slug)
+        pages.append({"title": title, "slug": slug})
+    if not any(p["slug"] == "/" for p in pages):
+        pages.insert(0, {"title": "Home", "slug": "/"})
+    pages.sort(key=lambda p: p["slug"] != "/")
+
+    new_contents = result.get("contents") if isinstance(result.get("contents"), dict) else {}
+    contents = {}
+    for page in pages:
+        slug = page["slug"]
+        if slug == "/":
+            continue
+        item = new_contents.get(slug) or old_contents.get(slug) or {}
+        if not isinstance(item, dict):
+            item = {}
+        item = dict(item)
+        item.setdefault("title", page["title"])
+        if not isinstance(item.get("sections"), list):
+            item["sections"] = []
+        item["sections"] = [
+            s for s in item["sections"] if isinstance(s, dict)
+        ]
+        if not isinstance(item.get("bullets"), list):
+            item["bullets"] = []
+        item["bullets"] = [str(b) for b in item["bullets"] if b]
+        contents[slug] = item
+
+    products = [
+        p for p in (result.get("products") or old_products)
+        if isinstance(p, dict)
+    ]
+
+    images = dict(meta.get("images") or {})
+
+    def make_image(key, visual):
+        if not str(visual or "").strip() or images.get(key) or len(images) >= 7:
+            return
+        try:
+            b64 = _openai_image(
+                "%s. %s. Natural light, clean composition."
+                % (str(visual).strip(), brand)
+            )
+            if b64:
+                sa.save_image(b64, os.path.join(root, "assets", "img", "%s.jpg" % key))
+                images[key] = "assets/img/%s.jpg" % key
+        except Exception:
+            _logger.exception("local_demo: AI edit image failed for %s", key)
+
+    os.makedirs(os.path.join(root, "assets", "img"), exist_ok=True)
+    make_image("hero", spec.get("hero_image_prompt"))
+    make_image("about", spec.get("about_image_prompt"))
+    for slug in contents:
+        if slug in old_slugs:
+            continue
+        key = "page_" + (re.sub(r"[^a-z0-9]+", "-", slug.strip("/")) or "page")
+        make_image(key, (contents[slug] or {}).get("image_prompt"))
+    for index, item in enumerate(products[:3]):
+        make_image("product_%s" % index, item.get("image_prompt"))
+
+    final_slugs = {p["slug"] for p in pages}
+    for old in old_pages:
+        slug = old.get("slug")
+        if slug and slug != "/" and slug not in final_slugs:
+            stale = os.path.join(root, sa.page_file(slug))
+            if os.path.isfile(stale):
+                os.remove(stale)
+
+    sa.build_site(root, brand, spec, pages, contents, images, products)
+    with open(meta_path, "w", encoding="utf-8") as handle:
+        json.dump(
+            {
+                "brand": brand,
+                "spec": spec,
+                "pages": pages,
+                "contents": contents,
+                "images": images,
+                "products": products,
+            },
+            handle,
+            ensure_ascii=False,
+        )
+    return str(result.get("message") or "Site updated.")[:300]
+
+
+def _auto_configure_website(env, cr, selected, prompt="", template="new"):
     """Run the website configurator server-side for AI Builder trials, so
     the generated homepage (hero, snippets, theme) exists without the
     visitor clicking through the wizard. Must be called with the request's
     own env: theme installation asserts on it. Best effort: any failure
-    leaves the plain default site, which still works."""
+    leaves the plain default site, which still works. template='odoo' keeps
+    the local Odoo template pages and adds the requested ones; template='new'
+    builds exactly what the prompt says and drops everything else."""
     website = _installed_website(env)
-    if not website or website.configurator_done:
+    if not website:
         return
-    try:
-        env["website"].with_context(website_id=website.id).configurator_apply(
-            theme_name=_pick_theme(selected),
-            industry_id=0,
-            industry_name=website.company_id.name or "",
-            website_purpose="sell" if "app_website_sale" in selected else "",
-            skip_ai=True,
-        )
-        cr.commit()
-    except Exception:
-        _logger.exception("local_demo: auto configurator failed")
+    if not website.configurator_done:
         try:
-            cr.rollback()
-            website = _installed_website(env)
-            if website:
-                website.configurator_done = True
-                cr.commit()
+            env["website"].with_context(website_id=website.id).configurator_apply(
+                theme_name=_pick_theme(selected),
+                industry_id=0,
+                industry_name=website.company_id.name or "",
+                website_purpose="sell" if "app_website_sale" in selected else "",
+                skip_ai=True,
+            )
+            cr.commit()
         except Exception:
-            _logger.exception("local_demo: configurator fallback failed")
-    _personalize_website(env, prompt, selected)
-    try:
-        cr.commit()
-    except Exception:
-        _logger.exception("local_demo: personalize commit failed")
+            _logger.exception("local_demo: auto configurator failed")
+            try:
+                cr.rollback()
+                website = _installed_website(env)
+                if website:
+                    website.configurator_done = True
+                    cr.commit()
+            except Exception:
+                _logger.exception("local_demo: configurator fallback failed")
+    if (template or "new").lower() != "odoo":
+        # From scratch: replace the homepage with prompt content, then build
+        # every requested page and remove anything the prompt did not ask for.
+        data, images = _personalize_website(env, prompt, selected)
+        try:
+            _build_multipage(env, prompt, data, images, strict=True, selected=selected)
+        except Exception:
+            _logger.exception("local_demo: multipage build failed")
+        try:
+            cr.commit()
+        except Exception:
+            _logger.exception("local_demo: personalize commit failed")
+    else:
+        # Local Odoo template: keep its existing pages and ALSO create the
+        # pages the prompt names.
+        try:
+            _build_multipage(env, prompt, None, {}, strict=False, selected=selected)
+            cr.commit()
+        except Exception:
+            _logger.exception("local_demo: multipage build failed (odoo)")
 
 
-def _auto_enter(dbname, apps, auto="", prompt=""):
+def _auto_enter(dbname, apps, auto="", prompt="", template="new"):
     """Open a trial for the person who just created it (valid one-time key
     already checked by the caller): authenticate as the trial admin and go
     straight to the first screen, like odoo.com does. AI Builder trials
@@ -1111,6 +1936,7 @@ def _auto_enter(dbname, apps, auto="", prompt=""):
             landing = "/demo/configure?apps=" + quote(apps or "", safe="")
             if prompt:
                 landing += "&prompt=" + quote(prompt, safe="")
+            landing += "&template=" + quote(template or "new", safe="")
         else:
             landing = _landing_url(env, selected)
     return request.redirect(landing)
@@ -1492,13 +2318,14 @@ class LocalDemo(http.Controller):
            prompt="", **kw):
         if not _is_local():
             return request.not_found()
+        template = (kw.get("template") or "new").strip().lower()
         domain = (domain or "").strip().lower()
         if not domain or not odoo.modules.db.DB_NAME_RE.fullmatch(domain):
             domain = re.sub(r"[^a-z0-9-]+", "-", (company or "my-website").lower()).strip("-") or "my-website"
         if domain in _RESERVED_DB_NAMES:
             return request.not_found()
         dbname = domain
-        if _db_exists(dbname):
+        if _db_exists(dbname) or _standalone_exists(dbname):
             # Like odoo.com's submit-trial: a domain already claimed by
             # someone else's trial cannot be taken. Re-entering your own
             # trial with the same email is allowed.
@@ -1518,6 +2345,7 @@ class LocalDemo(http.Controller):
             threading.Thread(
                 target=_build_trial_db,
                 args=(dbname, wanted, name, company, email, apps, auto == "1"),
+                kwargs={"template": template, "prompt": prompt},
                 daemon=True,
             ).start()
         else:
@@ -1540,6 +2368,7 @@ class LocalDemo(http.Controller):
             enter_params["auto"] = auto
         if prompt:
             enter_params["prompt"] = prompt
+        enter_params["template"] = template
         enter_url = "/demo/enter?" + urlencode(enter_params)
         import json as _json
 
@@ -1562,13 +2391,23 @@ class LocalDemo(http.Controller):
             return request.not_found()
         from urllib.parse import quote
 
+        template = (kw.get("template") or "new").strip().lower()
         run_url = "/demo/configure/run?apps=" + quote(apps or "", safe="")
         if prompt:
             run_url += "&prompt=" + quote(prompt, safe="")
+        run_url += "&template=" + quote(template, safe="")
         selected = [a.strip() for a in (apps or "").split(",") if a.strip()]
         non_website = [a for a in selected if a not in WEBSITE_APP_KEYS]
+        # A public-facing business lands on its generated website. A pure
+        # back-office request (CRM, HR, inventory, ...) lands in that app.
+        customer_site = re.search(
+            r"\b(website|web site|store|shop|ecommerce|e-commerce|online|"
+            r"booking|restaurant|cafe|salon|spa|gym|fitness|clinic|"
+            r"portfolio|landing|blog|sell|showcase|storefront)\b",
+            prompt or "", re.I,
+        )
         next_url = "/"
-        if non_website:
+        if non_website and not customer_site:
             next_url = _app_home_url(request.env, non_website) or "/"
         page = _CONFIGURE_PAGE.replace("__RUN_URL__", json.dumps(run_url))
         page = page.replace("__NEXT_URL__", json.dumps(next_url))
@@ -1585,7 +2424,8 @@ class LocalDemo(http.Controller):
         if not _is_local():
             return request.not_found()
         selected = [a.strip() for a in (apps or "").split(",") if a.strip()]
-        _auto_configure_website(request.env, request.env.cr, selected, prompt=prompt)
+        template = (kw.get("template") or "new").strip().lower()
+        _auto_configure_website(request.env, request.env.cr, selected, prompt=prompt, template=template)
         return request.make_json_response({"ok": True})
 
     @http.route("/demo/status", type="http", auth="none", csrf=False, sitemap=False)
@@ -1595,8 +2435,82 @@ class LocalDemo(http.Controller):
         dbname = (domain or "").strip().lower()
         state = _TRIAL_BUILDS.get(dbname)
         if not state:
-            state = {"status": "ready" if _db_exists(dbname) else "unknown"}
+            if _standalone_exists(dbname):
+                state = {"status": "ready"}
+            else:
+                state = {"status": "ready" if _db_exists(dbname) else "unknown"}
         return request.make_json_response(state)
+
+    @http.route(
+        "/site/<string:dbname>/ai-edit",
+        type="http", auth="none", csrf=False, sitemap=False, methods=["POST"],
+    )
+    def standalone_ai_edit(self, dbname, **kw):
+        """Let a visitor change an already-built site in plain language."""
+        if not _is_local() or not _standalone_exists(dbname):
+            return request.not_found()
+        prompt = (kw.get("prompt") or "").strip()
+        if not prompt:
+            return request.make_json_response(
+                {"ok": False, "error": "Describe the change first."}
+            )
+        try:
+            message = _apply_site_edit(dbname, prompt)
+        except Exception as exc:
+            _logger.exception("local_demo: AI edit failed for %s", dbname)
+            return request.make_json_response(
+                {"ok": False, "error": str(exc)[:400]}
+            )
+        return request.make_json_response({"ok": True, "message": message})
+
+    @http.route(
+        [
+            "/site/<string:dbname>",
+            "/site/<string:dbname>/",
+            "/site/<string:dbname>/<path:filename>",
+        ],
+        type="http", auth="none", csrf=False, sitemap=False,
+    )
+    def standalone_site(self, dbname, filename="", **kw):
+        """Serve a generated from-scratch site straight from disk."""
+        import mimetypes
+        import os
+
+        from odoo.addons.local_demo.controllers import standalone as sa
+
+        if not _is_local():
+            return request.not_found()
+        root = os.path.realpath(_standalone_dir(dbname))
+        if not os.path.isdir(root):
+            return request.not_found()
+        if not filename:
+            if not request.httprequest.path.endswith("/"):
+                # Relative links in index.html need the trailing slash.
+                return request.redirect(request.httprequest.path + "/", 303)
+            filename = "index.html"
+        target = os.path.realpath(os.path.join(root, filename))
+        if target != root and os.path.commonpath([root, target]) != root:
+            return request.not_found()
+        if os.path.isdir(target):
+            target = os.path.join(target, "index.html")
+        if not os.path.isfile(target):
+            # Pretty URL: /about -> about.html
+            alt = target + ".html"
+            if os.path.isfile(alt):
+                target = alt
+            else:
+                return request.not_found()
+        ctype = mimetypes.guess_type(target)[0] or "application/octet-stream"
+        with open(target, "rb") as handle:
+            body = handle.read()
+        if ctype == "text/html":
+            # A finished site still offers "Edit with AI"; the widget is
+            # injected at serve time so old saved files keep working.
+            body = sa.inject_editor(body, dbname)
+        return request.make_response(
+            body,
+            headers=[("Content-Type", ctype), ("Cache-Control", "no-cache")],
+        )
 
     @http.route("/demo/backend/<string:dbname>", type="http", auth="none", csrf=False, sitemap=False)
     def backend(self, dbname, **kw):
@@ -1621,6 +2535,11 @@ class LocalDemo(http.Controller):
             return request.not_found()
         domain = (domain or "").strip().lower()
         dbname = domain
+        if _standalone_exists(dbname):
+            # Static from-scratch site: no login, no Odoo session.
+            return request.redirect(
+                "http://127.0.0.1:8070/site/%s/" % dbname, local=False
+            )
         if not _db_exists(dbname):
             return request.redirect(f"/demo/go?{request.httprequest.query_string.decode()}")
         # The trial creator arrives with the one-time key that rode along
@@ -1631,7 +2550,10 @@ class LocalDemo(http.Controller):
         _, _owner, _apps, saved_key = registry_entry(dbname)
         if key and saved_key and hmac.compare_digest(key, saved_key):
             request.session.db = dbname
-            return _auto_enter(dbname, apps, auto=auto, prompt=prompt)
+            return _auto_enter(
+                dbname, apps, auto=auto, prompt=prompt,
+                template=(kw.get("template") or "new").strip().lower(),
+            )
         # Bind the anonymous session to this database so the login page and
         # everything after it routes here (two DBs match the trial host's
         # dbfilter, so monodb cannot pick one). This grants no access:
@@ -1695,6 +2617,10 @@ class LocalDemo(http.Controller):
 
         shutil.rmtree(
             os.path.join(_conf["data_dir"], "filestore", dbname),
+            ignore_errors=True,
+        )
+        shutil.rmtree(
+            os.path.join(_conf["data_dir"], "standalone", dbname),
             ignore_errors=True,
         )
         return request.redirect("http://127.0.0.1:8069/my/databases", local=False)
