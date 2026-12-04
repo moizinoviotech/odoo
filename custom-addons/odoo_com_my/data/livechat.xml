@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Run Odoo's local live-chat chatbot on the mirrored homepage,
+             just like a normal Odoo website. No odoo.com live chat. -->
+        <record id="local_chatbot_rule" model="im_livechat.channel.rule" forcecreate="True">
+            <field name="regex_url"/>
+            <field name="action">display_button</field>
+            <field name="chatbot_script_id" ref="im_livechat.chatbot_script_welcome_bot"/>
+            <field name="chatbot_enabled_condition">always</field>
+            <field name="channel_id" ref="im_livechat.im_livechat_channel_data"/>
+            <field name="sequence">1</field>
+        </record>
+    </data>
+</odoo>

@@ -6,6 +6,7 @@ from odoo.http import request
 from odoo.http.session import logout as clear_session
 
 from odoo.addons.odoo_com_my.mirror.fetcher import (
+    _inject_livechat_shim,
     get_mirror_page,
     inject_local_csrf,
     prepare_login_page,
@@ -169,6 +170,10 @@ class OdooComLoginMirror(AuthSignupHome):
             body = strip_navbar(body)
             if error:
                 body = _inject_login_error(body)
+            body = _inject_livechat_shim(
+                body.decode("utf-8", errors="replace"),
+                request.httprequest.url_root,
+            ).encode("utf-8")
         except Exception:
             return None
         return request.make_response(
@@ -217,6 +222,9 @@ class OdooComLoginMirror(AuthSignupHome):
                     count=1,
                 )
             text = text.replace("</body>", _SIGNUP_BUTTON_GUARD + "</body>", 1)
+            text = _inject_livechat_shim(
+                text, request.httprequest.url_root
+            )
             body = text.encode("utf-8")
         except Exception:
             return None

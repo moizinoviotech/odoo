@@ -1,6 +1,7 @@
 /**
- * Odoo.com website pages proxied to localhost call odoo.com for live chat RPC.
- * Those routes lack CORS on same-origin paths; /im_livechat/cors/* allows any origin.
+ * Odoo.com website pages proxied to localhost must NOT call odoo.com for live
+ * chat. Map live-chat RPCs to this local Odoo server's /im_livechat/cors/*
+ * and /chatbot/cors/* routes; /im_livechat serves a local chatbot.
  */
 (function () {
     const ODOO_ORIGIN = "https://www.odoo.com";
@@ -28,7 +29,6 @@
             "/im_livechat/cors/rtc/session/update_and_broadcast",
         "/im_livechat/visitor_leave_session": "/im_livechat/cors/visitor_leave_session",
         "/im_livechat/get_session": "/im_livechat/cors/get_session",
-        "/im_livechat/init": "/im_livechat/cors/init",
         "/im_livechat/feedback": "/im_livechat/cors/feedback",
         "/im_livechat/history": "/im_livechat/cors/history",
         "/chatbot/restart": "/chatbot/cors/restart",
@@ -52,21 +52,49 @@
         if (typeof url !== "string") {
             return url;
         }
+        const localOrigin = location.origin;
         let path = url;
         let prefix = "";
         if (url.startsWith(ODOO_ORIGIN)) {
-            prefix = ODOO_ORIGIN;
+            // Mirrored pages run on localhost: send live chat to THIS server,
+            // not to odoo.com.
+            prefix = localOrigin;
             path = url.slice(ODOO_ORIGIN.length);
+        } else if (url.startsWith(localOrigin)) {
+            prefix = localOrigin;
+            path = url.slice(localOrigin.length);
         }
         const qIndex = path.indexOf("?");
         const pathOnly = qIndex === -1 ? path : path.slice(0, qIndex);
         const query = qIndex === -1 ? "" : path.slice(qIndex);
         const mapped = CORS_MAP[pathOnly];
         if (mapped) {
-            return (prefix || ODOO_ORIGIN) + mapped + query;
+            // Native local Odoo 20 live chat uses /chatbot/* and /mail/*;
+            // don't rewrite those to the legacy CORS aliases. Only rewrite
+            // odoo.com's cached embed and its /im_livechat/* calls.
+            if (pathOnly.startsWith("/chatbot/") && !url.startsWith(ODOO_ORIGIN)) {
+                return url;
+            }
+            // Relative URLs stay relative; absolute odoo.com/local URLs become
+            // absolute localhost URLs. Never hit odoo.com for live chat.
+            return prefix + mapped + query;
         }
         return url;
     }
+
+    // Ensure the mirrored session info also uses this local Odoo as chat server.
+    try {
+        if (window.odoo && window.odoo.__session_info__ && window.odoo.__session_info__.livechatData) {
+            window.odoo.__session_info__.livechatData.serverUrl = location.origin;
+        }
+    } catch {
+        /* keep original session info */
+    }
+
+    // NOTE: do not load /im_livechat/assets_embed.js here. The mirrored
+    // odoo.com bundles already register the same Owl services, and the
+    // duplicate "bottom_sheet" service used to remove the chat button after
+    // a moment. The self-contained live_support.js widget handles the UI.
 
     const originalOpen = XMLHttpRequest.prototype.open;
     const originalSend = XMLHttpRequest.prototype.send;

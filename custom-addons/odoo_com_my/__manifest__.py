@@ -3,7 +3,7 @@
     "version": "20.0.1.0.0",
     "category": "Website",
     "summary": "Match the local /my page to the public odoo.com account layout",
-    "depends": ["website", "portal", "sale"],
+    "depends": ["website", "portal", "sale", "im_livechat", "website_livechat"],
     "data": [
         "views/header_cleanup.xml",
         "views/footer.xml",
@@ -14,6 +14,7 @@
         "views/portal_mirror_help.xml",
         "views/affiliation.xml",
         "data/portal_entry.xml",
+        "data/livechat.xml",
     ],
     "assets": {
         "web.assets_frontend": [

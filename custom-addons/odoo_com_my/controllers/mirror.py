@@ -9,6 +9,7 @@ from odoo.addons.account.controllers.terms import TermsController
 from odoo.addons.odoo_com_my.mirror.fetcher import (
     _ODOO_ORIGIN,
     UpstreamRedirect,
+    _inject_livechat_shim,
     get_mirror_page,
     inject_local_csrf,
     localize_trial_page,
@@ -287,6 +288,11 @@ class OdooComMirror(http.Controller):
                     )
                 body = text.encode("utf-8")
         if "text/html" in ctype:
+            # Cached odoo.com pages still need local live-chat wiring; don't
+            # rely on _inject_livechat_shim having run at cache time.
+            body = _inject_livechat_shim(
+                body.decode("utf-8", errors="replace"), base
+            ).encode("utf-8")
             if is_trial_path(path):
                 from odoo.addons.odoo_com_my.controllers.ai_builder import (
                     inject_ai_builder_button,

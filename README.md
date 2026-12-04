@@ -51,6 +51,11 @@ Two servers run side by side:
   **offline local parser** fallback; **Edit with AI** after building.
 - **AI Builder button** on the 8069 homepage hero, next to *Start now – It's
   free / Try it free* and *Meet an advisor*.
+- **Live support chat (AI)** — an Odoo-style floating chat button on **every**
+  page (`/`, `/ai-builder`, `/my`, `/my/databases`, `/trial`, login, mirrored
+  pages). Replies come from **OpenAI** in an odoo.com-support tone; the open
+  state and transcript survive reloads. Self-contained shadow-DOM widget, so
+  mirrored odoo.com assets cannot remove it.
 - **Trial flow** — pick from **45 apps**, or let AI pick (max 12 in one AI
   build; manual selection has no cap); per-domain databases; expiry cleanup.
 - **Standalone static sites** — website-only `new` builds produce a pure
@@ -79,7 +84,7 @@ Browser
 
 | Addon               | Role                                                                                 |
 |---------------------|--------------------------------------------------------------------------------------|
-| `odoo_com_my`       | Local odoo.com mirror, portal `/my`, trial page, app pages, docs, API proxy, **AI Builder** |
+| `odoo_com_my`       | Local odoo.com mirror, portal `/my`, trial page, app pages, docs, API proxy, **AI Builder**, **live support chat** |
 | `local_demo`        | Trial builder (`/demo/*`), `/site/<dbname>`, `/ai-edit`, trial cleanup cron          |
 | `x_enterprise_apps` | Simplified local editions of enterprise-only apps                                    |
 | `local_custom`, `local_demo` hooks | Local data / bootstrap hooks                                          |
@@ -98,6 +103,23 @@ Browser
   injected at serve time; `site.json` keeps full page list + images.
 - **Full-site edit**: `EDIT_SYSTEM`; `POST /site/<dbname>/ai-edit` returns a
   complete updated site; omitted pages are not re-added; `site.json` persisted.
+
+### Live support chat
+
+- **Widget**: `static/src/js/live_support.js` — a self-contained shadow-DOM
+  Odoo-style chat button/window (header *Odoo Support*, greeting, quick
+  replies, typing dots, composer, restart/close). Injected on every mirrored
+  and custom page by `_inject_livechat_shim()`; no odoo.com requests.
+- **Replies**: `POST /odoo_com_my/livechat/chat` (`controllers/livechat_ai.py`)
+  sends the last 12 messages to **OpenAI** with an odoo.com-support system
+  prompt; without a key or on failure, a friendly local fallback answers.
+- **Persistence**: open/closed state, transcript and last-seen marker live in
+  `localStorage` (`odoo_local_livechat_*`), so the toggle does not disappear
+  and the conversation survives a reload.
+- **Native embed disabled**: mirrored pages keep `can_load_livechat: false` and
+  the old local `/im_livechat/assets_embed.js` injection was removed — it
+  registered duplicate Owl services (`bottom_sheet`) and removed the button.
+  The native `/im_livechat/support/1` page still works on its own.
 
 ## Requirements
 
@@ -345,6 +367,8 @@ odoopc.conf       optional third site (db: odoopc, 8081)
 | No images | Check `OPENAI_IMAGES` not `0`, key set, network to `api.openai.com`; images JPEG-compressed. |
 | Standalone not in `/my/databases` | Check `data/standalone/<dbname>/` + `data/trial_registry.json`; `kind="standalone"`. |
 | `Edit with AI` missing | HTML responses only; CSS/JS not injected; empty edit rejected; check `/site/<dbname>/ai-edit`. |
+| Live chat button missing | Check `/odoo_com_my/static/src/js/live_support.js` loads and `/odoo_com_my/livechat/chat` returns JSON; restart 8069 after Python changes. |
+| Live chat replies generic | `.env` `OPENAI_API_KEY` empty/unreachable → local fallback; check `source` in the JSON response. |
 | Windows quoting errors in shell | Prefer a temp `.py` script over inline `python -c` with complex quotes. |
 | Low disk | Compress images; drop unused DBs; prune filestore; cleanup expired trials. |
 

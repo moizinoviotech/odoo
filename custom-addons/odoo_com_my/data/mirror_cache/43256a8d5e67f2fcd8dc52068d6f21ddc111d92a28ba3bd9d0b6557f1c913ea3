@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en-US" data-website-id="1" data-main-object="ir.ui.view(8325,)" dir="ltr">
+
+
+<!--
+        ___  ___   ___   ___           
+       / _ \|   \ / _ \ / _ \          
+      | (_) | |) | (_) | (_) |         
+       \___/|___/ \___/ \___/          
+   ___ _         _ _                   
+  / __| |_  __ _| | |___ _ _  __ _ ___ 
+ | (__| ' \/ _` | | / -_| ' \/ _` / -_)
+  \___|_||_\__,_|_|_\___|_||_\__, \___|
+                             |___/     
+                             
+  If you're the kind of person who reads source code, you should try our challenge:
+  https://www.odoo.com/jobs/challenge
+-->
+
+
+    <head>
+        <meta charset="utf-8"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+      <meta name="mobile-web-app-capable" content="yes"/>
+        <meta name="generator" content="Odoo"/>
+      <meta name="google-site-verification" content="pgjyH0qvN69B0m_HrTKV6h8TVnbRXp5etEHo19unPy4"/>
+        <meta name="description" content="CRM, Project, Accounting, invoicing, MRP, Website &amp; eCommerce and more.
+ Pick your first app and get your 15-day free trial now."/>
+        <meta name="keywords" content="odoo,free trial,Odoo Online,SaaS"/>
+            
+        <meta property="og:type" content="website"/>
+        <meta property="og:title" content="Odoo Online Trial | Odoo"/>
+        <meta property="og:site_name" content="Odoo"/>
+        <meta property="og:url" content="https://www.odoo.com/trial"/>
+        <meta property="og:image" content="https://www.odoo.com/web/image/38410933-96b538e0/sc01.png"/>
+        <meta property="og:description" content="CRM, Project, Accounting, invoicing, MRP, Website &amp; eCommerce and more.
+ Pick your first app and get your 15-day free trial now."/>
+            
+        <meta name="twitter:card" content="summary_large_image"/>
+        <meta name="twitter:image" content="https://www.odoo.com/web/image/38410933-96b538e0/sc01.png"/>
+        
+        <link rel="canonical" href="http://127.0.0.1:8069/trial"/>
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600&amp;display=swap&amp;subset=latin,latin-ext,vietnamese"/>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Caveat:700&amp;display=swap&amp;subset=latin,latin-ext,vietnamese"/>
+        <link rel="apple-touch-icon" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fwebsite%2F1%2Ffavicon%3Funique%3Ddd95875"/>
+        
+        <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.odoo.com/#organization", "name": "Odoo", "url": "https://www.odoo.com", "logo": "https://www.odoo.com/web/image/website/1/logo"}]}</script>
+        <title>Odoo Online Trial | Odoo</title>
+        <link type="image/x-icon" rel="shortcut icon" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fimage%2Fwebsite%2F1%2Ffavicon%3Funique%3Ddd95875"/>
+                <link type="text/css" rel="stylesheet" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F3306e96%2Fsocial_push_notifications.assets_push_notifications.min.css"/>
+        <link rel="preload" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2Fd57a7bc%2Fweb.material_symbols_outlined.min.woff2" as="font" crossorigin=""/>
+    <link rel="preload" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F422a5b4%2Fweb.odoo_ui_icons.min.woff2" as="font" crossorigin=""/>
+        <link type="text/css" rel="stylesheet" href="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2Fca7b067%2Fweb.assets_frontend.min.css"/>
+        <script type="text/javascript" src="http://127.0.0.1:8069/odoo_com_my/static/src/js/livechat_cors_shim.js"></script>
+        <script id="web.layout.odooscript" type="text/javascript">
+            var odoo = {
+                csrf_token: "2fc63da13b7d9dff3d5d8a6b98713b57f53b1b81o1827943744",
+                debug: "",
+            };
+        </script>
+        <script type="text/javascript">
+            odoo.__session_info__ = {"is_admin": false, "is_system": false, "is_public": true, "is_internal_user": false, "is_website_user": true, "uid": null, "registry_hash": "566633af736249967441f1ec77eb266b1a922903f1adaf7830d705556247ab9a", "is_frontend": true, "profile_session": null, "profile_collectors": null, "profile_params": null, "show_effect": true, "currencies": {"1": {"name": "EUR", "symbol": "\u20ac", "position": "after", "digits": [69, 2]}, "2": {"name": "USD", "symbol": "US$", "position": "before", "digits": [69, 2]}, "4": {"name": "CAD", "symbol": "CAD", "position": "after", "digits": [69, 2]}, "5": {"name": "CHF", "symbol": "CHF", "position": "after", "digits": [69, 2]}, "6": {"name": "BRL", "symbol": "R$", "position": "before", "digits": [69, 2]}, "7": {"name": "CNY", "symbol": "CNY", "position": "after", "digits": [69, 2]}, "10": {"name": "DKK", "symbol": "kr", "position": "after", "digits": [69, 2]}, "11": {"name": "HUF", "symbol": "HUF", "position": "after", "digits": [69, 2]}, "16": {"name": "PLN", "symbol": "z\u0142", "position": "after", "digits": [69, 2]}, "18": {"name": "GBP", "symbol": "GBP", "position": "after", "digits": [69, 2]}, "19": {"name": "ARS", "symbol": "ARS", "position": "after", "digits": [69, 2]}, "20": {"name": "INR", "symbol": "Rs", "position": "after", "digits": [69, 2]}, "21": {"name": "AUD", "symbol": "AUD", "position": "after", "digits": [69, 2]}, "24": {"name": "VND", "symbol": "\u20ab", "position": "after", "digits": [69, 2]}, "25": {"name": "HKD", "symbol": "HK$", "position": "after", "digits": [69, 2]}, "26": {"name": "JPY", "symbol": "\u00a5", "position": "after", "digits": [69, 2]}, "27": {"name": "BGN", "symbol": "\u043b\u0432", "position": "after", "digits": [69, 2]}, "30": {"name": "RON", "symbol": "kr", "position": "after", "digits": [69, 2]}, "34": {"name": "KRW", "symbol": "\u20a9", "position": "after", "digits": [69, 2]}, "35": {"name": "MXN", "symbol": "Mex$", "position": "before", "digits": [69, 2]}, "36": {"name": "MYR", "symbol": "RM", "position": "after", "digits": [69, 2]}, "37": {"name": "NZD", "symbol": "$", "position": "after", "digits": [69, 2]}, "38": {"name": "PHP", "symbol": "Php", "position": "before", "digits": [69, 2]}, "39": {"name": "SGD", "symbol": "$", "position": "after", "digits": [69, 2]}, "40": {"name": "THB", "symbol": "\u0e3f", "position": "after", "digits": [69, 2]}, "41": {"name": "ZAR", "symbol": "R", "position": "after", "digits": [69, 2]}, "44": {"name": "MUR", "symbol": "Rs", "position": "after", "digits": [69, 2]}, "45": {"name": "XOF", "symbol": "CFA", "position": "after", "digits": [69, 0]}, "59": {"name": "BDT", "symbol": "\u09f3", "position": "after", "digits": [69, 2]}, "80": {"name": "EGP", "symbol": "E\u00a3", "position": "after", "digits": [69, 2]}, "93": {"name": "ISK", "symbol": "kr", "position": "after", "digits": [69, 2]}, "100": {"name": "KES", "symbol": "KSh", "position": "after", "digits": [69, 2]}, "115": {"name": "MNT", "symbol": "\u20ae", "position": "after", "digits": [69, 2]}, "116": {"name": "MAD", "symbol": " \u062f.\u0645", "position": "after", "digits": [69, 2]}, "122": {"name": "MZN", "symbol": "MT", "position": "after", "digits": [69, 2]}, "137": {"name": "AED", "symbol": "AED", "position": "after", "digits": [69, 2]}, "141": {"name": "TND", "symbol": "DT", "position": "after", "digits": [69, 2]}, "146": {"name": "TWD", "symbol": "NT$", "position": "after", "digits": [69, 2]}, "151": {"name": "LKR", "symbol": "Rs", "position": "after", "digits": [69, 2]}, "158": {"name": "SAR", "symbol": "SR", "position": "after", "digits": [69, 2]}, "166": {"name": "QAR", "symbol": "QR", "position": "after", "digits": [69, 2]}, "171": {"name": "PKR", "symbol": "Rs.", "position": "after", "digits": [69, 2]}, "178": {"name": "SEK", "symbol": "kr", "position": "after", "digits": [69, 2]}, "183": {"name": "NOK", "symbol": "kr", "position": "before", "digits": [69, 2]}, "193": {"name": "IDR", "symbol": "Rp", "position": "before", "digits": [69, 2]}, "194": {"name": "CZK", "symbol": "K\u010d", "position": "after", "digits": [69, 2]}}, "quick_login": true, "bundle_params": {"lang": "en_US", "website_id": 1}, "server_version": "20.0+e", "server_version_info": [20, 0, 0, "final", 0, "e"], "test_mode": false, "bus_info": {"last_id": null, "worker_version": "saas-19.5-1"}, "translationURL": "/website/translations", "translation_hash": "", "geoip_country_code": "US", "geoip_phone_code": 1, "lang_url_code": "en_US", "turnstile_site_key": "0x4AAAAAAADwqVOUIWCeR_H8", "public_partner_id": null};
+            if (!/(^|;\s)tz=/.test(document.cookie)) {
+                const userTZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                document.cookie = `tz=${userTZ}; path=/`;
+            }
+        </script>
+        <script type="text/javascript" defer="defer" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2Fc87b067%2Fweb.assets_frontend_minimal.min.js" onerror="__odooAssetError=1"></script>
+        <script type="text/javascript" data-src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F9ef61a0%2Fweb.assets_frontend_lazy.min.js" onerror="__odooAssetError=1"></script>
+                <script type="text/javascript" data-src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fweb%2Fassets%2F1%2F0c16a92%2Fsocial_push_notifications.assets_push_notifications.min.js" onerror="__odooAssetError=1"></script>
+        
+                    <script>
+            
+                if (!window.odoo) {
+                    window.odoo = {};
+                }
+                odoo.__session_info__ = Object.assign(odoo.__session_info__ || {}, {
+                    ...{"bus_info": {"last_id": 1684076844, "worker_version": "saas-19.5-1"}, "server_version": "20.0+e", "server_version_info": [20, 0, 0, "final", 0, "e"]},
+                    livechatData: {
+                        can_load_livechat: false,
+                        serverUrl: "http://127.0.0.1:8069",
+                        options: {"header_background_color": "#714b67", "button_background_color": "#714b67", "title_color": "#FFFFFF", "button_text_color": "#FFFFFF", "button_text": "Chat with a human!", "default_message": "Welcome to Odoo. How can I help you today?", "channel_name": "Odoo Website ALL", "channel_id": 1, "review_link": false, "default_username": "Visitor"},
+                    },
+                    test_mode: false,
+                });
+            
+                    </script>
+                <script src="https://www.recaptcha.net/recaptcha/api.js?render=6Ldp7rgUAAAAAJF-NZ6k-y0HGEPozP3SeROO_z7F"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+
+        </script>
+            <noscript>
+                <style>
+                    /* Prevent animated elements hiding */
+                    .o_animate_in_children > * {
+                        opacity: 1!important;
+                        -webkit-transform: scale(1)!important;
+                        -ms-transform: scale(1)!important;
+                        transform: scale(1)!important;
+                    }
+                </style>
+            </noscript>
+        
+    <style data-odoo-align>@font-face{font-family:'FontAwesome';src:url('/mirror-asset?u=https%3A//odoocdn.com/web/assets/1/0f8a7f3/web.fontawesome.min.woff2') format('woff2'),url('/mirror-asset?u=https%3A//odoocdn.com/web/assets/1/01be684/web.fontawesome.min.woff') format('woff');font-weight:normal;font-style:normal;font-display:block}.o_header_buttons>.nav-item.dropdown>a.dropdown-toggle.nav-link i.fa{display:inline-block!important;font-style:normal!important;font-variant:normal!important;text-transform:none!important;font-family:'FontAwesome'!important;font-size:14px!important;line-height:1!important;-webkit-font-smoothing:antialiased}.o_header_buttons>.nav-item.dropdown>a.dropdown-toggle.nav-link i.fa-user-circle-o::before{content:'\f2be'}.o_header_buttons>.nav-item.dropdown>a.dropdown-toggle.nav-link{display:flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:60px!important;padding:0!important;margin:0!important}.o_main_header .o_header_buttons>.nav-item:not(.d-none),.o_main_header .o_header_buttons .nav-item:not(.d-none){display:flex!important;align-items:center!important;height:60px!important;}.o_main_header .o_header_buttons .trial_link{margin:0!important;}.o_main_header .o_wsale_my_cart{display:none!important;}</style></head>
+    <body class=" o_openerp_enterprise_trial_form">
+        
+
+
+
+
+
+        <div id="wrapwrap" class="    o_odoo_enterprise_trial ">
+            <a class="o_skip_to_content btn btn-primary rounded-0 visually-hidden-focusable position-absolute start-0" href="#wrap">Skip to Content</a>
+                <header id="top" data-anchor="true" data-name="Header" data-extra-items-toggle-aria-label="Extra items button" class="   o_no_autohide_menu o_affix_enabled o_header_fixed o_header_fade_out o_main_header o_not_editable" style=" ">
+    <span id="o_fake_header_disclaimer"></span><div class="o_main_header_main top_menu" id="top_menu">
+                <a class="float-start o_logo" href="http://127.0.0.1:8069/"><span class="visually-hidden">Odoo</span></a>
+                <a href="#" role="button" class="o_mobile_menu_toggle d-inline-block d-lg-none">
+                    <i class="oi" focusable="false" data-icon="menu"></i><span class="visually-hidden">Menu</span>
+                </a>
+                <ul class="o_header_buttons list-unstyled">
+            <li class="o_wsale_my_cart nav-item me-lg-0 d-none">
+                <a href="http://127.0.0.1:8069/shop/cart" class="nav-link px-1" aria-label="Shopping Cart">
+                    <i class="oi" data-icon="shopping_cart"></i><sup class="my_cart_quantity rounded-pill bg-o-color-1 ms-1 py-1 px-2"></sup>
+                </a>
+            </li>
+            <li class="nav-item o_no_autohide_item">
+                <a href="http://127.0.0.1:8069/web/login" class="nav-link">Sign in</a>
+            </li>
+        <li class="nav-item o_no_autohide_item"><a class="btn btn-primary btn-sm text-nowrap trial_link" href="http://127.0.0.1:8069/trial">Try it free</a>
+        </li>
+                </ul>
+                <ul class="o_primary_nav">
+                    <li class="dropdown">
+                            <a href="#" aria-label="Apps: use the dropdown menu to switch apps" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" class="dropdown-toggle x_wd_no_caret">Apps</a>
+                        <div class="start-0 dropdown-menu o_secondary_nav" data-bs-parent="o_primary_nav">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-lg-3 o_finance_apps ">
+                                        <div class="o_nav_app_family">Finance</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/accounting">Accounting</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/invoicing">Invoicing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/expenses">Expenses</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/sign">Sign</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/spreadsheet">Spreadsheet</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/esg">ESG</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_sale_apps ">
+                                        <div class="o_nav_app_family">Sales</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/crm">CRM</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/sales">Sales</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/subscriptions">Subscriptions</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/point-of-sale-shop">POS Shop</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/point-of-sale-restaurant">POS Restaurant</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/rental">Rental</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_website_apps ">
+                                        <div class="o_nav_app_family">Websites</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/website">Website Builder</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/ecommerce">eCommerce</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/events">Events</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/blog">Blog</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/elearning">eLearning</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/forum">Forum</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_inventory_apps ">
+                                        <div class="o_nav_app_family">Supply Chain</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/inventory">Inventory</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/manufacturing">Manufacturing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/maintenance">Maintenance</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/plm">PLM</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/quality">Quality</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/purchase">Purchase</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-3 o_hr_apps ">
+                                        <div class="o_nav_app_family">Human Resources</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/employees">Employees</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/payroll">Payroll</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/recruitment">Recruitment</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/time-off">Time Off</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/appraisals">Appraisals</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/fleet">Fleet</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_marketing_apps ">
+                                        <div class="o_nav_app_family">Marketing</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/social-marketing">Social Marketing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/email-marketing">Email Marketing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/sms-marketing">SMS Marketing</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/marketing-automation">Marketing Automation</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/whatsapp">WhatsApp</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/surveys">Surveys</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_services_apps ">
+                                        <div class="o_nav_app_family">Services</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/project">Project</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/timesheet">Timesheets</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/planning">Planning</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/appointments">Appointments</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/live-chat">Live Chat</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/helpdesk">Helpdesk</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-3 o_productivity_apps ">
+                                        <div class="o_nav_app_family">Productivity</div>
+                                        <ul>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/artificial-intelligence">Artificial Intelligence</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/discuss">Discuss</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/voip">Phone</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/iot">IoT</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/documents">Documents</a></li>
+                                            <li><a class="dropdown-item" href="http://127.0.0.1:8069/app/knowledge">Knowledge</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="o_store_link d-md-flex justify-content-md-center">
+                                <a class="mx-md-3 px-3 dropdown-item" href="https://apps.odoo.com/apps/modules"><i class="oi oi-fw me-2" data-icon="deployed_code"></i>Third party apps</a>
+                                <a class="mx-md-3 px-3 dropdown-item" href="http://127.0.0.1:8069/app/studio"><i class="oi oi-fw oi-filled me-2" data-icon="edit"></i>Odoo Studio</a>
+                                <a href="https://www.odoo.sh" class="mx-md-3 px-3"><i class="oi oi-fw me-2" data-icon="cloud"></i>Odoo Cloud Platform</a>
+                            </span>
+                        </div>
+                    </li>
+                        
+                        <li class="dropdown">
+                                <a href="#" aria-label="Industries: use the dropdown menu to find links to industries related pages" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" class="dropdown-toggle x_wd_no_caret">Industries</a>
+                            <div class="start-0 dropdown-menu o_secondary_nav" data-bs-parent="o_primary_nav">
+                                <div class="container pb-4">
+                                    <div class="row">
+                                        <div class="col-lg-3 o_retail_industries ">
+                                            <div class="o_nav_app_family">Retail</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/book-store">Book Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/clothing-store">Clothing Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/furniture-store">Furniture Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/grocery-store">Grocery Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hardware-store">Hardware Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/toy-store">Toy Store</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_food_industries ">
+                                            <div class="o_nav_app_family">Food & Hospitality</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/bar-pub">Bar and Pub</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/restaurant">Restaurant</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/fast-food">Fast Food</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/guest-house">Guest House</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/beverage-distributor">Beverage Distributor</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hotel">Hotel</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_real_estate_industries ">
+                                            <div class="o_nav_app_family">Real Estate</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/real-estate-agency">Real Estate Agency</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/architecture-firm">Architecture Firm</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/construction/general-contractor">Construction</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/property-management">Property Management</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/gardening">Gardening</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/property-owner-association">Property Owner Association</a></li>
+
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_consulting_industries ">
+                                            <div class="o_nav_app_family">Consulting</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/accounting-firm">Accounting Firm </a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/odoo-partner">Odoo Partner</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/marketing-agency">Marketing Agency</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/law-firm">Law firm</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/talent-acquisition">Talent Acquisition</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/audit-certification">Audit & Certification</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-3 o_manufacturing_industries ">
+                                            <div class="o_nav_app_family">Manufacturing</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/textile-manufacturing">Textile</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/metal-fabricator">Metal</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/custom-furniture-production">Furnitures</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/food-distribution">Food</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/micro-brewery">Brewery</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/corporate-gifts">Corporate Gifts</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_health_industries ">
+                                            <div class="o_nav_app_family">Health & Fitness</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/sports-club">Sports Facilities</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/eyewear-store">Eyewear Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/fitness-center">Fitness Center</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/personal-trainer">Personal Trainer</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/pharmacy">Pharmacy</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hair-salon">Hair Salon</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_trades_industries ">
+                                            <div class="o_nav_app_family">Trades</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/handyman">Handyman</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/it-hardware-support">IT Hardware & Support</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/solar-energy">Solar Energy Systems</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/electronics-store">Electronic Store</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/cleaning-services">Cleaning Services</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/hvac-services">HVAC Services</a></li>
+
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_others_industries ">
+                                            <div class="o_nav_app_family">Others</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/nonprofit-organization">Nonprofit Organization</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/environmental-agency">Environmental Agency</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/billboard-rental">Billboard Rental</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/photography">Photography</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/bike-leasing">Bike Leasing</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/industries/software-reseller">Software Reseller</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <span class="o_store_link d-md-flex justify-content-center text-center">
+                                    <a class="fs-6 fw-bold px-3" href="http://127.0.0.1:8069/all-industries">Browse all Industries &#10230</a>
+                                </span>
+                            </div>
+                        </li>
+                        
+                        <li class="dropdown">
+                            <a href="#" aria-label="Community: use the dropdown menu to find links to community related pages" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" class="dropdown-toggle x_wd_no_caret">Community</a>
+                            <div class="start-0 dropdown-menu o_secondary_nav pb-0" data-bs-parent="o_primary_nav">
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="col-lg-3 o_learn_com">
+                                            <div class="o_nav_com_family">Learn</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/slides/all/tag/odoo-tutorials-9">Tutorials</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/docs">Documentation</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/slides/all?slide_category=certification">Certifications</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/training-events">Training</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/blog">Blog</a></li>
+                                                <li><a class="dropdown-item" href="https://www.odoo.fm" target="_blank">Podcast<span class="visually-hidden"> (Open in new tab)</span></a></li>
+                                            </ul>
+                                            <div class="o_nav_com_family mt-lg-5">Empower Education</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/education/program">Education Program</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/education/scale-up-business-game">Scale Up! Business Game</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/education/visit-odoo">Visit Odoo</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_software_com">
+                                            <div class="o_nav_com_family">Get the Software</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/download">Download</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/editions">Compare Editions</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/page/release-notes">Releases</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_collab_com">
+                                            <div class="o_nav_com_family">Collaborate</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="https://github.com/odoo">Github</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/forum/help-1">Forum</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/events">Events</a></li>
+                                                <li><a class="dropdown-item" href="https://github.com/odoo/odoo/wiki/Translations">Translations</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/become-a-partner">Become a Partner</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/services/partners">Services for Partners</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/accounting-firms/register">Register your Accounting Firm</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/affiliate">Affiliate Program</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-3 o_services_com">
+                                            <div class="o_nav_com_family">Get Services</div>
+                                            <ul>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/partners">Find a Partner</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/accounting-firms">Find an Accountant</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li>
+                <div class="o_schedule_demo ">
+                    
+                        <a target="_blank" href="http://127.0.0.1:8069/appointment?filter_appointment_type_ids=%255B7440%252C%2B181%252C%2B6865%252C%2B10498%252C%2B1481%252C%2B7511%252C%2B1113%255D" class="dropdown-item text-start">
+                            Meet an advisor
+                        </a>
+                    
+                </div>
+                                                </li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/pricing-packs">Implementation Services</a></li>
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/blog/customer-reviews-6">Customer References</a></li>
+                                            </ul>
+                                            <ul class="pt-lg-3">
+                                                <li><a class="dropdown-item" href="http://127.0.0.1:8069/help">Support</a></li>
+                                                <li><a class="dropdown-item" href="https://upgrade.odoo.com">Upgrades</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="o_header_social">
+                                    <div class="social_icons">
+                                        <a target="_blank" href="https://github.com/odoo/odoo" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_github"></i><span class="visually-hidden">Github</span></a>
+                                        <a target="_blank" href="https://www.youtube.com/channel/UCkQPikELWZFLgQNHd73jkdg" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_youtube-play"></i><span class="visually-hidden">Youtube</span></a>
+                                        <a target="_blank" href="https://twitter.com/Odoo" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_x"></i><span class="visually-hidden">Twitter</span></a>
+                                        <a target="_blank" href="https://www.linkedin.com/company/odoo" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_linkedin"></i><span class="visually-hidden">Linkedin</span></a>
+                                        <a target="_blank" href="https://www.instagram.com/odoo.official" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_instagram"></i><span class="visually-hidden">Instagram</span></a>
+                                        <a target="_blank" href="https://www.facebook.com/odoo" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_facebook"></i><span class="visually-hidden">Facebook</span></a>
+                                        <a target="_blank" href="https://www.tiktok.com/@odoo" class="d-inline dropdown-item">
+                                            <svg xmlns="http://www.w3.org/2000/svg" style="width: 15px; margin-top: -3px;" class="custom-tiktok" viewBox="0 0 2859 3333" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"><path d="M2081 0c55 473 319 755 778 785v532c-266 26-499-61-770-225v995c0 1264-1378 1659-1932 753-356-583-138-1606 1004-1647v561c-87 14-180 36-265 65-254 86-398 247-358 531 77 544 1075 705 992-358V1h551z"></path></svg>
+                                        </a>
+                                        <a target="_blank" href="https://podcast.odoo.com" class="d-inline dropdown-item"><i class="oi oi-fw" focusable="false" data-icon="oi_spotify"></i><span class="visually-hidden">Spotify</span></a>
+                                    </div>
+                                    <div>
+                                        <a class="d-inline dropdown-item" href="tel:+1(650)691-3277"><i class="oi oi-filled text-muted me-1" data-icon="phone"></i>+1 (650) 691-3277</a>
+                <div class="o_schedule_demo w-auto">
+                    
+                        <a target="_blank" href="http://127.0.0.1:8069/appointment?filter_appointment_type_ids=%255B7440%252C%2B181%252C%2B6865%252C%2B10498%252C%2B1481%252C%2B7511%252C%2B1113%255D" class="dropdown-item d-inline text-start">
+                            <i class="oi oi-filled text-muted" data-icon="calendar_today"></i> Get a demo
+                        </a>
+                    
+                </div>
+                                    </div>
+                                </span>
+                            </div>
+                        </li>
+                        <li><a href="http://127.0.0.1:8069/pricing">Pricing</a></li>
+                        <li><a href="http://127.0.0.1:8069/help">Help</a></li>
+
+
+                </ul>
+            </div>
+    </header>
+                <main class="">
+                    
+        <div class="subscription-widget vh-100 bg-200">
+
+            <section class="x_wd text-center bg-white pt-4">
+                <div class="container-lg">
+                    <div class="o_trial_step_1 d-none pb-5">
+                        <h1 class="display-2 mb-4">
+                            Choose your
+                            <span class="x_wd_green_highlight_01">
+                                Industry
+                            </span>
+                        </h1>
+                        <h6 class="mb-0">Free instant access. No credit card required.</h6>
+                    </div>
+
+                    <div class="o_trial_step_2 d-none">
+                        <h1 class="display-2 mb-4">Get <span class="x_wd_green_highlight_03">Started</span></h1>
+                        <h6 class="mb-5">Free instant access. No credit card required.</h6>
+                        <div class="row justify-content-center">
+                            <div class="col-lg-10 col-xxl-8">
+                                <div class="d-sm-flex align-items-center justify-content-between bg-100 p-3">
+                                    <span class="d-none" data-brand-apps="{&#34;account&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/account/static/description/icon.png&#34;, &#34;title&#34;: &#34;Invoicing&#34;}, &#34;accountant&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/accountant/static/description/icon.png&#34;, &#34;title&#34;: &#34;Accounting&#34;}, &#34;account_accountant&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/account_accountant/static/description/icon.png&#34;, &#34;title&#34;: &#34;Accounting&#34;}, &#34;account_asset&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/account_asset/static/description/icon.png&#34;, &#34;title&#34;: &#34;Assets Management&#34;}, &#34;account_auto_transfer&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/account_auto_transfer/static/description/icon.png&#34;, &#34;title&#34;: &#34;Account Automatic Transfers&#34;}, &#34;account_bank_statement_import_ofx&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/account_bank_statement_import_ofx/static/description/icon.png&#34;, &#34;title&#34;: &#34;Import OFX Bank Statement&#34;}, &#34;account_bank_statement_import_qif&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/account_bank_statement_import_qif/static/description/icon.png&#34;, &#34;title&#34;: &#34;Import QIF Bank Statement&#34;}, &#34;account_batch_payment&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/account_batch_payment/static/description/icon.png&#34;, &#34;title&#34;: &#34;Batch Payment&#34;}, &#34;account_check_printing&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/account_check_printing/static/description/icon.png&#34;, &#34;title&#34;: &#34;Check Printing Base&#34;}, &#34;account_consolidation&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/account_consolidation/static/description/icon.png&#34;, &#34;title&#34;: &#34;Consolidation&#34;}, &#34;account_sepa&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/account_sepa/static/description/icon.png&#34;, &#34;title&#34;: &#34;SEPA Credit Transfer&#34;}, &#34;ai&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/ai/static/description/icon.png&#34;, &#34;title&#34;: &#34;AI&#34;}, &#34;ai_app&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/ai_app/static/description/icon.png&#34;, &#34;title&#34;: &#34;AI&#34;}, &#34;appointment&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/appointment/static/description/icon.png&#34;, &#34;title&#34;: &#34;Appointments&#34;}, &#34;approvals&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/approvals/static/description/icon.png&#34;, &#34;title&#34;: &#34;Approvals&#34;}, &#34;apps&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/apps/static/description/icon.png&#34;, &#34;title&#34;: &#34;Apps&#34;}, &#34;base_icon&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/base_icon/static/description/icon.png&#34;, &#34;title&#34;: &#34;Module Icon&#34;}, &#34;board&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/board/static/description/icon.png&#34;, &#34;title&#34;: &#34;Dashboards&#34;}, &#34;calendar&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/calendar/static/description/icon.png&#34;, &#34;title&#34;: &#34;Calendar&#34;}, &#34;contacts&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/contacts/static/description/icon.png&#34;, &#34;title&#34;: &#34;Contacts&#34;}, &#34;crm&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/crm/static/description/icon.png&#34;, &#34;title&#34;: &#34;CRM&#34;}, &#34;data_cleaning&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/data_cleaning/static/description/icon.png&#34;, &#34;title&#34;: &#34;Data Cleaning&#34;}, &#34;data_recycle&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/data_recycle/static/description/icon.png&#34;, &#34;title&#34;: &#34;Data Recycle&#34;}, &#34;delivery_bpost&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/delivery_bpost/static/description/icon.png&#34;, &#34;title&#34;: &#34;bpost Shipping&#34;}, &#34;delivery_dhl&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/delivery_dhl/static/description/icon.png&#34;, &#34;title&#34;: &#34;DHL Shipping&#34;}, &#34;delivery_easypost&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/delivery_easypost/static/description/icon.png&#34;, &#34;title&#34;: &#34;Easypost Shipping&#34;}, &#34;delivery_fedex&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/delivery_fedex/static/description/icon.png&#34;, &#34;title&#34;: &#34;Fedex Shipping&#34;}, &#34;delivery_sendcloud&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/delivery_sendcloud/static/description/icon.png&#34;, &#34;title&#34;: &#34;Sendcloud Shipping&#34;}, &#34;delivery_ups&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/delivery_ups/static/description/icon.png&#34;, &#34;title&#34;: &#34;UPS Shipping&#34;}, &#34;delivery_usps&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/delivery_usps/static/description/icon.png&#34;, &#34;title&#34;: &#34;United States Postal Service (USPS) Shipping&#34;}, &#34;documents&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/documents/static/description/icon.png&#34;, &#34;title&#34;: &#34;Documents&#34;}, &#34;event&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/event/static/description/icon.png&#34;, &#34;title&#34;: &#34;Events Organization&#34;}, &#34;equity&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/equity/static/description/icon.png&#34;, &#34;title&#34;: &#34;Equity&#34;}, &#34;esg&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/esg/static/description/icon.png&#34;, &#34;title&#34;: &#34;ESG&#34;}, &#34;fleet&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/fleet/static/description/icon.png&#34;, &#34;title&#34;: &#34;Fleet&#34;}, &#34;gamification&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/gamification/static/description/icon.png&#34;, &#34;title&#34;: &#34;Gamification&#34;}, &#34;google_calendar&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/google_calendar/static/description/icon.png&#34;, &#34;title&#34;: &#34;Google Calendar&#34;}, &#34;google_gmail&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/google_gmail/static/description/icon.png&#34;, &#34;title&#34;: &#34;Google Gmail&#34;}, &#34;helpdesk&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/helpdesk/static/description/icon.png&#34;, &#34;title&#34;: &#34;Helpdesk&#34;}, &#34;helpdesk_account&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/helpdesk_account/static/description/icon.png&#34;, &#34;title&#34;: &#34;Helpdesk Account&#34;}, &#34;helpdesk_fsm&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/helpdesk_fsm/static/description/icon.png&#34;, &#34;title&#34;: &#34;Helpdesk FSM&#34;}, &#34;helpdesk_repair&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/helpdesk_repair/static/description/icon.png&#34;, &#34;title&#34;: &#34;Helpdesk Repair&#34;}, &#34;helpdesk_sale_loyalty&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/helpdesk_sale_loyalty/static/description/icon.png&#34;, &#34;title&#34;: &#34;Helpdesk Sale Loyalty&#34;}, &#34;helpdesk_stock&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/helpdesk_stock/static/description/icon.png&#34;, &#34;title&#34;: &#34;Helpdesk Stock&#34;}, &#34;helpdesk_timesheet&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/helpdesk_timesheet/static/description/icon.png&#34;, &#34;title&#34;: &#34;Helpdesk Timesheet&#34;}, &#34;hr&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/hr/static/description/icon.png&#34;, &#34;title&#34;: &#34;Employees&#34;}, &#34;hr_appraisal&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/hr_appraisal/static/description/icon.png&#34;, &#34;title&#34;: &#34;Appraisals&#34;}, &#34;hr_attendance&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/hr_attendance/static/description/icon.png&#34;, &#34;title&#34;: &#34;Attendances&#34;}, &#34;hr_contract&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/hr_contract/static/description/icon.png&#34;, &#34;title&#34;: &#34;Employee Contracts&#34;}, &#34;hr_expense&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/hr_expense/static/description/icon.png&#34;, &#34;title&#34;: &#34;Expenses&#34;}, &#34;hr_expense_extract&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/hr_expense_extract/static/description/icon.png&#34;, &#34;title&#34;: &#34;Expense Extract&#34;}, &#34;hr_holidays&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/hr_holidays/static/description/icon.png&#34;, &#34;title&#34;: &#34;Time Off&#34;}, &#34;hr_payroll&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/hr_payroll/static/description/icon.png&#34;, &#34;title&#34;: &#34;Payroll&#34;}, &#34;hr_recruitment&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/hr_recruitment/static/description/icon.png&#34;, &#34;title&#34;: &#34;Recruitment&#34;}, &#34;hr_referral&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/hr_referral/static/description/icon.png&#34;, &#34;title&#34;: &#34;Employee Referral&#34;}, &#34;hr_skills&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/hr_skills/static/description/icon.png&#34;, &#34;title&#34;: &#34;Skills Management&#34;}, &#34;hr_timesheet&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/hr_timesheet/static/description/icon.png&#34;, &#34;title&#34;: &#34;Timesheet&#34;}, &#34;hr_work_entry_contract&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/hr_work_entry_contract/static/description/icon.png&#34;, &#34;title&#34;: &#34;Work Entries - Contracts&#34;}, &#34;iap&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/iap/static/description/icon.png&#34;, &#34;title&#34;: &#34;In-App Purchase&#34;}, &#34;im_livechat&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/im_livechat/static/description/icon.png&#34;, &#34;title&#34;: &#34;Live Chat&#34;}, &#34;industry_fsm&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/industry_fsm/static/description/icon.png&#34;, &#34;title&#34;: &#34;Field Service&#34;}, &#34;industry_fsm_sale&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/industry_fsm_sale/static/description/icon.png&#34;, &#34;title&#34;: &#34;Field Service - Sale&#34;}, &#34;industry_fsm_stock&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/industry_fsm_stock/static/description/icon.png&#34;, &#34;title&#34;: &#34;Field Service Stock&#34;}, &#34;iot&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/iot/static/description/icon.png&#34;, &#34;title&#34;: &#34;Internet of Things&#34;}, &#34;knowledge&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/knowledge/static/description/icon.png&#34;, &#34;title&#34;: &#34;Knowledge&#34;}, &#34;l10n&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/l10n/static/description/icon.png&#34;, &#34;title&#34;: &#34;Fiscal Localization&#34;}, &#34;lunch&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/lunch/static/description/icon.png&#34;, &#34;title&#34;: &#34;Lunch&#34;}, &#34;mail&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/mail/static/description/icon.png&#34;, &#34;title&#34;: &#34;Discuss&#34;}, &#34;mail_bot&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/mail_bot/static/description/icon.png&#34;, &#34;title&#34;: &#34;OdooBot&#34;}, &#34;maintenance&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/maintenance/static/description/icon.png&#34;, &#34;title&#34;: &#34;Maintenance&#34;}, &#34;marketing_automation&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/marketing_automation/static/description/icon.png&#34;, &#34;title&#34;: &#34;Marketing Automation&#34;}, &#34;mass_mailing&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/mass_mailing/static/description/icon.png&#34;, &#34;title&#34;: &#34;Email Marketing&#34;}, &#34;mass_mailing_sms&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/mass_mailing_sms/static/description/icon.png&#34;, &#34;title&#34;: &#34;SMS Marketing&#34;}, &#34;membership&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/membership/static/description/icon.png&#34;, &#34;title&#34;: &#34;Members&#34;}, &#34;microsoft_calendar&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/microsoft_calendar/static/description/icon.png&#34;, &#34;title&#34;: &#34;Outlook Calendar&#34;}, &#34;microsoft_outlook&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/microsoft_outlook/static/description/icon.png&#34;, &#34;title&#34;: &#34;Microsoft Outlook&#34;}, &#34;mrp&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/mrp/static/description/icon.png&#34;, &#34;title&#34;: &#34;Manufacturing&#34;}, &#34;mrp_maintenance&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/mrp_maintenance/static/description/icon.png&#34;, &#34;title&#34;: &#34;Maintenance MRP&#34;}, &#34;mrp_plm&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/mrp_plm/static/description/icon.png&#34;, &#34;title&#34;: &#34;PLM&#34;}, &#34;mrp_workorder&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/mrp_workorder/static/description/icon.png&#34;, &#34;title&#34;: &#34;MRP II&#34;}, &#34;partner_autocomplete&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/partner_autocomplete/static/description/icon.png&#34;, &#34;title&#34;: &#34;Partner Autocomplete&#34;}, &#34;payment&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment/static/description/icon.png&#34;, &#34;title&#34;: &#34;Payment Engine&#34;}, &#34;payment_adyen&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment_adyen/static/description/icon.png&#34;, &#34;title&#34;: &#34;Adyen Payment Provider&#34;}, &#34;payment_alipay&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment_alipay/static/description/icon.png&#34;, &#34;title&#34;: &#34;Alipay Payment Provider&#34;}, &#34;payment_aps&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment_aps/static/description/icon.png&#34;, &#34;title&#34;: &#34;Amazon Payment Services Payment Provider&#34;}, &#34;payment_asiapay&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment_asiapay/static/description/icon.png&#34;, &#34;title&#34;: &#34;AsiaPay Payment Provider&#34;}, &#34;payment_authorize&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment_authorize/static/description/icon.png&#34;, &#34;title&#34;: &#34;Authorize.Net Payment Provider&#34;}, &#34;payment_buckaroo&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment_buckaroo/static/description/icon.png&#34;, &#34;title&#34;: &#34;Buckaroo Payment Provider&#34;}, &#34;payment_custom&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment_custom/static/description/icon.png&#34;, &#34;title&#34;: &#34;Custom Payment Acquirer&#34;}, &#34;payment_demo&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment_demo/static/description/icon.png&#34;, &#34;title&#34;: &#34;Demo Payment Provider&#34;}, &#34;payment_flutterwave&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment_flutterwave/static/description/icon.png&#34;, &#34;title&#34;: &#34;Flutterwave Payment Provider&#34;}, &#34;payment_mercado_pago&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment_mercado_pago/static/description/icon.png&#34;, &#34;title&#34;: &#34;Mercado Pago Payment Provider&#34;}, &#34;payment_mollie&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment_mollie/static/description/icon.png&#34;, &#34;title&#34;: &#34;Mollie Payment Provider&#34;}, &#34;payment_ogone&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment_ogone/static/description/icon.png&#34;, &#34;title&#34;: &#34;Ogone Payment Provider&#34;}, &#34;payment_paypal&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment_paypal/static/description/icon.png&#34;, &#34;title&#34;: &#34;Paypal Payment Provider&#34;}, &#34;payment_payulatam&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment_payulatam/static/description/icon.png&#34;, &#34;title&#34;: &#34;PayuLatam Payment Provider&#34;}, &#34;payment_payumoney&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment_payumoney/static/description/icon.png&#34;, &#34;title&#34;: &#34;PayuMoney Payment Provider&#34;}, &#34;payment_razorpay&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment_razorpay/static/description/icon.png&#34;, &#34;title&#34;: &#34;Razorpay Payment Provider&#34;}, &#34;payment_sepa_direct_debit&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment_sepa_direct_debit/static/description/icon.png&#34;, &#34;title&#34;: &#34;Sepa Direct Debit Payment Provider&#34;}, &#34;payment_sips&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment_sips/static/description/icon.png&#34;, &#34;title&#34;: &#34;Worldline SIPS&#34;}, &#34;payment_stripe&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/payment_stripe/static/description/icon.png&#34;, &#34;title&#34;: &#34;Stripe Payment Acquirer&#34;}, &#34;planning&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/planning/static/description/icon.png&#34;, &#34;title&#34;: &#34;Planning&#34;}, &#34;planning_field_service&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/planning_field_service/static/description/icon.png&#34;, &#34;title&#34;: &#34;Field Service&#34;}, &#34;point_of_sale&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/point_of_sale/static/description/icon.png&#34;, &#34;title&#34;: &#34;Point of Sale&#34;}, &#34;pos_preparation_display&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/pos_preparation_display/static/description/icon.png&#34;, &#34;title&#34;: &#34;PoS Preparation Display&#34;}, &#34;pos_restaurant&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/pos_restaurant/static/description/icon.png&#34;, &#34;title&#34;: &#34;Restaurant&#34;}, &#34;product&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/product/static/description/icon.png&#34;, &#34;title&#34;: &#34;Products &amp; Pricelists&#34;}, &#34;project&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/project/static/description/icon.png&#34;, &#34;title&#34;: &#34;Project&#34;}, &#34;project_forecast&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/project_forecast/static/description/icon.png&#34;, &#34;title&#34;: &#34;Project Planning&#34;}, &#34;project_todo&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/project_todo/static/description/icon.png&#34;, &#34;title&#34;: &#34;To-Do&#34;}, &#34;purchase&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/purchase/static/description/icon.png&#34;, &#34;title&#34;: &#34;Purchase&#34;}, &#34;quality_control&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/quality_control/static/description/icon.png&#34;, &#34;title&#34;: &#34;Quality&#34;}, &#34;repair&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/repair/static/description/icon.png&#34;, &#34;title&#34;: &#34;Repair&#34;}, &#34;sale&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/sale/static/description/icon.png&#34;, &#34;title&#34;: &#34;Sales&#34;}, &#34;sale_amazon&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/sale_amazon/static/description/icon.png&#34;, &#34;title&#34;: &#34;Amazon&#34;}, &#34;sale_ebay&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/sale_ebay/static/description/icon.png&#34;, &#34;title&#34;: &#34;eBay Connector&#34;}, &#34;sale_management&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/sale_management/static/description/icon.png&#34;, &#34;title&#34;: &#34;Sales&#34;}, &#34;sale_renting&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/sale_renting/static/description/icon.png&#34;, &#34;title&#34;: &#34;Rental&#34;}, &#34;sale_subscription&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/sale_subscription/static/description/icon.png&#34;, &#34;title&#34;: &#34;Subscriptions&#34;}, &#34;sale_timesheet&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/sale_timesheet/static/description/icon.png&#34;, &#34;title&#34;: &#34;Sales Timesheet&#34;}, &#34;settings&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/settings/static/description/icon.png&#34;, &#34;title&#34;: &#34;Settings&#34;}, &#34;sign&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/sign/static/description/icon.png&#34;, &#34;title&#34;: &#34;Sign&#34;}, &#34;sms&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/sms/static/description/icon.png&#34;, &#34;title&#34;: &#34;SMS Gateway&#34;}, &#34;snailmail&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/snailmail/static/description/icon.png&#34;, &#34;title&#34;: &#34;Snail Mail&#34;}, &#34;social&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/social/static/description/icon.png&#34;, &#34;title&#34;: &#34;Social Marketing&#34;}, &#34;social_facebook&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/social_facebook/static/description/icon.png&#34;, &#34;title&#34;: &#34;Social Facebook&#34;}, &#34;social_instagram&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/social_instagram/static/description/icon.png&#34;, &#34;title&#34;: &#34;Social Instagram&#34;}, &#34;social_linkedin&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/social_linkedin/static/description/icon.png&#34;, &#34;title&#34;: &#34;Social Linkedin&#34;}, &#34;social_twitter&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/social_twitter/static/description/icon.png&#34;, &#34;title&#34;: &#34;Social Twitter&#34;}, &#34;social_youtube&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/social_youtube/static/description/icon.png&#34;, &#34;title&#34;: &#34;Social Youtube&#34;}, &#34;spreadsheet_dashboard&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/spreadsheet_dashboard/static/description/icon.png&#34;, &#34;title&#34;: &#34;Spreadsheet dashboard&#34;}, &#34;stock&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/stock/static/description/icon.png&#34;, &#34;title&#34;: &#34;Inventory&#34;}, &#34;stock_barcode&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/stock_barcode/static/description/icon.png&#34;, &#34;title&#34;: &#34;Warehouse Management Barcode Scanning&#34;}, &#34;survey&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/survey/static/description/icon.png&#34;, &#34;title&#34;: &#34;Survey&#34;}, &#34;timer&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/timer/static/description/icon.png&#34;, &#34;title&#34;: &#34;Timer&#34;}, &#34;timesheet_grid&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/timesheet_grid/static/description/icon.png&#34;, &#34;title&#34;: &#34;Timesheets&#34;}, &#34;transifex&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/transifex/static/description/icon.png&#34;, &#34;title&#34;: &#34;Transifex Integration&#34;}, &#34;unknown&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/unknown/static/description/icon.png&#34;, &#34;title&#34;: &#34;Unknown&#34;}, &#34;utm&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/utm/static/description/icon.png&#34;, &#34;title&#34;: &#34;UTM Trackers&#34;}, &#34;voip&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/voip/static/description/icon.png&#34;, &#34;title&#34;: &#34;Phone&#34;}, &#34;voip_onsip&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/voip_onsip/static/description/icon.png&#34;, &#34;title&#34;: &#34;VOIP OnSIP&#34;}, &#34;web_mobile&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/web_mobile/static/description/icon.png&#34;, &#34;title&#34;: &#34;Android &amp; iPhone&#34;}, &#34;web_studio&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/web_studio/static/description/icon.png&#34;, &#34;title&#34;: &#34;Studio&#34;}, &#34;web_unsplash&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/web_unsplash/static/description/icon.png&#34;, &#34;title&#34;: &#34;Unsplash Image Library&#34;}, &#34;website&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website/static/description/icon.png&#34;, &#34;title&#34;: &#34;Website&#34;}, &#34;website_blog&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_blog/static/description/icon.png&#34;, &#34;title&#34;: &#34;Blog&#34;}, &#34;website_crm&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_crm/static/description/icon.png&#34;, &#34;title&#34;: &#34;Contact Form&#34;}, &#34;website_crm_partner_assign&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_crm_partner_assign/static/description/icon.png&#34;, &#34;title&#34;: &#34;Resellers&#34;}, &#34;website_customer&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_customer/static/description/icon.png&#34;, &#34;title&#34;: &#34;Customer References&#34;}, &#34;website_enterprise&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_enterprise/static/description/icon.png&#34;, &#34;title&#34;: &#34;Website Enterprise&#34;}, &#34;website_event&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_event/static/description/icon.png&#34;, &#34;title&#34;: &#34;Events&#34;}, &#34;website_event_questions&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_event_questions/static/description/icon.png&#34;, &#34;title&#34;: &#34;Questions on Events&#34;}, &#34;website_event_sale&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_event_sale/static/description/icon.png&#34;, &#34;title&#34;: &#34;Online Event Ticketing&#34;}, &#34;website_event_track&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_event_track/static/description/icon.png&#34;, &#34;title&#34;: &#34;Advanced Events&#34;}, &#34;website_form_project&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_form_project/static/description/icon.png&#34;, &#34;title&#34;: &#34;Online Task Submission&#34;}, &#34;website_forum&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_forum/static/description/icon.png&#34;, &#34;title&#34;: &#34;Forum&#34;}, &#34;website_google_map&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_google_map/static/description/icon.png&#34;, &#34;title&#34;: &#34;Google Maps&#34;}, &#34;website_helpdesk_forum&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_helpdesk_forum/static/description/icon.png&#34;, &#34;title&#34;: &#34;Helpdesk: Help Center&#34;}, &#34;website_helpdesk_livechat&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_helpdesk_livechat/static/description/icon.png&#34;, &#34;title&#34;: &#34;Website IM Livechat Helpdesk&#34;}, &#34;website_helpdesk_slides&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_helpdesk_slides/static/description/icon.png&#34;, &#34;title&#34;: &#34;Website Slides Helpdesk&#34;}, &#34;website_hr_recruitment&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_hr_recruitment/static/description/icon.png&#34;, &#34;title&#34;: &#34;Online Jobs&#34;}, &#34;website_links&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_links/static/description/icon.png&#34;, &#34;title&#34;: &#34;Link Tracker&#34;}, &#34;website_livechat&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_livechat/static/description/icon.png&#34;, &#34;title&#34;: &#34;Live Chat&#34;}, &#34;website_mass_mailing&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_mass_mailing/static/description/icon.png&#34;, &#34;title&#34;: &#34;Newsletter Subscribe Button&#34;}, &#34;website_membership&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_membership/static/description/icon.png&#34;, &#34;title&#34;: &#34;Online Members Directory&#34;}, &#34;website_partner&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_partner/static/description/icon.png&#34;, &#34;title&#34;: &#34;Website Partner&#34;}, &#34;website_payment&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_payment/static/description/icon.png&#34;, &#34;title&#34;: &#34;Website Payment&#34;}, &#34;website_sale&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_sale/static/description/icon.png&#34;, &#34;title&#34;: &#34;eCommerce&#34;}, &#34;website_sale_comparison&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_sale_comparison/static/description/icon.png&#34;, &#34;title&#34;: &#34;Product Comparison&#34;}, &#34;website_sale_delivery&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_sale_delivery/static/description/icon.png&#34;, &#34;title&#34;: &#34;eCommerce Delivery&#34;}, &#34;website_sale_digital&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_sale_digital/static/description/icon.png&#34;, &#34;title&#34;: &#34;Digital Products&#34;}, &#34;website_sale_loyalty&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_sale_loyalty/static/description/icon.png&#34;, &#34;title&#34;: &#34;Coupons &amp; Promotions&#34;}, &#34;website_sale_stock&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_sale_stock/static/description/icon.png&#34;, &#34;title&#34;: &#34;Product Availability&#34;}, &#34;website_sale_wishlist&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_sale_wishlist/static/description/icon.png&#34;, &#34;title&#34;: &#34;Shopper&#39;s Wishlist&#34;}, &#34;website_slides&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_slides/static/description/icon.png&#34;, &#34;title&#34;: &#34;eLearning&#34;}, &#34;website_twitter&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_twitter/static/description/icon.png&#34;, &#34;title&#34;: &#34;Twitter Snippet&#34;}, &#34;website_twitter_wall&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/website_twitter_wall/static/description/icon.png&#34;, &#34;title&#34;: &#34;Twitter Wall&#34;}, &#34;whatsapp&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/whatsapp/static/description/icon.png&#34;, &#34;title&#34;: &#34;WhatsApp&#34;}}"></span>
+                                    <span class="d-none" data-brand-industries="{&#34;3pl_logistic_company&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/3pl_logistic_company/static/description/icon.png&#34;, &#34;title&#34;: &#34;Third-party Logistics&#34;}, &#34;accounting_firm&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/accounting_firm/static/description/icon.png&#34;, &#34;title&#34;: &#34;Accounting Firm&#34;}, &#34;agri_equipment_rental&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/agri_equipment_rental/static/description/icon.png&#34;, &#34;title&#34;: &#34;Agri-Equipment Rental&#34;}, &#34;agriculture_shop&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/agriculture_shop/static/description/icon.png&#34;, &#34;title&#34;: &#34;Agricultural Store&#34;}, &#34;architects&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/architects/static/description/icon.png&#34;, &#34;title&#34;: &#34;Architecture Firm&#34;}, &#34;art_craft&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/art_craft/static/description/icon.png&#34;, &#34;title&#34;: &#34;Arts &amp; Crafts Store&#34;}, &#34;automobile&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/automobile/static/description/icon.png&#34;, &#34;title&#34;: &#34;Automobile Spare Parts&#34;}, &#34;bakery&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/bakery/static/description/icon.png&#34;, &#34;title&#34;: &#34;Bakery&#34;}, &#34;bar_industry&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/bar_industry/static/description/icon.png&#34;, &#34;title&#34;: &#34;Bar &amp; Pub&#34;}, &#34;beauty_parlor&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/beauty_parlor/static/description/icon.png&#34;, &#34;title&#34;: &#34;Beauty Parlor&#34;}, &#34;beverage_distributor&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/beverage_distributor/static/description/icon.png&#34;, &#34;title&#34;: &#34;Beverage Distributor&#34;}, &#34;bike_leasing&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/bike_leasing/static/description/icon.png&#34;, &#34;title&#34;: &#34;Bike Leasing&#34;}, &#34;bike_shop&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/bike_shop/static/description/icon.png&#34;, &#34;title&#34;: &#34;Bike Shop&#34;}, &#34;billboard_rental&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/billboard_rental/static/description/icon.png&#34;, &#34;title&#34;: &#34;Billboard Rental&#34;}, &#34;bookstore&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/bookstore/static/description/icon.png&#34;, &#34;title&#34;: &#34;Bookstore&#34;}, &#34;bowling&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/bowling/static/description/icon.png&#34;, &#34;title&#34;: &#34;Bowling Alleys&#34;}, &#34;campsite&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/campsite/static/description/icon.png&#34;, &#34;title&#34;: &#34;Campsite&#34;}, &#34;candy_shop&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/candy_shop/static/description/icon.png&#34;, &#34;title&#34;: &#34;Candy Shop&#34;}, &#34;carpenter&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/carpenter/static/description/icon.png&#34;, &#34;title&#34;: &#34;Carpenter&#34;}, &#34;catering&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/catering/static/description/icon.png&#34;, &#34;title&#34;: &#34;Catering&#34;}, &#34;certification_organism&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/certification_organism/static/description/icon.png&#34;, &#34;title&#34;: &#34;Audit &amp; Certification&#34;}, &#34;cleaning_services&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/cleaning_services/static/description/icon.png&#34;, &#34;title&#34;: &#34;Cleaning Services&#34;}, &#34;clothing_boutique&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/clothing_boutique/static/description/icon.png&#34;, &#34;title&#34;: &#34;Clothing Store&#34;}, &#34;community_care&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/community_care/static/description/icon.png&#34;, &#34;title&#34;: &#34;Community Care&#34;}, &#34;concert_halls&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/concert_halls/static/description/icon.png&#34;, &#34;title&#34;: &#34;Concert Halls&#34;}, &#34;condominium&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/condominium/static/description/icon.png&#34;, &#34;title&#34;: &#34;Property Owner Association&#34;}, &#34;construction&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/construction/static/description/icon.png&#34;, &#34;title&#34;: &#34;General Contractor&#34;}, &#34;construction_developer&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/construction_developer/static/description/icon.png&#34;, &#34;title&#34;: &#34;Property Developer&#34;}, &#34;corporate_gifts&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/corporate_gifts/static/description/icon.png&#34;, &#34;title&#34;: &#34;Corporate Gifts&#34;}, &#34;cosmetics_store&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/cosmetics_store/static/description/icon.png&#34;, &#34;title&#34;: &#34;Cosmetics Store&#34;}, &#34;coworking&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/coworking/static/description/icon.png&#34;, &#34;title&#34;: &#34;Coworking&#34;}, &#34;custom_furniture&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/custom_furniture/static/description/icon.png&#34;, &#34;title&#34;: &#34;Custom Furniture Production&#34;}, &#34;custom_industrial_equipment&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/custom_industrial_equipment/static/description/icon.png&#34;, &#34;title&#34;: &#34;Custom Industrial Equipment&#34;}, &#34;diy_workshops&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/diy_workshops/static/description/icon.png&#34;, &#34;title&#34;: &#34;DIY Workshops&#34;}, &#34;driving_school&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/driving_school/static/description/icon.png&#34;, &#34;title&#34;: &#34;Driving School&#34;}, &#34;dropshipping&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/dropshipping/static/description/icon.png&#34;, &#34;title&#34;: &#34;Dropshipping&#34;}, &#34;elearning_platform&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/elearning_platform/static/description/icon.png&#34;, &#34;title&#34;: &#34;eLearning Platform&#34;}, &#34;electrician&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/electrician/static/description/icon.png&#34;, &#34;title&#34;: &#34;Electrician&#34;}, &#34;electronic_refurbishment&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/electronic_refurbishment/static/description/icon.png&#34;, &#34;title&#34;: &#34;Electronic Refurbishment&#34;}, &#34;electronic_store&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/electronic_store/static/description/icon.png&#34;, &#34;title&#34;: &#34;Electronic Store&#34;}, &#34;environmental_agency&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/environmental_agency/static/description/icon.png&#34;, &#34;title&#34;: &#34;Environmental Agency&#34;}, &#34;escape_rooms&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/escape_rooms/static/description/icon.png&#34;, &#34;title&#34;: &#34;Escape Rooms&#34;}, &#34;event_management&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/event_management/static/description/icon.png&#34;, &#34;title&#34;: &#34;Event Management&#34;}, &#34;eyewear_shop&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/eyewear_shop/static/description/icon.png&#34;, &#34;title&#34;: &#34;Eyewear Store&#34;}, &#34;fast_food&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/fast_food/static/description/icon.png&#34;, &#34;title&#34;: &#34;Fast Food&#34;}, &#34;fitness&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/fitness/static/description/icon.png&#34;, &#34;title&#34;: &#34;Fitness Center&#34;}, &#34;florist&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/florist/static/description/icon.png&#34;, &#34;title&#34;: &#34;Florist&#34;}, &#34;fmcg_store&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/fmcg_store/static/description/icon.png&#34;, &#34;title&#34;: &#34;Grocery Store&#34;}, &#34;food_distribution&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/food_distribution/static/description/icon.png&#34;, &#34;title&#34;: &#34;Food Distribution&#34;}, &#34;food_trucks&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/food_trucks/static/description/icon.png&#34;, &#34;title&#34;: &#34;Food Trucks&#34;}, &#34;furniture_store&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/furniture_store/static/description/icon.png&#34;, &#34;title&#34;: &#34;Furniture Store&#34;}, &#34;gallery&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/gallery/static/description/icon.png&#34;, &#34;title&#34;: &#34;Gallery&#34;}, &#34;gardening&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/gardening/static/description/icon.png&#34;, &#34;title&#34;: &#34;Gardening&#34;}, &#34;guest_house&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/guest_house/static/description/icon.png&#34;, &#34;title&#34;: &#34;Guest House&#34;}, &#34;guided_tours&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/guided_tours/static/description/icon.png&#34;, &#34;title&#34;: &#34;Guided Tours&#34;}, &#34;hair_salon&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/hair_salon/static/description/icon.png&#34;, &#34;title&#34;: &#34;Hair Salon&#34;}, &#34;handyman&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/handyman/static/description/icon.png&#34;, &#34;title&#34;: &#34;Handyman Services&#34;}, &#34;hardware_shop&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/hardware_shop/static/description/icon.png&#34;, &#34;title&#34;: &#34;Hardware Store&#34;}, &#34;headhunter&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/headhunter/static/description/icon.png&#34;, &#34;title&#34;: &#34;Talent Acquisition&#34;}, &#34;holiday_house&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/holiday_house/static/description/icon.png&#34;, &#34;title&#34;: &#34;Holiday House&#34;}, &#34;hotel&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/hotel/static/description/icon.png&#34;, &#34;title&#34;: &#34;Hotel&#34;}, &#34;hvac_services&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/hvac_services/static/description/icon.png&#34;, &#34;title&#34;: &#34;HVAC Services&#34;}, &#34;industry_lawyer&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/industry_lawyer/static/description/icon.png&#34;, &#34;title&#34;: &#34;Law Firm&#34;}, &#34;industry_real_estate&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/industry_real_estate/static/description/icon.png&#34;, &#34;title&#34;: &#34;Property Management&#34;}, &#34;industry_restaurant&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/industry_restaurant/static/description/icon.png&#34;, &#34;title&#34;: &#34;Restaurant&#34;}, &#34;interior_design&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/interior_design/static/description/icon.png&#34;, &#34;title&#34;: &#34;Interior Design&#34;}, &#34;it_hardware&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/it_hardware/static/description/icon.png&#34;, &#34;title&#34;: &#34;IT Hardware &amp; Support&#34;}, &#34;library&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/library/static/description/icon.png&#34;, &#34;title&#34;: &#34;Library&#34;}, &#34;marketing_agency&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/marketing_agency/static/description/icon.png&#34;, &#34;title&#34;: &#34;Marketing Agency&#34;}, &#34;machine_tool_rental&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/machine_tool_rental/static/description/icon.png&#34;, &#34;title&#34;: &#34;Machine &amp; Tools Rental&#34;}, &#34;members_club&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/members_club/static/description/icon.png&#34;, &#34;title&#34;: &#34;Members Club&#34;}, &#34;mental_therapy&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/mental_therapy/static/description/icon.png&#34;, &#34;title&#34;: &#34;Mental Therapy&#34;}, &#34;metal_fabricator&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/metal_fabricator/static/description/icon.png&#34;, &#34;title&#34;: &#34;Metal Fabricator&#34;}, &#34;micro_brewery&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/micro_brewery/static/description/icon.png&#34;, &#34;title&#34;: &#34;Microbrewery&#34;}, &#34;museum&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/museum/static/description/icon.png&#34;, &#34;title&#34;: &#34;Museum&#34;}, &#34;night_clubs&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/night_clubs/static/description/icon.png&#34;, &#34;title&#34;: &#34;Night Clubs&#34;}, &#34;non_profit_organization&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/non_profit_organization/static/description/icon.png&#34;, &#34;title&#34;: &#34;Nonprofit Organisation&#34;}, &#34;odoo_partner&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/odoo_partner/static/description/icon.png&#34;, &#34;title&#34;: &#34;Odoo Partner&#34;}, &#34;outdoor_activities&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/outdoor_activities/static/description/icon.png&#34;, &#34;title&#34;: &#34;Outdoor Activities&#34;}, &#34;personal_trainer&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/personal_trainer/static/description/icon.png&#34;, &#34;title&#34;: &#34;Personal Trainer&#34;}, &#34;pet_groomer&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/pet_groomer/static/description/icon.png&#34;, &#34;title&#34;: &#34;Pet Groomer&#34;}, &#34;pharmacy_retail&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/pharmacy_retail/static/description/icon.png&#34;, &#34;title&#34;: &#34;Pharmacy&#34;}, &#34;photography&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/photography/static/description/icon.png&#34;, &#34;title&#34;: &#34;Photography&#34;}, &#34;physical_therapy&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/physical_therapy/static/description/icon.png&#34;, &#34;title&#34;: &#34;Physical Therapy&#34;}, &#34;public_institution&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/public_institution/static/description/icon.png&#34;, &#34;title&#34;: &#34;Public Institution&#34;}, &#34;real_estate&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/real_estate/static/description/icon.png&#34;, &#34;title&#34;: &#34;Real Estate Agency&#34;}, &#34;software_reseller&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/software_reseller/static/description/icon.png&#34;, &#34;title&#34;: &#34;Software Reseller&#34;}, &#34;solar_installation&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/solar_installation/static/description/icon.png&#34;, &#34;title&#34;: &#34;Solar Energy Systems&#34;}, &#34;spa_resort&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/spa_resort/static/description/icon.png&#34;, &#34;title&#34;: &#34;Spa Resort&#34;}, &#34;sports_club&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/sports_club/static/description/icon.png&#34;, &#34;title&#34;: &#34;Sports Facilities&#34;}, &#34;student_organization&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/student_organization/static/description/icon.png&#34;, &#34;title&#34;: &#34;Student Organization&#34;}, &#34;summer_camps&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/summer_camps/static/description/icon.png&#34;, &#34;title&#34;: &#34;Summer Camps&#34;}, &#34;surveyor&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/surveyor/static/description/icon.png&#34;, &#34;title&#34;: &#34;Surveying &amp; Mapping&#34;}, &#34;takeaway_restaurant&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/takeaway_restaurant/static/description/icon.png&#34;, &#34;title&#34;: &#34;Takeaway Restaurant&#34;}, &#34;tattoo_shop&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/tattoo_shop/static/description/icon.png&#34;, &#34;title&#34;: &#34;Tattoo Shop&#34;}, &#34;team_sports_club&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/team_sports_club/static/description/icon.png&#34;, &#34;title&#34;: &#34;Team Sports Club&#34;}, &#34;textile_manufacturing&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/textile_manufacturing/static/description/icon.png&#34;, &#34;title&#34;: &#34;Textile Manufacturing&#34;}, &#34;theater&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/theater/static/description/icon.png&#34;, &#34;title&#34;: &#34;Theater&#34;}, &#34;thrift_store&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/thrift_store/static/description/icon.png&#34;, &#34;title&#34;: &#34;Thrift Store&#34;}, &#34;toy_store&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/toy_store/static/description/icon.png&#34;, &#34;title&#34;: &#34;Toy Store&#34;}, &#34;veterinary_clinic&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/veterinary_clinic/static/description/icon.png&#34;, &#34;title&#34;: &#34;Veterinary Clinic&#34;}, &#34;vineyard&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/vineyard/static/description/icon.png&#34;, &#34;title&#34;: &#34;Vineyard&#34;}, &#34;wedding_planner&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/wedding_planner/static/description/icon.png&#34;, &#34;title&#34;: &#34;Wedding Planner&#34;}, &#34;wine_merchant&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/wine_merchant/static/description/icon.png&#34;, &#34;title&#34;: &#34;Wine Shop&#34;}, &#34;yoga_pilates&#34;: {&#34;src_png&#34;: &#34;https://download.odoocdn.com/icons/yoga_pilates/static/description/icon.png&#34;, &#34;title&#34;: &#34;Yoga &amp; Pilates Studio&#34;}}"></span>
+                                    <div class="o_trial_step2_header d-flex align-items-center justify-content-center mb-3 mb-sm-0">
+                                            <img width="40px" class="me-2 bg-white p-2 shadow-sm rounded-1" src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fdownload.odoocdn.com%2Ficons%2Fbar_industry%2Fstatic%2Fdescription%2Ficon.png" alt="Odoo https://download.odoocdn.com/icons/bar_industry/static/description/icon.svgicon" loading="lazy"/>
+                                            <h6 class="mb-0">Bar &amp; Pub</h6>
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-light back-to-choose-app-step">
+                                        Change industry selection
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="subscription-widget-container">
+                <section class="choose-app-step o_trial_step_1 bg-200">
+                    <div class="container-lg">
+                        <div class="row">
+                            <div class="x_wd choose-app-list col-lg-10 offset-lg-1 py-5 o_animate_in_children">
+                            </div>
+                            <div class="choose-app-info-panel col-lg-4 col-xl-3 sticky-bottom d-none">
+                                <div class="sticky-lg-top py-lg-6">
+                                    <div class="bg-100 rounded-1 mx-n3 mx-lg-0 p-3 p-lg-4">
+                                            <div class="openerp_enterprise_multi_trial_message alert alert-info small text-center"></div>
+                                        <button type="button" class="btn btn-lg btn-primary openerp_enterprise_validate_trial w-100 w-sm-auto w-lg-100 d-block mx-auto">Continue</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="fill-info-step o_trial_step_2 bg-200 py-4 d-none">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-10 col-xxl-8">
+                                <form class="oe_start_trial_form o_animate_in_children" role="form" method="post">
+                                    <input type="hidden" name="csrf_token" value="2fc63da13b7d9dff3d5d8a6b98713b57f53b1b81o1827943744"/>
+                                    <input type="hidden" name="grc3_token" value=""/>
+
+                                    <div class="field-name form-floating mb-4">
+                                        <input type="text" pattern="[^\x3C\x3E\x22\x5C]+" name="username" id="username" class="form-control" placeholder="First and Last Name" required="required" autofocus="autofocus" tabindex="1"/>
+                                        <label for="username">First and Last Name</label>
+                                    </div>
+
+                                    <div class="field-company mb-4">
+                                            <div class="form-floating">
+                                                <input type="text" name="company_name" id="company-name" class="form-control" placeholder="Company Name" required="required" tabindex="2" value=""/>
+                                                <label for="company_name">Company Name</label>
+                                            </div>
+                                    </div>
+
+                                    <div class="field-db-name-read-only" style="display: none;">
+                                        <div class="mb-4">
+                                            <i class="oi text-danger" data-bs-toggle="popover" data-bs-content="The domain name will be different from the one you asked" data-bs-trigger="hover focus" data-bs-placement="left" data-icon="warning"></i>
+                                            <span id="db-name-read-only"></span><span id="db-name-suffix" class="text-danger fw-bold"></span><b>.odoo.com</b>
+                                            <a href="#" id="edit-db-name" class="bg-white rounded-1 ms-2 p-2">
+                                                <i class="oi oi-fw oi-filled text-o-color-1" data-icon="edit"></i>
+                                                
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <div class="db-name-section d-none">
+                                        <div class="field-db-name input-group mb-4">
+                                            <div class="form-floating">
+                                                <input type="text" name="db_name" id="db-name" class="form-control" placeholder="Domain"/>
+                                                <label for="db_name">Domain</label>
+                                            </div>
+                                            <div class="input-group-text border-top-0 border-end-0 px-4"><b>.odoo.com</b><span id="availability-status" class="ms-2"><i class="oi text-danger" data-bs-toggle="popover" data-bs-content="This domain is unavailable." data-bs-trigger="hover focus" data-bs-placement="right" data-icon="warning"></i></span></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="field-email form-floating mb-4">
+                                                <input type="text" name="email" id="email" class="form-control" placeholder="Email" required="required" tabindex="3"/>
+                                                <label for="email">Email</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="field-phone form-floating mb-4">
+                                                <input type="tel" name="phone" id="phone" class="form-control" placeholder="Phone Number" required="required" tabindex="4" value="+1"/>
+                                                <label for="phone">Phone Number</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="field-country form-floating mb-4">
+                                                <select name="country_id" class="form-select" id="country-id" required="required" tabindex="5">
+                                                        <option value="3" data-code="AF">
+                                                            Afghanistan
+                                                        </option>
+                                                        <option value="6" data-code="AL">
+                                                            Albania
+                                                        </option>
+                                                        <option value="61" data-code="DZ">
+                                                            Algeria
+                                                        </option>
+                                                        <option value="12" data-code="AS">
+                                                            American Samoa
+                                                        </option>
+                                                        <option value="1" data-code="AD">
+                                                            Andorra
+                                                        </option>
+                                                        <option value="9" data-code="AO">
+                                                            Angola
+                                                        </option>
+                                                        <option value="5" data-code="AI">
+                                                            Anguilla
+                                                        </option>
+                                                        <option value="10" data-code="AQ">
+                                                            Antarctica
+                                                        </option>
+                                                        <option value="4" data-code="AG">
+                                                            Antigua and Barbuda
+                                                        </option>
+                                                        <option value="11" data-code="AR">
+                                                            Argentina
+                                                        </option>
+                                                        <option value="7" data-code="AM">
+                                                            Armenia
+                                                        </option>
+                                                        <option value="15" data-code="AW">
+                                                            Aruba
+                                                        </option>
+                                                        <option value="14" data-code="AU">
+                                                            Australia
+                                                        </option>
+                                                        <option value="13" data-code="AT">
+                                                            Austria
+                                                        </option>
+                                                        <option value="16" data-code="AZ">
+                                                            Azerbaijan
+                                                        </option>
+                                                        <option value="30" data-code="BS">
+                                                            Bahamas
+                                                        </option>
+                                                        <option value="23" data-code="BH">
+                                                            Bahrain
+                                                        </option>
+                                                        <option value="19" data-code="BD">
+                                                            Bangladesh
+                                                        </option>
+                                                        <option value="18" data-code="BB">
+                                                            Barbados
+                                                        </option>
+                                                        <option value="34" data-code="BY">
+                                                            Belarus
+                                                        </option>
+                                                        <option value="20" data-code="BE">
+                                                            Belgium
+                                                        </option>
+                                                        <option value="35" data-code="BZ">
+                                                            Belize
+                                                        </option>
+                                                        <option value="25" data-code="BJ">
+                                                            Benin
+                                                        </option>
+                                                        <option value="26" data-code="BM">
+                                                            Bermuda
+                                                        </option>
+                                                        <option value="31" data-code="BT">
+                                                            Bhutan
+                                                        </option>
+                                                        <option value="28" data-code="BO">
+                                                            Bolivia
+                                                        </option>
+                                                        <option value="251" data-code="BQ">
+                                                            Bonaire, Sint Eustatius and Saba
+                                                        </option>
+                                                        <option value="17" data-code="BA">
+                                                            Bosnia and Herzegovina
+                                                        </option>
+                                                        <option value="33" data-code="BW">
+                                                            Botswana
+                                                        </option>
+                                                        <option value="32" data-code="BV">
+                                                            Bouvet Island
+                                                        </option>
+                                                        <option value="29" data-code="BR">
+                                                            Brazil
+                                                        </option>
+                                                        <option value="102" data-code="IO">
+                                                            British Indian Ocean Territory
+                                                        </option>
+                                                        <option value="27" data-code="BN">
+                                                            Brunei Darussalam
+                                                        </option>
+                                                        <option value="22" data-code="BG">
+                                                            Bulgaria
+                                                        </option>
+                                                        <option value="21" data-code="BF">
+                                                            Burkina Faso
+                                                        </option>
+                                                        <option value="24" data-code="BI">
+                                                            Burundi
+                                                        </option>
+                                                        <option value="112" data-code="KH">
+                                                            Cambodia
+                                                        </option>
+                                                        <option value="45" data-code="CM">
+                                                            Cameroon
+                                                        </option>
+                                                        <option value="36" data-code="CA">
+                                                            Canada
+                                                        </option>
+                                                        <option value="52" data-code="CV">
+                                                            Cape Verde
+                                                        </option>
+                                                        <option value="119" data-code="KY">
+                                                            Cayman Islands
+                                                        </option>
+                                                        <option value="38" data-code="CF">
+                                                            Central African Republic
+                                                        </option>
+                                                        <option value="205" data-code="TD">
+                                                            Chad
+                                                        </option>
+                                                        <option value="44" data-code="CL">
+                                                            Chile
+                                                        </option>
+                                                        <option value="46" data-code="CN">
+                                                            China
+                                                        </option>
+                                                        <option value="53" data-code="CX">
+                                                            Christmas Island
+                                                        </option>
+                                                        <option value="37" data-code="CC">
+                                                            Cocos (Keeling) Islands
+                                                        </option>
+                                                        <option value="47" data-code="CO">
+                                                            Colombia
+                                                        </option>
+                                                        <option value="114" data-code="KM">
+                                                            Comoros
+                                                        </option>
+                                                        <option value="40" data-code="CG">
+                                                            Congo
+                                                        </option>
+                                                        <option value="43" data-code="CK">
+                                                            Cook Islands
+                                                        </option>
+                                                        <option value="48" data-code="CR">
+                                                            Costa Rica
+                                                        </option>
+                                                        <option value="95" data-code="HR">
+                                                            Croatia
+                                                        </option>
+                                                        <option value="51" data-code="CU">
+                                                            Cuba
+                                                        </option>
+                                                        <option value="252" data-code="CW">
+                                                            Curaçao
+                                                        </option>
+                                                        <option value="54" data-code="CY">
+                                                            Cyprus
+                                                        </option>
+                                                        <option value="55" data-code="CZ">
+                                                            Czech Republic
+                                                        </option>
+                                                        <option value="42" data-code="CI">
+                                                            Côte d&#39;Ivoire
+                                                        </option>
+                                                        <option value="39" data-code="CD">
+                                                            Democratic Republic of the Congo
+                                                        </option>
+                                                        <option value="58" data-code="DK">
+                                                            Denmark
+                                                        </option>
+                                                        <option value="57" data-code="DJ">
+                                                            Djibouti
+                                                        </option>
+                                                        <option value="59" data-code="DM">
+                                                            Dominica
+                                                        </option>
+                                                        <option value="60" data-code="DO">
+                                                            Dominican Republic
+                                                        </option>
+                                                        <option value="214" data-code="TP">
+                                                            East Timor
+                                                        </option>
+                                                        <option value="62" data-code="EC">
+                                                            Ecuador
+                                                        </option>
+                                                        <option value="64" data-code="EG">
+                                                            Egypt
+                                                        </option>
+                                                        <option value="201" data-code="SV">
+                                                            El Salvador
+                                                        </option>
+                                                        <option value="85" data-code="GQ">
+                                                            Equatorial Guinea
+                                                        </option>
+                                                        <option value="66" data-code="ER">
+                                                            Eritrea
+                                                        </option>
+                                                        <option value="63" data-code="EE">
+                                                            Estonia
+                                                        </option>
+                                                        <option value="203" data-code="SZ">
+                                                            Eswatini
+                                                        </option>
+                                                        <option value="68" data-code="ET">
+                                                            Ethiopia
+                                                        </option>
+                                                        <option value="71" data-code="FK">
+                                                            Falkland Islands
+                                                        </option>
+                                                        <option value="73" data-code="FO">
+                                                            Faroe Islands
+                                                        </option>
+                                                        <option value="70" data-code="FJ">
+                                                            Fiji
+                                                        </option>
+                                                        <option value="69" data-code="FI">
+                                                            Finland
+                                                        </option>
+                                                        <option value="74" data-code="FR">
+                                                            France
+                                                        </option>
+                                                        <option value="78" data-code="GF">
+                                                            French Guiana
+                                                        </option>
+                                                        <option value="169" data-code="PF">
+                                                            French Polynesia
+                                                        </option>
+                                                        <option value="206" data-code="TF">
+                                                            French Southern Territories
+                                                        </option>
+                                                        <option value="75" data-code="GA">
+                                                            Gabon
+                                                        </option>
+                                                        <option value="82" data-code="GM">
+                                                            Gambia
+                                                        </option>
+                                                        <option value="77" data-code="GE">
+                                                            Georgia
+                                                        </option>
+                                                        <option value="56" data-code="DE">
+                                                            Germany
+                                                        </option>
+                                                        <option value="79" data-code="GH">
+                                                            Ghana
+                                                        </option>
+                                                        <option value="80" data-code="GI">
+                                                            Gibraltar
+                                                        </option>
+                                                        <option value="86" data-code="GR">
+                                                            Greece
+                                                        </option>
+                                                        <option value="81" data-code="GL">
+                                                            Greenland
+                                                        </option>
+                                                        <option value="76" data-code="GD">
+                                                            Grenada
+                                                        </option>
+                                                        <option value="84" data-code="GP">
+                                                            Guadeloupe
+                                                        </option>
+                                                        <option value="89" data-code="GU">
+                                                            Guam
+                                                        </option>
+                                                        <option value="88" data-code="GT">
+                                                            Guatemala
+                                                        </option>
+                                                        <option value="253" data-code="GG">
+                                                            Guernsey
+                                                        </option>
+                                                        <option value="83" data-code="GN">
+                                                            Guinea
+                                                        </option>
+                                                        <option value="90" data-code="GW">
+                                                            Guinea Bissau
+                                                        </option>
+                                                        <option value="91" data-code="GY">
+                                                            Guyana
+                                                        </option>
+                                                        <option value="96" data-code="HT">
+                                                            Haiti
+                                                        </option>
+                                                        <option value="93" data-code="HM">
+                                                            Heard Island and McDonald Islands
+                                                        </option>
+                                                        <option value="227" data-code="VA">
+                                                            Holy See (Vatican City State)
+                                                        </option>
+                                                        <option value="94" data-code="HN">
+                                                            Honduras
+                                                        </option>
+                                                        <option value="92" data-code="HK">
+                                                            Hong Kong
+                                                        </option>
+                                                        <option value="97" data-code="HU">
+                                                            Hungary
+                                                        </option>
+                                                        <option value="105" data-code="IS">
+                                                            Iceland
+                                                        </option>
+                                                        <option value="101" data-code="IN">
+                                                            India
+                                                        </option>
+                                                        <option value="98" data-code="ID">
+                                                            Indonesia
+                                                        </option>
+                                                        <option value="104" data-code="IR">
+                                                            Iran
+                                                        </option>
+                                                        <option value="103" data-code="IQ">
+                                                            Iraq
+                                                        </option>
+                                                        <option value="99" data-code="IE">
+                                                            Ireland
+                                                        </option>
+                                                        <option value="254" data-code="IM">
+                                                            Isle of Man
+                                                        </option>
+                                                        <option value="100" data-code="IL">
+                                                            Israel
+                                                        </option>
+                                                        <option value="106" data-code="IT">
+                                                            Italy
+                                                        </option>
+                                                        <option value="107" data-code="JM">
+                                                            Jamaica
+                                                        </option>
+                                                        <option value="109" data-code="JP">
+                                                            Japan
+                                                        </option>
+                                                        <option value="255" data-code="JE">
+                                                            Jersey
+                                                        </option>
+                                                        <option value="108" data-code="JO">
+                                                            Jordan
+                                                        </option>
+                                                        <option value="120" data-code="KZ">
+                                                            Kazakhstan
+                                                        </option>
+                                                        <option value="110" data-code="KE">
+                                                            Kenya
+                                                        </option>
+                                                        <option value="113" data-code="KI">
+                                                            Kiribati
+                                                        </option>
+                                                        <option value="315" data-code="XK">
+                                                            Kosovo
+                                                        </option>
+                                                        <option value="118" data-code="KW">
+                                                            Kuwait
+                                                        </option>
+                                                        <option value="111" data-code="KG">
+                                                            Kyrgyzstan
+                                                        </option>
+                                                        <option value="121" data-code="LA">
+                                                            Laos
+                                                        </option>
+                                                        <option value="130" data-code="LV">
+                                                            Latvia
+                                                        </option>
+                                                        <option value="122" data-code="LB">
+                                                            Lebanon
+                                                        </option>
+                                                        <option value="127" data-code="LS">
+                                                            Lesotho
+                                                        </option>
+                                                        <option value="126" data-code="LR">
+                                                            Liberia
+                                                        </option>
+                                                        <option value="131" data-code="LY">
+                                                            Libya
+                                                        </option>
+                                                        <option value="124" data-code="LI">
+                                                            Liechtenstein
+                                                        </option>
+                                                        <option value="128" data-code="LT">
+                                                            Lithuania
+                                                        </option>
+                                                        <option value="129" data-code="LU">
+                                                            Luxembourg
+                                                        </option>
+                                                        <option value="141" data-code="MO">
+                                                            Macau
+                                                        </option>
+                                                        <option value="135" data-code="MG">
+                                                            Madagascar
+                                                        </option>
+                                                        <option value="149" data-code="MW">
+                                                            Malawi
+                                                        </option>
+                                                        <option value="151" data-code="MY">
+                                                            Malaysia
+                                                        </option>
+                                                        <option value="148" data-code="MV">
+                                                            Maldives
+                                                        </option>
+                                                        <option value="138" data-code="ML">
+                                                            Mali
+                                                        </option>
+                                                        <option value="146" data-code="MT">
+                                                            Malta
+                                                        </option>
+                                                        <option value="136" data-code="MH">
+                                                            Marshall Islands
+                                                        </option>
+                                                        <option value="143" data-code="MQ">
+                                                            Martinique
+                                                        </option>
+                                                        <option value="144" data-code="MR">
+                                                            Mauritania
+                                                        </option>
+                                                        <option value="147" data-code="MU">
+                                                            Mauritius
+                                                        </option>
+                                                        <option value="237" data-code="YT">
+                                                            Mayotte
+                                                        </option>
+                                                        <option value="150" data-code="MX">
+                                                            Mexico
+                                                        </option>
+                                                        <option value="72" data-code="FM">
+                                                            Micronesia
+                                                        </option>
+                                                        <option value="133" data-code="MC">
+                                                            Monaco
+                                                        </option>
+                                                        <option value="140" data-code="MN">
+                                                            Mongolia
+                                                        </option>
+                                                        <option value="50" data-code="ME">
+                                                            Montenegro
+                                                        </option>
+                                                        <option value="145" data-code="MS">
+                                                            Montserrat
+                                                        </option>
+                                                        <option value="132" data-code="MA">
+                                                            Morocco
+                                                        </option>
+                                                        <option value="152" data-code="MZ">
+                                                            Mozambique
+                                                        </option>
+                                                        <option value="139" data-code="MM">
+                                                            Myanmar
+                                                        </option>
+                                                        <option value="153" data-code="NA">
+                                                            Namibia
+                                                        </option>
+                                                        <option value="162" data-code="NR">
+                                                            Nauru
+                                                        </option>
+                                                        <option value="161" data-code="NP">
+                                                            Nepal
+                                                        </option>
+                                                        <option value="159" data-code="NL">
+                                                            Netherlands
+                                                        </option>
+                                                        <option value="8" data-code="AN">
+                                                            Netherlands Antilles
+                                                        </option>
+                                                        <option value="163" data-code="NT">
+                                                            Neutral Zone
+                                                        </option>
+                                                        <option value="154" data-code="NC">
+                                                            New Caledonia
+                                                        </option>
+                                                        <option value="165" data-code="NZ">
+                                                            New Zealand
+                                                        </option>
+                                                        <option value="158" data-code="NI">
+                                                            Nicaragua
+                                                        </option>
+                                                        <option value="155" data-code="NE">
+                                                            Niger
+                                                        </option>
+                                                        <option value="157" data-code="NG">
+                                                            Nigeria
+                                                        </option>
+                                                        <option value="164" data-code="NU">
+                                                            Niue
+                                                        </option>
+                                                        <option value="156" data-code="NF">
+                                                            Norfolk Island
+                                                        </option>
+                                                        <option value="116" data-code="KP">
+                                                            North Korea
+                                                        </option>
+                                                        <option value="137" data-code="MK">
+                                                            North Macedonia
+                                                        </option>
+                                                        <option value="332" data-code="XI">
+                                                            Northern Ireland
+                                                        </option>
+                                                        <option value="142" data-code="MP">
+                                                            Northern Mariana Islands
+                                                        </option>
+                                                        <option value="160" data-code="NO">
+                                                            Norway
+                                                        </option>
+                                                        <option value="166" data-code="OM">
+                                                            Oman
+                                                        </option>
+                                                        <option value="172" data-code="PK">
+                                                            Pakistan
+                                                        </option>
+                                                        <option value="178" data-code="PW">
+                                                            Palau
+                                                        </option>
+                                                        <option value="167" data-code="PA">
+                                                            Panama
+                                                        </option>
+                                                        <option value="170" data-code="PG">
+                                                            Papua New Guinea
+                                                        </option>
+                                                        <option value="179" data-code="PY">
+                                                            Paraguay
+                                                        </option>
+                                                        <option value="168" data-code="PE">
+                                                            Peru
+                                                        </option>
+                                                        <option value="171" data-code="PH">
+                                                            Philippines
+                                                        </option>
+                                                        <option value="175" data-code="PN">
+                                                            Pitcairn Islands
+                                                        </option>
+                                                        <option value="173" data-code="PL">
+                                                            Poland
+                                                        </option>
+                                                        <option value="177" data-code="PT">
+                                                            Portugal
+                                                        </option>
+                                                        <option value="176" data-code="PR">
+                                                            Puerto Rico
+                                                        </option>
+                                                        <option value="180" data-code="QA">
+                                                            Qatar
+                                                        </option>
+                                                        <option value="134" data-code="MD">
+                                                            Republic of Moldova
+                                                        </option>
+                                                        <option value="182" data-code="RO">
+                                                            Romania
+                                                        </option>
+                                                        <option value="183" data-code="RU">
+                                                            Russian Federation
+                                                        </option>
+                                                        <option value="184" data-code="RW">
+                                                            Rwanda
+                                                        </option>
+                                                        <option value="181" data-code="RE">
+                                                            Réunion
+                                                        </option>
+                                                        <option value="87" data-code="GS">
+                                                            S. Georgia &amp; S. Sandwich Isls.
+                                                        </option>
+                                                        <option value="250" data-code="BL">
+                                                            Saint Barthélémy
+                                                        </option>
+                                                        <option value="191" data-code="SH">
+                                                            Saint Helena, Ascension and Tristan da Cunha
+                                                        </option>
+                                                        <option value="115" data-code="KN">
+                                                            Saint Kitts and Nevis
+                                                        </option>
+                                                        <option value="123" data-code="LC">
+                                                            Saint Lucia
+                                                        </option>
+                                                        <option value="256" data-code="MF">
+                                                            Saint Martin (French part)
+                                                        </option>
+                                                        <option value="174" data-code="PM">
+                                                            Saint Pierre and Miquelon
+                                                        </option>
+                                                        <option value="228" data-code="VC">
+                                                            Saint Vincent and the Grenadines
+                                                        </option>
+                                                        <option value="235" data-code="WS">
+                                                            Samoa
+                                                        </option>
+                                                        <option value="196" data-code="SM">
+                                                            San Marino
+                                                        </option>
+                                                        <option value="185" data-code="SA">
+                                                            Saudi Arabia
+                                                        </option>
+                                                        <option value="197" data-code="SN">
+                                                            Senegal
+                                                        </option>
+                                                        <option value="49" data-code="RS">
+                                                            Serbia
+                                                        </option>
+                                                        <option value="187" data-code="SC">
+                                                            Seychelles
+                                                        </option>
+                                                        <option value="195" data-code="SL">
+                                                            Sierra Leone
+                                                        </option>
+                                                        <option value="190" data-code="SG">
+                                                            Singapore
+                                                        </option>
+                                                        <option value="259" data-code="SX">
+                                                            Sint Maarten (Dutch part)
+                                                        </option>
+                                                        <option value="194" data-code="SK">
+                                                            Slovakia
+                                                        </option>
+                                                        <option value="192" data-code="SI">
+                                                            Slovenia
+                                                        </option>
+                                                        <option value="186" data-code="SB">
+                                                            Solomon Islands
+                                                        </option>
+                                                        <option value="198" data-code="SO">
+                                                            Somalia
+                                                        </option>
+                                                        <option value="318" data-code="XS">
+                                                            Somaliland
+                                                        </option>
+                                                        <option value="239" data-code="ZA">
+                                                            South Africa
+                                                        </option>
+                                                        <option value="117" data-code="KR">
+                                                            South Korea
+                                                        </option>
+                                                        <option value="258" data-code="SS">
+                                                            South Sudan
+                                                        </option>
+                                                        <option value="67" data-code="ES">
+                                                            Spain
+                                                        </option>
+                                                        <option value="125" data-code="LK">
+                                                            Sri Lanka
+                                                        </option>
+                                                        <option value="257" data-code="PS">
+                                                            State of Palestine
+                                                        </option>
+                                                        <option value="188" data-code="SD">
+                                                            Sudan
+                                                        </option>
+                                                        <option value="199" data-code="SR">
+                                                            Suriname
+                                                        </option>
+                                                        <option value="193" data-code="SJ">
+                                                            Svalbard and Jan Mayen Islands
+                                                        </option>
+                                                        <option value="189" data-code="SE">
+                                                            Sweden
+                                                        </option>
+                                                        <option value="41" data-code="CH">
+                                                            Switzerland
+                                                        </option>
+                                                        <option value="202" data-code="SY">
+                                                            Syria
+                                                        </option>
+                                                        <option value="200" data-code="ST">
+                                                            São Tomé and Príncipe
+                                                        </option>
+                                                        <option value="218" data-code="TW">
+                                                            Taiwan
+                                                        </option>
+                                                        <option value="209" data-code="TJ">
+                                                            Tajikistan
+                                                        </option>
+                                                        <option value="219" data-code="TZ">
+                                                            Tanzania
+                                                        </option>
+                                                        <option value="208" data-code="TH">
+                                                            Thailand
+                                                        </option>
+                                                        <option value="308" data-code="TL">
+                                                            Timor-Leste
+                                                        </option>
+                                                        <option value="207" data-code="TG">
+                                                            Togo
+                                                        </option>
+                                                        <option value="210" data-code="TK">
+                                                            Tokelau
+                                                        </option>
+                                                        <option value="213" data-code="TO">
+                                                            Tonga
+                                                        </option>
+                                                        <option value="216" data-code="TT">
+                                                            Trinidad and Tobago
+                                                        </option>
+                                                        <option value="212" data-code="TN">
+                                                            Tunisia
+                                                        </option>
+                                                        <option value="211" data-code="TM">
+                                                            Turkmenistan
+                                                        </option>
+                                                        <option value="204" data-code="TC">
+                                                            Turks and Caicos Islands
+                                                        </option>
+                                                        <option value="217" data-code="TV">
+                                                            Tuvalu
+                                                        </option>
+                                                        <option value="215" data-code="TR">
+                                                            Türkiye
+                                                        </option>
+                                                        <option value="223" data-code="UM">
+                                                            USA Minor Outlying Islands
+                                                        </option>
+                                                        <option value="221" data-code="UG">
+                                                            Uganda
+                                                        </option>
+                                                        <option value="220" data-code="UA">
+                                                            Ukraine
+                                                        </option>
+                                                        <option value="2" data-code="AE">
+                                                            United Arab Emirates
+                                                        </option>
+                                                        <option value="222" data-code="GB">
+                                                            United Kingdom
+                                                        </option>
+                                                        <option value="224" data-code="US" selected="selected">
+                                                            United States
+                                                        </option>
+                                                        <option value="225" data-code="UY">
+                                                            Uruguay
+                                                        </option>
+                                                        <option value="226" data-code="UZ">
+                                                            Uzbekistan
+                                                        </option>
+                                                        <option value="233" data-code="VU">
+                                                            Vanuatu
+                                                        </option>
+                                                        <option value="229" data-code="VE">
+                                                            Venezuela
+                                                        </option>
+                                                        <option value="232" data-code="VN">
+                                                            Vietnam
+                                                        </option>
+                                                        <option value="230" data-code="VG">
+                                                            Virgin Islands (British)
+                                                        </option>
+                                                        <option value="231" data-code="VI">
+                                                            Virgin Islands (USA)
+                                                        </option>
+                                                        <option value="234" data-code="WF">
+                                                            Wallis and Futuna
+                                                        </option>
+                                                        <option value="65" data-code="EH">
+                                                            Western Sahara
+                                                        </option>
+                                                        <option value="236" data-code="YE">
+                                                            Yemen
+                                                        </option>
+                                                        <option value="240" data-code="ZM">
+                                                            Zambia
+                                                        </option>
+                                                        <option value="242" data-code="ZW">
+                                                            Zimbabwe
+                                                        </option>
+                                                        <option value="249" data-code="AX">
+                                                            Åland Islands
+                                                        </option>
+                                                </select>
+                                                <label for="country_id">Country</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="field-languages form-floating mb-4">
+                                                <select name="lang" class="form-select" required="required" tabindex="6">
+                                                        <option value="ar_001">العربية</option>
+                                                        <option value="ca_ES">Català</option>
+                                                        <option value="cs_CZ">Čeština</option>
+                                                        <option value="da_DK">Dansk</option>
+                                                        <option value="de_DE">Deutsch</option>
+                                                        <option selected="selected" value="en_US">English</option>
+                                                        <option value="es_ES">Español</option>
+                                                        <option value="es_419">Español (América Latina)</option>
+                                                        <option value="et_EE">Eesti keel</option>
+                                                        <option value="fi_FI">Suomi</option>
+                                                        <option value="fr_FR">Français</option>
+                                                        <option value="he_IL">עברית</option>
+                                                        <option value="id_ID">Bahasa Indonesia</option>
+                                                        <option value="it_IT">Italiano</option>
+                                                        <option value="ja_JP">日本語</option>
+                                                        <option value="ko_KR">한국어</option>
+                                                        <option value="nl_NL">Nederlands</option>
+                                                        <option value="pl_PL">Polski</option>
+                                                        <option value="pt_BR">Português (BR)</option>
+                                                        <option value="ru_RU">Русский</option>
+                                                        <option value="ro_RO">română</option>
+                                                        <option value="sl_SI">slovenščina</option>
+                                                        <option value="sv_SE">Svenska</option>
+                                                        <option value="th_TH">ภาษาไทย</option>
+                                                        <option value="tr_TR">Türkçe</option>
+                                                        <option value="uk_UA">українська</option>
+                                                        <option value="vi_VN">Tiếng Việt</option>
+                                                        <option value="zh_CN">简体中文</option>
+                                                        <option value="zh_TW">繁體中文</option>
+                                                </select>
+                                                <label for="language">Language</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="field-company-size form-floating mb-4">
+                                                <select name="company_size" class="form-select" required="required" tabindex="7">
+                                                    <option value="1-5" selected="selected">1 - 5 employees</option>
+                                                    <option value="5-20">5 - 20 employees</option>
+                                                    <option value="20-50">20 - 50 employees</option>
+                                                    <option value="50-250">50 - 250 employees</option>
+                                                    <option value="250-over">> 250 employees</option>
+                                                </select>
+                                                <label for="company_size">Company size</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-floating mb-4" name="primary_interest_from_container">
+                                                <select name="plan" class="form-select" id="plan" required="required" tabindex="8">
+                                                    <option value="plan_to_use" selected="selected">Use it in my company</option>
+                                                    <option value="plan_to_sell">Offer Odoo services to other companies</option>
+                                                    <option value="plan_to_test_student">I am a student</option>
+                                                    <option value="plan_to_test_teacher">I am a teacher</option>
+                                                </select>
+                                                <label for="plan">Primary Interest</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-lg-12">
+                                        <div class="form-check d-flex shadow-sm rounded-1 bg-white mb-4 p-3">
+                                            <input class="form-check-input border-dark ms-0 me-2" type="checkbox" name="industry_demo" id="industry_demo" tabindex="8"/>
+                                            <label class="form-check-label" for="industry_demo">Load demo data to test the industry's features with sample records.</label>
+                                        </div>
+                                    </div>
+
+                                    <input type="hidden" name="cuuid" value=""/>
+                                    <input type="hidden" name="selected_app" id="selected-app" value="bar_industry"/>
+                                    <input type="hidden" name="hosting" id="hosting"/>
+                                    <input type="hidden" name="version" id="version"/>
+                                    <input type="hidden" name="template"/>
+                                    <input type="hidden" name="verification" id="verification"/>
+                                    <input type="hidden" name="lts"/>
+                                    <input type="hidden" name="ws_params"/>
+                                    <input type="hidden" name="industry" id="industry" value="True"/>
+                                    <input type="hidden" id="verification_otp" name="verification_otp" value="" autocomplete="off"/>
+
+                                    <div class="small text-center mb-4" role="alert">
+                                        By clicking on <b>Start Now</b>, you accept our <a href="http://127.0.0.1:8069/terms" class="text-decoration-underline" target="_blank">Subscription Agreement</a> and <a href="http://127.0.0.1:8069/privacy" class="text-decoration-underline" target="_blank">Privacy Policy</a>
+                                    </div>
+                                    <div class="o_trial_step_2_button text-center">
+                                        <button type="submit" value="Start Now" class="btn btn-lg btn-primary">Start Now</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <script type="text/javascript">
+                const userTZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                // set tz on sld domain to have the tz available during trial authentication
+                document.cookie = `tz=${userTZ};domain=.odoo.com;path=/`;
+            </script>
+
+        <div class="modal" id="smsModal" tabindex="-1" aria-labelledby="smsModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="smsModalLabel">Enter 6 digit code</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <p class="mb-2">SMS sent to <span class="otpPhone"></span></p>
+                <form id="tokenForm" action="#">
+                  <div class="mb-3">
+                    <input type="text" class="form-control" id="otpInput" placeholder="Enter code" required="required" autocomplete="off"/>
+                    <div class="text-danger mt-1" id="errorText" style="display: none;">Token is invalid...</div>
+                  </div>
+                  <button type="submit" id="btnSubmitOtp" class="btn btn-primary w-100" disabled="">Validate</button>
+                  <div class="mt-3 whatsapp_fallback">
+                    Didn't get the SMS?
+                    <a href="#" class="mt-5 w-100" id="otpSendWhatsapp">Try WhatsApp instead <i class="oi text-sucess" data-icon="oi_whatsapp"></i></a>
+                  </div>
+                  <div class="mt-3 whatsapp_error alert-error" style="display:none"></div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+        
+        <div id="o_shared_blocks" class="oe_unremovable"></div>
+                </main>
+
+
+        </div>
+  
+        
+        
+        
+    
+        
+        
+        
+        
+        
+        
+        
+        
+         
+        
+        
+         
+
+
+         
+      
+      
+          
+            <div id="o_live_modal" class="modal fade" tabindex="-1" role="dialog" contentEditable="false">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="mb-0"><b>Odoo Experience</b> on YouTube</h4>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p class="text-black">
+                                <b>1.</b> Use the live chat to ask your questions.<br/>
+                                <b>2.</b> The operator answers within a few minutes.
+                            </p>
+                            <div class="bg-200 py-3">
+                                <img src="http://127.0.0.1:8069/mirror-asset?u=https%3A%2F%2Fodoocdn.com%2Fopenerp_website%2Fstatic%2Fsrc%2Fimg%2F2016%2Flive-support%2Finfo.gif" class="img img-fluid" alt="Live support on Youtube" loading="lazy"/>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <a class="btn btn-primary btn-lg" target="_blank" href="http://127.0.0.1:8069/event/odoo-experience-2026-9099/track">Watch now<i class="oi oi-1x ms-1" data-icon="east"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+        <script defer="defer" type="text/javascript" src="http://127.0.0.1:8069/odoo_com_my/static/src/js/live_support.js"></script></body>
+</html>

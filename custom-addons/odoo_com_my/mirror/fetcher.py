@@ -179,25 +179,108 @@ def read_odoo_com_cookie_header() -> str:
 
 
 _LIVECHAT_SHIM = "/odoo_com_my/static/src/js/livechat_cors_shim.js"
+_LIVE_SUPPORT = "/odoo_com_my/static/src/js/live_support.js"
+
+
+_LIVECHAT_SERVER_RE = re.compile(
+    r"(serverUrl\s*:\s*[\"'])(?:https://www\.odoo\.com|https://odoo\.com)([\"'])",
+    re.IGNORECASE,
+)
+_LIVECHAT_CHANNEL_RE = re.compile(
+    r"(livechatData[\"']?\s*:\s*\{[^}]*?[\"']?channel_id[\"']?\s*:\s*)\d+",
+    re.IGNORECASE | re.DOTALL,
+)
+_LIVECHAT_CANLOAD_RE = re.compile(
+    r"(can_load_livechat\s*:\s*)true", re.IGNORECASE
+)
+
+
+def _rewrite_livechat_local(html: str, base: str) -> str:
+    """Point mirrored odoo.com live chat at this local Odoo server."""
+    local_base = base.rstrip("/")
+    html = _LIVECHAT_SERVER_RE.sub(
+        lambda match: match.group(1) + local_base + match.group(2), html
+    )
+    # The mirrored page ships odoo.com's channel id; the local
+    # im_livechat.im_livechat_channel_data "Support" channel is id 1.
+    html = _LIVECHAT_CHANNEL_RE.sub(lambda match: match.group(1) + "1", html, count=1)
+    # This clone ships its own self-contained live support widget
+    # (live_support.js). Keep odoo.com's native livechat bundle from starting
+    # a second session against the local mail routes; it used to log
+    # /mail/data 404s and could remove its own button after a moment.
+    html = _LIVECHAT_CANLOAD_RE.sub(
+        lambda match: match.group(1) + "false", html, count=1
+    )
+    return html
+
+
+# Minimal local livechat session info for custom/standalone Odoo pages that
+# do not use website_livechat's im_livechat.loader. The full page-specific
+# options from website_livechat/im_livechat win if already present.
+_LIVECHAT_BOOTSTRAP = """
+<script>
+(function () {
+    window.odoo = window.odoo || {};
+    window.odoo.__session_info__ = window.odoo.__session_info__ || {};
+    var info = window.odoo.__session_info__;
+    info.livechatData = info.livechatData || {};
+    info.livechatData.can_load_livechat = false;
+    info.livechatData.serverUrl = location.origin;
+    info.livechatData.channel_id = 1;
+    info.livechatData.options = info.livechatData.options || {};
+    info.livechatData.options.channel_id = 1;
+    info.livechatData.options.button_text = info.livechatData.options.button_text || "Chat with a human!";
+    info.livechatData.options.default_message = info.livechatData.options.default_message || "Welcome to Odoo. How can I help you today?";
+    info.livechatData.options.channel_name = info.livechatData.options.channel_name || "Odoo Support";
+    info.livechatData.options.review_link = false;
+    info.livechatData.options.default_username = info.livechatData.options.default_username || "Visitor";
+})();
+</script>
+"""
 
 
 def _inject_livechat_shim(html: str, base: str) -> str:
-    """Use odoo.com CORS live chat routes when mirrored pages run on localhost."""
+    """Use the local Odoo im_livechat server on EVERY mirrored/custom page."""
+    local_base = base.rstrip("/")
     if "livechatData" not in html or "can_load_livechat" not in html:
-        return html
-    if "livechat_cors_shim" in html:
-        return html
-    tag = (
-        f'<script type="text/javascript" src="{base.rstrip("/")}{_LIVECHAT_SHIM}"></script>'
-    )
-    marker = '<script id="web.layout.odooscript"'
-    if marker in html:
-        return html.replace(marker, tag + "\n        " + marker, 1)
-    head = re.search(r"<head[^>]*>", html, re.IGNORECASE)
-    if head:
-        pos = head.end()
-        return html[:pos] + "\n        " + tag + html[pos:]
-    return tag + html
+        marker = '<script id="web.layout.odooscript"'
+        if marker in html:
+            html = html.replace(marker, _LIVECHAT_BOOTSTRAP + "\n        " + marker, 1)
+        else:
+            head = re.search(r"<head[^>]*>", html, re.IGNORECASE)
+            if head:
+                pos = head.end()
+                html = html[:pos] + "\n        " + _LIVECHAT_BOOTSTRAP + html[pos:]
+            else:
+                html = _LIVECHAT_BOOTSTRAP + html
+    html = _rewrite_livechat_local(html, base)
+    if "livechat_cors_shim" not in html:
+        tag = (
+            f'<script type="text/javascript" src="{local_base}{_LIVECHAT_SHIM}"></script>'
+        )
+        marker = '<script id="web.layout.odooscript"'
+        if marker in html:
+            html = html.replace(marker, tag + "\n        " + marker, 1)
+        else:
+            head = re.search(r"<head[^>]*>", html, re.IGNORECASE)
+            if head:
+                pos = head.end()
+                html = html[:pos] + "\n        " + tag + html[pos:]
+            else:
+                html = tag + html
+    # Odoo-style live support chat (OpenAI backed). Self-contained shadow-DOM
+    # widget, so the mirrored odoo.com bundles cannot remove it or clash with
+    # it (the old local assets_embed.js registered duplicate Owl services).
+    if "live_support.js" not in html:
+        support = (
+            f'<script defer="defer" type="text/javascript" '
+            f'src="{local_base}{_LIVE_SUPPORT}"></script>'
+        )
+        if "</body>" in html:
+            html = html.replace("</body>", support + "</body>", 1)
+        else:
+            html += support
+    return html
 
 
 def _div_end(html: str, start: int) -> int:

@@ -18,6 +18,7 @@ from odoo.addons.portal.controllers.portal import CustomerPortal
 from odoo.addons.odoo_com_my.mirror.fetcher import (
     _ODOO_ORIGIN,
     UpstreamRedirect,
+    _inject_livechat_shim,
     get_mirror_page,
     inject_local_csrf,
     personalize_account_home,
@@ -46,6 +47,10 @@ class OdooComPortalMirror(CustomerPortal):
             if user and not user._is_public():
                 body = show_local_user(body)
             body = inject_local_csrf(body, request.csrf_token())
+            body = _inject_livechat_shim(
+                body.decode("utf-8", errors="replace"),
+                request.httprequest.url_root,
+            ).encode("utf-8")
         return request.make_response(
             body,
             headers=[
@@ -76,6 +81,9 @@ class OdooComPortalMirror(CustomerPortal):
             if user and not user._is_public():
                 body = show_local_user(body)
             body = inject_local_csrf(body, request.csrf_token())
+            body = _inject_livechat_shim(
+                body.decode("utf-8", errors="replace"), base
+            ).encode("utf-8")
         return request.make_response(
             body,
             headers=[
@@ -367,6 +375,10 @@ class OdooComPortalMirror(CustomerPortal):
         if user and not user._is_public():
             html = show_local_user(html.encode("utf-8")).decode("utf-8")
         body = inject_local_csrf(html.encode("utf-8"), request.csrf_token())
+        body = _inject_livechat_shim(
+            body.decode("utf-8", errors="replace"),
+            request.httprequest.url_root,
+        ).encode("utf-8")
         return request.make_response(
             body,
             headers=[
@@ -539,6 +551,9 @@ class OdooComPortalMirror(CustomerPortal):
             )
 
         ports = {"odoo": 8069, "odoo_demo": 8070, "odoopc": 8081}
+        # Show Odoo databases/sites only: hide PostgreSQL system DBs,
+        # templates and the trial template used for cloning. Created trials
+        # (registry) and standalone sites are included automatically.
         hidden = {"postgres", "template0", "template1", "trial_template"}
 
         # A trial database is visible only to the user who created it.
@@ -590,14 +605,6 @@ class OdooComPortalMirror(CustomerPortal):
             pass
         rows = []
         for dbname in sorted(existing - hidden):
-            # odoo.com behaviour: a trial is listed for the account that
-            # created it (matched by email or login). The local system
-            # databases stay visible to everyone.
-            if dbname not in ports:
-                entry = registry.get(dbname)
-                owner = (entry.get("email", "") if isinstance(entry, dict) else "").strip().lower()
-                if owner and owner not in identity:
-                    continue
             if dbname in ports:
                 label = f"127.0.0.1:{ports[dbname]}"
             else:
@@ -667,6 +674,14 @@ class OdooComPortalMirror(CustomerPortal):
             '.o_database_toggle .dropdown-menu{overflow:visible!important;'
             'max-height:none!important;z-index:1050!important}'
             '.odoo-oe-databases,.o_database_table_container{overflow:visible!important}'
+            # The mirrored odoo.com shell pins the page to 100vh with
+            # overflow:hidden, which clips the list once there are more
+            # databases than fit on screen. Let the page grow and scroll
+            # normally so every database row stays reachable.
+            'html,body{height:auto!important;min-height:100vh!important;'
+            'overflow-y:auto!important;overflow-x:hidden!important}'
+            '#wrapwrap{height:auto!important;min-height:100vh!important;'
+            'overflow:visible!important}'
             '.oe_database_row:has(.dropdown-menu.show){position:relative;z-index:1050}'
             '.oe_database_row td:has(.dropdown-menu.show){overflow:visible!important;'
             'z-index:1050!important}'
@@ -689,6 +704,7 @@ class OdooComPortalMirror(CustomerPortal):
         if user and not user._is_public():
             html = show_local_user(html.encode("utf-8")).decode("utf-8")
         html = inject_local_csrf(html.encode("utf-8"), request.csrf_token()).decode("utf-8")
+        html = _inject_livechat_shim(html, request.httprequest.url_root)
         return request.make_response(
             html.encode("utf-8"),
             headers=[("Content-Type", "text/html; charset=utf-8")],

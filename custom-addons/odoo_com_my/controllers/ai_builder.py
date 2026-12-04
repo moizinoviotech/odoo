@@ -15,6 +15,8 @@ from urllib.parse import urlencode
 from odoo import http
 from odoo.http import request
 
+from odoo.addons.odoo_com_my.mirror.fetcher import _inject_livechat_shim
+
 _logger = logging.getLogger(__name__)
 
 # Project root (…/odoo-app) holds the optional .env with the OpenAI key.
@@ -771,7 +773,8 @@ class OdooComAiBuilder(http.Controller):
                 sitemap=False, multilang=False)
     def ai_builder(self, **kw):
         return request.make_response(
-            _PAGE, headers=[("Content-Type", "text/html; charset=utf-8")]
+            _inject_livechat_shim(_PAGE, request.httprequest.url_root),
+            headers=[("Content-Type", "text/html; charset=utf-8")],
         )
 
     @http.route("/ai-builder/suggest", type="http", auth="public",
