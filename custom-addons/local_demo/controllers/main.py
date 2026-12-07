@@ -457,7 +457,26 @@ _CONFIGURE_PAGE = """<!DOCTYPE html>
 
 
 def _db_exists(dbname):
-    return dbname in odoo.modules.db.list_dbs(force=True)
+    try:
+        import psycopg2
+        from odoo.tools import config as _pgconf
+
+        conn = psycopg2.connect(
+            host=_pgconf["db_host"] or "127.0.0.1",
+            port=_pgconf["db_port"] or 5432,
+            user=_pgconf["db_user"] or "odoo",
+            password=_pgconf["db_password"] or "1234",
+            dbname="postgres",
+        )
+        conn.autocommit = True
+        cur = conn.cursor()
+        cur.execute("SELECT 1 FROM pg_database WHERE datname = %s", (dbname,))
+        exists = cur.fetchone() is not None
+        cur.close()
+        conn.close()
+        return exists
+    except Exception:
+        return dbname in odoo.modules.db.list_dbs(force=True)
 
 
 def _standalone_dir(dbname):
@@ -1914,20 +1933,29 @@ def _auto_configure_website(env, cr, selected, prompt="", template="new"):
 
 def _auto_enter(dbname, apps, auto="", prompt="", template="new"):
     """Open a trial for the person who just created it (valid one-time key
-    already checked by the caller): authenticate as the trial admin and go
-    straight to the first screen, like odoo.com does. AI Builder trials
-    (auto=1) go through /demo/configure first, which generates the website
-    inside a real request, then lands on the finished site."""
+    already checked by the caller): sign in as Moiz (or any active internal
+    user; admin may be disabled) and go straight to the first screen, like
+    odoo.com does. AI Builder trials (auto=1) go through /demo/configure
+    first, which generates the website inside a real request, then lands on
+    the finished site."""
     registry = odoo.modules.registry.Registry(dbname)
     with registry.cursor() as cr:
         env = api.Environment(cr, None, {})
-        credential = {"login": "admin", "password": "admin", "type": "password"}
-        from odoo.http.session import authenticate, save_session
+        from odoo.http.session import save_session
 
-        authenticate(request.session, env, credential)
-        save_session(request, env)
-        request.session.db = dbname
-        env = api.Environment(cr, request.session.uid, env.context)
+        Users = env["res.users"].sudo()
+        user = Users.search([("login", "=", "moiz@inoviotech.com"), ("active", "=", True)], limit=1)
+        if not user:
+            user = Users.search([("share", "=", False), ("active", "=", True), ("id", "!=", 1)], limit=1)
+        if not user:
+            user = Users.search([("active", "=", True), ("id", "!=", 1)], limit=1)
+        if user:
+            request.session.uid = user.id
+            request.session.login = user.login
+            request.session.db = dbname
+            request.session.session_token = user._compute_session_token(request.session.sid)
+            save_session(request, env)
+        env = api.Environment(cr, request.session.uid or odoo.SUPERUSER_ID, env.context)
         selected = [a.strip() for a in (apps or "").split(",") if a.strip()]
         website_selected = not selected or any(a in WEBSITE_APP_KEYS for a in selected)
         if auto == "1" and website_selected and _installed_website(env):
@@ -2512,19 +2540,40 @@ class LocalDemo(http.Controller):
             headers=[("Content-Type", ctype), ("Cache-Control", "no-cache")],
         )
 
-    @http.route("/demo/backend/<string:dbname>", type="http", auth="none", csrf=False, sitemap=False)
-    def backend(self, dbname, **kw):
-        """Sign into any local database and open its backend (no password)."""
-        if not _is_local() or dbname not in odoo.modules.db.list_dbs(force=True):
-            return request.not_found()
+    def _login_as_owner(self, dbname):
+        """Sign into a local database as Moiz (or any active internal user).
+        Admin may be disabled/removed, so we never depend on admin/admin."""
         registry = odoo.modules.registry.Registry(dbname)
         with registry.cursor() as cr:
             env = api.Environment(cr, None, {})
-            authenticate(request.session, env, {
-                "login": "admin", "password": "admin", "type": "password",
-            })
-            save_session(request, env)
+            Users = env["res.users"].sudo()
+            user = Users.search([("login", "=", "moiz@inoviotech.com"), ("active", "=", True)], limit=1)
+            if not user:
+                user = Users.search([("share", "=", False), ("active", "=", True), ("id", "!=", 1)], limit=1)
+            if not user:
+                user = Users.search([("active", "=", True), ("id", "!=", 1)], limit=1)
+            if not user:
+                return False
+            request.session.uid = user.id
+            request.session.login = user.login
             request.session.db = dbname
+            request.session.session_token = user._compute_session_token(request.session.sid)
+            save_session(request, env)
+        return True
+
+    @http.route("/demo/backend/<string:dbname>", type="http", auth="none", csrf=False, sitemap=False)
+    def backend(self, dbname, **kw):
+        """Sign into any local database and open its backend (no password)."""
+        if not _is_local():
+            return request.not_found()
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", dbname or ""):
+            return request.not_found()
+        try:
+            if not self._login_as_owner(dbname):
+                return request.not_found()
+        except Exception:
+            _logger.exception("local_demo: backend open failed for %s", dbname)
+            return request.not_found()
         return request.redirect(
             f"http://127.0.0.1:8070/odoo?db={dbname}", local=False
         )

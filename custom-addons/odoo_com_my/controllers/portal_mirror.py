@@ -489,7 +489,7 @@ class OdooComPortalMirror(CustomerPortal):
         trials = {}
         try:
             with open(
-                config["data_dir"] + "/trial_registry.json", encoding="utf-8"
+                config["data_dir"] + "/trial_registry.json", encoding="utf-8-sig"
             ) as f:
                 trials = json.load(f)
         except (OSError, ValueError):
@@ -527,8 +527,10 @@ class OdooComPortalMirror(CustomerPortal):
             if request.session.db == "odoo" and request.session.uid:
                 return request.redirect("/odoo")
             return request.redirect("/web/login")
-        if dbname in {"odoo_demo", "odoopc"}:
-            # The demo server signs into any local DB with no password prompt.
+        # Any other local DB: open it on the demo server (8070) like the
+        # built-in demo/PC databases. The demo backend signs in without a
+        # password prompt.
+        if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", dbname or ""):
             return request.redirect(
                 f"http://127.0.0.1:8070/demo/backend/{dbname}", local=False
             )
@@ -560,7 +562,7 @@ class OdooComPortalMirror(CustomerPortal):
         registry = {}
         try:
             with open(
-                config["data_dir"] + "/trial_registry.json", encoding="utf-8"
+                config["data_dir"] + "/trial_registry.json", encoding="utf-8-sig"
             ) as f:
                 registry = json.load(f)
         except (OSError, ValueError):
@@ -605,6 +607,20 @@ class OdooComPortalMirror(CustomerPortal):
             pass
         rows = []
         for dbname in sorted(existing - hidden):
+            entry = registry.get(dbname)
+            owner = ""
+            if isinstance(entry, dict):
+                owner = (entry.get("email") or "").strip().lower()
+            elif isinstance(entry, str):
+                owner = ""
+            # Each user sees only their own databases. Databases with no recorded
+            # owner are treated as Moiz's (admin databases were transferred).
+            if not owner:
+                owner = "moiz@inoviotech.com"
+            if identity and owner not in identity:
+                continue
+            if not identity:
+                continue
             if dbname in ports:
                 label = f"127.0.0.1:{ports[dbname]}"
             else:

@@ -1,1 +1,86 @@
-{"glamstudio": {"created": "2026-12-02T23:00:27.189590", "email": "", "apps": "app_website,app_appointment,app_website_blog", "enter_key": "nv4Z1qgj81qzZWHg8nBMYg5-OrDt2gB3"}, "ironcore-fitness": {"created": "2026-12-02T00:00:00", "email": "", "apps": "app_website", "enter_key": "", "kind": "standalone"}, "luxora-2": {"created": "2026-12-03T00:40:24.831552", "email": "moiz@inoviotech.com", "apps": "app_website,app_website_sale", "enter_key": "75UjvB-Ce3wxRFFSTIJR6ziU0j77v0Ay"}, "luxora-3": {"created": "2026-12-03T00:57:10.375035", "email": "moiz@inoviotech.com", "apps": "app_website,app_website_sale", "enter_key": "6-oXx-scx__jjlUVizHDW98bDIwUyE-D", "kind": "standalone"}, "my-company-3": {"created": "2026-12-03T16:44:46.445134", "email": "moiz@inoviotech.com", "apps": "app_account", "enter_key": "FmgLq1XMrq6PsxIAkjy_sSuPkfuOjtKp", "kind": "odoo"}, "golden-crust-bakery": {"created": "2026-12-04T18:17:02.539984", "email": "", "apps": "app_website", "enter_key": "2Nw68gwzN096BEsnFovh6JzX7ervrbLv", "kind": "standalone"}}
+{
+    "ironcore-fitness":  {
+                             "created":  "2026-12-02T00:00:00",
+                             "email":  "moiz@inoviotech.com",
+                             "apps":  "app_website",
+                             "enter_key":  "",
+                             "kind":  "standalone"
+                         },
+    "luxora-3":  {
+                     "created":  "2026-12-03T00:57:10.375035",
+                     "email":  "moiz@inoviotech.com",
+                     "apps":  "app_website,app_website_sale",
+                     "enter_key":  "6-oXx-scx__jjlUVizHDW98bDIwUyE-D",
+                     "kind":  "standalone"
+                 },
+    "golden-crust-bakery":  {
+                                "created":  "2026-12-04T18:17:02.539984",
+                                "email":  "moiz@inoviotech.com",
+                                "apps":  "app_website",
+                                "enter_key":  "2Nw68gwzN096BEsnFovh6JzX7ervrbLv",
+                                "kind":  "standalone"
+                            },
+    "demo-website-co":  {
+                            "created":  "2026-12-01T00:00:00",
+                            "email":  "moiz@inoviotech.com",
+                            "apps":  "",
+                            "enter_key":  "",
+                            "kind":  "odoo"
+                        },
+    "enttest4":  {
+                     "created":  "2026-12-01T00:00:00",
+                     "email":  "moiz@inoviotech.com",
+                     "apps":  "",
+                     "enter_key":  "",
+                     "kind":  "odoo"
+                 },
+    "odoo":  {
+                 "created":  "2026-12-01T00:00:00",
+                 "email":  "moiz@inoviotech.com",
+                 "apps":  "",
+                 "enter_key":  "",
+                 "kind":  "odoo"
+             },
+    "odoo_demo":  {
+                      "created":  "2026-12-01T00:00:00",
+                      "email":  "moiz@inoviotech.com",
+                      "apps":  "",
+                      "enter_key":  "",
+                      "kind":  "odoo"
+                  },
+    "odoopc":  {
+                   "created":  "2026-12-01T00:00:00",
+                   "email":  "moiz@inoviotech.com",
+                   "apps":  "",
+                   "enter_key":  "",
+                   "kind":  "odoo"
+               },
+    "postgres":  {
+                     "created":  "2026-12-01T00:00:00",
+                     "email":  "moiz@inoviotech.com",
+                     "apps":  "",
+                     "enter_key":  "",
+                     "kind":  "odoo"
+                 },
+    "sdfc":  {
+                 "created":  "2026-12-01T00:00:00",
+                 "email":  "moiz@inoviotech.com",
+                 "apps":  "",
+                 "enter_key":  "",
+                 "kind":  "odoo"
+             },
+    "trial_template":  {
+                           "created":  "2026-12-01T00:00:00",
+                           "email":  "moiz@inoviotech.com",
+                           "apps":  "",
+                           "enter_key":  "",
+                           "kind":  "odoo"
+                       },
+    "wertyre1254":  {
+                        "created":  "2026-12-01T00:00:00",
+                        "email":  "moiz@inoviotech.com",
+                        "apps":  "",
+                        "enter_key":  "",
+                        "kind":  "odoo"
+                    }
+}

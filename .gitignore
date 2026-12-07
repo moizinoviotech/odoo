@@ -14,3 +14,7 @@ Thumbs.db
 # git histories of vendored clones (huge packs - not needed)
 vendor/*/.git/
 .env
+
+# local restored PostgreSQL cluster (machine-specific)
+pgdata/
+pgdata_salvage/

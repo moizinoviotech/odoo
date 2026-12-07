@@ -22,7 +22,7 @@ def _registry_path():
 
 def _load_registry():
     try:
-        with open(_registry_path()) as f:
+        with open(_registry_path(), encoding='utf-8-sig') as f:
             return json.load(f)
     except (OSError, ValueError):
         return {}
