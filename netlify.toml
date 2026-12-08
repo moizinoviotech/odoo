@@ -1,0 +1,8 @@
+# This repository is a self-hosted Odoo 20 server (Python + PostgreSQL), which
+# Netlify cannot run. Netlify only publishes the static sites the AI Builder
+# generated in data/standalone/, plus a small landing page that links to them.
+# No framework, package manager or Node version is needed: the build just
+# copies plain HTML/CSS/JS into dist/.
+[build]
+  command = "rm -rf dist && mkdir -p dist && cp -R data/standalone/. dist/ && cp netlify-landing/index.html dist/index.html"
+  publish = "dist"
